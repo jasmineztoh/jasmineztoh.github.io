@@ -9,7 +9,18 @@ export function navigation(active) {
   </div></header>`
 }
 
-const footer = `<footer class="site-footer"><div class="shell"><a href="/" class="wordmark"><span class="flower" aria-hidden="true">✳</span> Jasmine<span class="period">.</span></a><a href="/garden/">去花园走走 <span aria-hidden="true">↗</span></a></div></footer>`
+export const footer = `<footer class="site-footer"><div class="shell footer-inner">
+  <div class="footer-intro">
+    <a href="/" class="wordmark"><span class="flower" aria-hidden="true">✳</span> Jasmine<span class="period">.</span></a>
+    <p>记录广告、数据与做工具的过程。</p>
+    <a class="footer-feed" href="/index.xml" type="application/rss+xml">RSS 订阅 <span aria-hidden="true">↗</span></a>
+  </div>
+  <nav aria-label="页脚导航">
+    <div><h2>浏览</h2><a href="/work/">作品</a><a href="/garden/">数字花园</a></div>
+    <div><h2>更多</h2><a href="/garden/published/">公开笔记</a><a href="/about/">关于 Jasmine</a></div>
+  </nav>
+  <small>© ${new Date().getFullYear()} Jasmine</small>
+</div></footer>`
 
 const projects = [
   { slug: "data-notes", type: "数据与研究", title: "广告报表，如何变成决策", summary: "从指标口径和数据粒度出发，梳理从报表到判断的过程。", art: "report" },
@@ -42,7 +53,7 @@ function document(title, active, body, description) {
   return `<!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${title === "首页" ? "Jasmine · 作品与笔记" : title+" · Jasmine"}</title>
-<meta name="description" content="${description}"><link rel="stylesheet" href="/fonts/fonts.css"><link rel="stylesheet" href="/studio.css"></head>
+<meta name="description" content="${description}"><link rel="alternate" type="application/rss+xml" title="Jasmine · 花园笔记" href="/index.xml"><link rel="stylesheet" href="/fonts/fonts.css"><link rel="stylesheet" href="/studio.css"></head>
 <body class="studio">${navigation(active)}${body}${footer}</body></html>`
 }
 

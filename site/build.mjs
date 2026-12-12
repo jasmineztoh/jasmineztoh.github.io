@@ -1,7 +1,7 @@
 import { cp, mkdir, readFile, readdir, writeFile } from "node:fs/promises"
 import { dirname, join } from "node:path"
 import { buildFonts } from "./fonts.mjs"
-import { navigation, pages } from "./pages.mjs"
+import { footer, navigation, pages } from "./pages.mjs"
 
 const output = new URL("../public/", import.meta.url)
 const outputPath = path => new URL(path, output)
@@ -17,6 +17,7 @@ async function decorateQuartz(directory, prefix = "") {
       const decorated = markup
         .replace("</head>", '<link rel="stylesheet" href="/fonts/fonts.css"><link rel="stylesheet" href="/studio.css"></head>')
         .replace(/<body[^>]*>/, tag => `${tag}${navigation("/garden/")}`)
+        .replace("</body>", `${footer}</body>`)
       if (decorated === markup) throw new Error(`Could not apply the site layout to ${relative}`)
       await writeFile(path, decorated)
     }
