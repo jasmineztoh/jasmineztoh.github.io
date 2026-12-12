@@ -1,0 +1,35 @@
+import { cp, mkdir, readFile, readdir, writeFile } from "node:fs/promises"
+import { dirname, join } from "node:path"
+import { buildFonts } from "./fonts.mjs"
+import { navigation, pages } from "./pages.mjs"
+
+const output = new URL("../public/", import.meta.url)
+const outputPath = path => new URL(path, output)
+
+async function decorateQuartz(directory, prefix = "") {
+  for (const entry of await readdir(directory, { withFileTypes: true })) {
+    const relative = prefix + entry.name
+    const path = join(directory, entry.name)
+    if (entry.isDirectory()) {
+      await decorateQuartz(path, relative + "/")
+    } else if (entry.name.endsWith(".html")) {
+      const markup = await readFile(path, "utf8")
+      const decorated = markup
+        .replace("</head>", '<link rel="stylesheet" href="/fonts/fonts.css"><link rel="stylesheet" href="/studio.css"></head>')
+        .replace(/<body[^>]*>/, tag => `${tag}${navigation("/garden/")}`)
+      if (decorated === markup) throw new Error(`Could not apply the site layout to ${relative}`)
+      await writeFile(path, decorated)
+    }
+  }
+}
+
+const { fileURLToPath } = await import("node:url")
+await decorateQuartz(fileURLToPath(output))
+for (const [name, html] of Object.entries(pages)) {
+  const path = outputPath(name)
+  await mkdir(dirname(fileURLToPath(path)), { recursive: true })
+  await writeFile(path, html)
+}
+await cp(new URL("./assets/", import.meta.url), output, { recursive: true })
+await buildFonts(output)
+await writeFile(outputPath("release.json"), JSON.stringify({ revision: process.env.GITHUB_SHA || "local" }) + "\n")

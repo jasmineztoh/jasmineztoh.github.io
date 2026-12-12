@@ -1,0 +1,75 @@
+configuration:
+  pageTitle: Jasmine · 数字花园
+  locale: zh-CN
+  baseUrl: jasmineztoh.github.io
+  enableSPA: false
+  enablePopovers: true
+  analytics: null
+  publishAssets: referenced
+  ignorePatterns: [private, templates, .obsidian]
+  theme:
+    fontOrigin: local
+    typography:
+      header: "LXGW WenKai"
+      body: "IBM Plex Sans SC"
+      code: "Consolas"
+    colors:
+      lightMode:
+        light: "#f7f5ee"
+        lightgray: "#e4ded0"
+        gray: "#716b5e"
+        darkgray: "#49463e"
+        dark: "#25251e"
+        secondary: "#9a3a29"
+        tertiary: "#586044"
+        highlight: "#d1865a24"
+        textHighlight: "#e9c49c"
+      darkMode:
+        light: "#f7f5ee"
+        lightgray: "#e4ded0"
+        gray: "#716b5e"
+        darkgray: "#49463e"
+        dark: "#25251e"
+        secondary: "#9a3a29"
+        tertiary: "#586044"
+        highlight: "#d1865a24"
+        textHighlight: "#e9c49c"
+plugins:
+  - source: "@quartz-community/obsidian-flavored-markdown"
+    enabled: true
+    order: 40
+  - source: "@quartz-community/table-of-contents"
+    enabled: true
+    order: 50
+    layout: { position: right, priority: 10 }
+  - source: "@quartz-community/description"
+    enabled: true
+    order: 70
+  - source: "@quartz-community/explicit-publish"
+    enabled: true
+  - source: "@quartz-community/content-page"
+    enabled: true
+  - source: "@quartz-community/folder-page"
+    enabled: true
+  - source: "@quartz-community/tag-page"
+    enabled: true
+  - source: "@quartz-community/search"
+    enabled: true
+    layout: { position: left, priority: 10 }
+  - source: "@quartz-community/explorer"
+    enabled: true
+    layout: { position: left, priority: 20 }
+  - source: "@quartz-community/backlinks"
+    enabled: true
+    layout: { position: right, priority: 20 }
+  - source: "@quartz-community/article-title"
+    enabled: true
+    layout: { position: beforeBody, priority: 10 }
+layout:
+  byPageType:
+    folder:
+      positions:
+        right: []
+    tag:
+      positions:
+        right: []
