@@ -140,7 +140,7 @@ body:has(.light){overflow-x:clip}
 .garden-home h2 span{font:15px var(--sans);color:var(--muted);margin-left:12px}
 .plots{display:grid;grid-template-columns:repeat(3,1fr);gap:56px 6%}
 .plots section{border-top:1px solid #a8b3a1;scroll-margin:30px}
-#essays,#books{grid-column:span 2}
+#essays,#books,#wishlist{grid-column:span 2}
 .plots h3{font:28px var(--serif);margin:20px 0}
 .essays{display:grid;grid-template-columns:1fr 1fr;gap:9%}
 .plots h4{font:23px/1.5 var(--serif);margin:7px 0}
@@ -176,7 +176,7 @@ body:has(.light){overflow-x:clip}
 .garden-home{padding-top:40px}
 .garden-home h2{font-size:35px;margin-bottom:25px}
 .plots,.essays,.site-footer .footer-inner{grid-template-columns:1fr;gap:28px}
-#essays,#books{grid-column:auto}
+#essays,#books,#wishlist{grid-column:auto}
 .site-footer .footer-inner{padding-block:36px}
 .site-footer nav{grid-row:1}
 }
@@ -228,5 +228,50 @@ body:has(.light){overflow-x:clip}
   .garden-control summary{width:28px}
 }
 .site-header .about-menu{right:0;grid-template-columns:1fr;width:min(312px,calc(100vw - 44px))}
-.site-header nav details:has(.about-menu) summary{display:flex;align-items:center;height:40px}
 .site-header .menu-item[aria-disabled]{opacity:.72}
+
+/* Full-width masthead and shared disclosure controls */
+.site-header .header-inner{width:auto;margin-inline:clamp(14px,2vw,36px)}
+.site-header .garden-mark{width:clamp(48px,16vw,78px)}
+.site-header nav summary{display:flex;align-items:center;height:42px}
+.site-header nav summary:after,.site-header .garden-control summary:after{
+  box-sizing:border-box;width:9px;height:9px;margin:0 10px 4px;
+  transform:rotate(45deg);transition:transform .2s
+}
+.site-header nav details[open] summary:after{transform:translateY(4px) rotate(225deg)}
+.site-header nav details[open] .dropdown{animation:unfold .2s ease-out}
+@keyframes unfold{from{opacity:0;translate:0 -6px}to{opacity:1;translate:0 0}}
+@media(prefers-reduced-motion:reduce){
+  .site-header nav details[open] .dropdown{animation:none}
+  .site-header nav summary:after{transition:none}
+}
+@media(max-width:400px){.site-header nav{gap:10px}.site-header .garden-mark{width:48px}}
+@media(min-width:761px){.site-header .garden-menu{right:-165px}}
+/* Reserve the end of the first screen for the garden introduction. */
+.hero{min-height:max(485px,calc(100svh - 225px))}
+.light{bottom:-26px;mask-image:linear-gradient(black 72%,transparent 100%)}
+.garden-home{padding-top:22px}
+.garden-home h2{margin:0 0 8px;line-height:1.15}
+.garden-lead{margin:0 0 52px;color:var(--muted);line-height:1.8}
+.garden-lead a{color:#365a43;white-space:nowrap;font-weight:600}
+.plots section{border:0}
+.plots h3{margin:0 0 6px;font:600 21px/1.45 var(--sans)}
+.plots .plot-description{margin:0 0 20px;font-size:16px;line-height:1.7;text-wrap:pretty}
+.essays{gap:20px}
+.essays a{display:block;border-radius:7px;overflow:hidden;border:1px solid #26362816;background:#fffefb;box-shadow:0 5px 16px #35463108;padding-bottom:20px}
+.essays img{display:block;width:100%;height:auto;margin-bottom:18px}
+.essays :is(h4,p,small){display:block;margin-inline:20px;text-wrap:pretty}
+.essays small{font-size:13px}
+.essays a:hover{box-shadow:0 6px 22px #35463118}
+.plots section>a.sprout,.plots .key p{display:flex;align-items:flex-start;gap:12px}
+.sprout svg,.key svg{flex:none;color:#415e46;margin-top:3px}
+.plots .key summary{font-size:14px}
+@media(max-width:900px){
+ .hero{min-height:max(460px,calc(100svh - 250px))}
+ .garden-lead{margin-bottom:100px}
+}
+@media(max-width:650px){
+ .hero{display:grid;grid-template-columns:1fr;min-height:max(390px,calc(100svh - 270px))}
+ .garden-lead{font-size:15px;margin-bottom:125px}
+ .garden-home{padding-top:14px}
+}

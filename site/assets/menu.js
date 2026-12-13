@@ -10,12 +10,6 @@ document.addEventListener("keydown", event => {
     closeMenu()
   }
 })
-function reveal() {
-  const target = document.getElementById(location.hash.slice(1))
-  if (target?.matches(".plots details")) target.open = true
-}
-window.addEventListener("hashchange", reveal)
-reveal()
 document.addEventListener("click", async event => {
   const button = event.target.closest(".social [data-copy]")
   if (!button) return
@@ -30,3 +24,21 @@ document.addEventListener("click", async event => {
 document.addEventListener("focusin", event => {
   if (!event.target.closest(".site-header details")) closeMenu()
 })
+
+// Keep the panel open while crossing from its trigger to the card.
+for (const panel of document.querySelectorAll(".site-header details")) {
+  const trigger = panel.closest(".garden-control") || panel
+  let timer
+  trigger.addEventListener("pointerenter", e => {
+    if (e.pointerType !== "mouse") return
+    clearTimeout(timer)
+    timer = setTimeout(() => panel.open = true, 110)
+  })
+  trigger.addEventListener("pointerleave", () => {
+    clearTimeout(timer)
+    timer = setTimeout(() => {
+      if (!panel.querySelector(".dropdown :focus-visible")) panel.open = false
+    }, 180)
+  })
+  trigger.addEventListener("pointerdown", () => clearTimeout(timer))
+}

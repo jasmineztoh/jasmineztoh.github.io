@@ -63,10 +63,21 @@ const projects = [
   { slug: "research-desk", type: "产品与工具", title: "把零散的研究放回一个工作台", summary: "用更清晰的界面组织进展、下一步和回顾。", art: "desk" },
 ]
 
+const descriptions = Object.fromEntries(gardenLinks.map(([,id,text])=>[id,text]))
+const stages = {
+  seedling: ["幼苗","初步想法",2],
+  budding: ["成长中","已有脉络，仍在补充",3],
+  evergreen: ["常青","观点成熟，持续修订",5]
+}
+function leaves(stage) {
+  const [name,meaning,count] = stages[stage]
+  const paths = ["M11 17Q2 16 0 6Q10 7 11 17","M13 17Q22 16 24 6Q14 7 13 17","M12 13Q5 6 12 0Q19 6 12 13","M12 20Q4 15 0 23Q7 24 12 20","M12 20Q20 15 24 23Q17 24 12 20"]
+  return `<svg viewBox="0 0 24 24" role="img" aria-label="${name}" width="20" height="20" fill="currentColor"><title>${name} · ${meaning}</title><path d="${paths.slice(0,count).join(' ')}"/></svg>`
+}
 const notes = [
   { slug: "reading-reports", type: "广告分析", title: "读广告报表前，先核对什么？" },
   { slug: "research-to-action", type: "研究工作流", title: "怎样把研究整理成可执行的下一步？" },
-  { slug: "tending-notes", type: "数字花园", title: "什么样的笔记值得公开？" },
+  { slug: "tending-notes", stage: "budding", type: "数字花园", title: "什么样的笔记值得公开？" },
 ]
 
 function art(kind) {
@@ -100,17 +111,18 @@ export const pages = {
       <div class="actions"><a class="primary" href="/work/">浏览作品 <span aria-hidden="true">↗</span></a><a class="text-link" href="/garden/">进入数字花园 <span aria-hidden="true">↗</span></a></div>
     </div><div class="hero-art" aria-hidden="true"><canvas id="field" width="640" height="530"></canvas></div></section>
     <section class="garden-home">
-      <h2><a href="/garden/">The Garden <span>数字花园 ↗</span></a></h2>
+      <h2><a href="/garden/">The Garden</a></h2><p class="garden-lead">数字花园是一个由不完美的笔记、文章和想法组成的集合，随着时间的推移慢慢生长。 <a href="/garden/">了解更多 →</a></p>
       <div class="plots">
-        <section id="essays"><h3>长文</h3><div class="essays">
-          ${notes.slice(0,2).map((n,i)=>`<a href="/garden/${n.slug}"><small>${n.type}</small><h4>${n.title}</h4><p>${i?"一条可跟进的记录，应该让下次打开它的人知道什么？":"同一份复盘里，广告、搜索词和投放目标各自能回答什么问题？"}</p></a>`).join("")}
+        <section id="essays"><h3>长文</h3><p class="plot-description">${descriptions.essays}</p><div class="essays">
+          ${notes.slice(0,2).map((n,i)=>`<a href="/garden/${n.slug}"><img src="/${n.slug}.svg" alt="" width="360" height="215"><small>${n.type}</small><h4>${n.title}</h4><p>${i?"一条可跟进的记录，应该让下次打开它的人知道什么？":"同一份复盘里，广告、搜索词和投放目标各自能回答什么问题？"}</p></a>`).join("")}
         </div></section>
-        <section id="notes"><h3>随手记</h3><a href="/garden/tending-notes">什么样的笔记值得公开？</a><a href="/garden/published/">公开笔记 ↗</a></section>
-        <section id="ideas"><h3>知识沉淀</h3><a href="/work/data-notes/">广告报表，如何变成决策</a><a href="/work/research-desk/">把零散的研究放回一个工作台</a>
-        <details id="inspiration"><summary>灵感收集</summary><p>还没有公开的灵感笔记。</p></details></section>
-        <section id="books"><h3>已读书架</h3>
+        <section id="notes"><h3>随手记</h3><p class="plot-description">${descriptions.notes}</p>${notes.filter(n=>n.stage).map(n=>`<a class="sprout" href="/garden/${n.slug}">${leaves(n.stage)}${n.title}</a>`).join("")}
+        <details class="key"><summary>叶片代表什么？</summary>${Object.entries(stages).map(([id,[name,text]])=>`<p>${leaves(id)}${name} · ${text}</p>`).join("")}</details><a href="/garden/published/">公开笔记 ↗</a></section>
+        <section id="ideas"><h3>知识沉淀</h3><p class="plot-description">${descriptions.ideas}</p><a href="/work/data-notes/">广告报表，如何变成决策</a><a href="/work/research-desk/">把零散的研究放回一个工作台</a>
+        </section><section id="inspiration"><h3>灵感收集</h3><p class="plot-description">${descriptions.inspiration}</p><p>还没有公开的灵感笔记。</p></section>
+        <section id="books"><h3>已读书架</h3><p class="plot-description">${descriptions.books}</p>
         <div class="shelf"><svg viewBox="0 0 128 76" width="128" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M2 69Q59 68 126 69M20 68l1-48 13 1-1 47m-12-39h13M35 68l1-58 16 1-1 57m-15-11h15m-15 4h15M54 25l13-5 16 44-13 5zM76 68h31V56H81m0 4h22M84 55l-1-8 29-1 1 9z"/></svg>还没有公开的读书记录。</div>
-        <details id="wishlist"><summary>想读书单</summary><p>还没有公开的书单。</p></details></section>
+        </section><section id="wishlist"><h3>想读书单</h3><p class="plot-description">${descriptions.wishlist}</p><p>还没有公开的书单。</p></section>
       </div>
     </section>
     <script type="module" src="/field.js"></script>
