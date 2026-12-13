@@ -34,3 +34,5 @@ for (const [name, html] of Object.entries(pages)) {
 await cp(new URL("./assets/", import.meta.url), output, { recursive: true })
 await buildFonts(output)
 await writeFile(outputPath("release.json"), JSON.stringify({ revision: process.env.GITHUB_SHA || "local" }) + "\n")
+import { willow } from "./willow.mjs"
+for (const seed of [13, 61]) await writeFile(outputPath(`willow-${seed}.svg`), willow(seed))

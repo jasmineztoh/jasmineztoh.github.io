@@ -107,3 +107,96 @@ body:not(.studio) #quartz-root .section-li .section h2 a:hover{color:var(--rust)
 body[data-slug="garden/index"] .popover-hint>p{color:var(--muted)}
 @media(min-width:881px){.hero{padding-block:36px 38px}.hero-art{width:min(100%,550px);justify-self:end}}
 @media(max-width:650px){body:not(.studio) #quartz-root .section-li .section{grid-template-columns:1fr;gap:0}body:not(.studio) #quartz-root .section-li p.meta:empty{display:none}}
+
+/* Garden edition */
+:root{--paper:#f8f7f2;--ink:#262e26;--muted:#596256;--rust:#496249;--line:#d9dcd2}
+.site-header .mascot{display:block;width:72px;height:72px;margin-left:-12px}
+.header-inner{border:0}
+body:has(.light) .site-header{background:transparent}
+.site-header nav,.site-header nav a{font:16px/1.6 var(--sans)}
+.site-header details{position:relative}
+.site-header summary,.plots summary{list-style:none;cursor:pointer;white-space:nowrap}
+summary::-webkit-details-marker{display:none}
+.site-header summary:after,.plots summary:after{content:"";display:inline-block;width:6px;height:6px;border:solid currentColor;border-width:0 1px 1px 0;transform:rotate(45deg);margin:0 2px 4px 10px}
+details[open]>summary:after{transform:rotate(225deg);margin-bottom:0}
+.dropdown{position:absolute;right:0;top:calc(100% + 14px);display:grid;min-width:155px;padding:18px 24px;gap:5px 28px;background:var(--paper);box-shadow:0 8px 30px #2029191a;border-radius:10px}
+.dropdown span{font-size:14px;color:var(--muted);padding-block:7px}
+.garden-menu{grid-template-columns:auto auto;left:50%;right:auto;transform:translateX(-50%)}
+.garden-menu a:first-child{grid-column:1/-1;border-bottom:1px solid var(--line)}
+body:has(.light){overflow-x:clip}
+.hero{grid-template-columns:62% 38%;min-height:520px;padding:48px 0 72px}
+.hero h1{font-size:clamp(28px,3.45vw,49px);line-height:1.45;letter-spacing:-.04em}
+.hero-description{max-width:36em;font-size:17px;line-height:1.85;color:#374136;margin-top:22px;text-wrap:pretty}
+.hero-description p{margin:8px 0}
+.hero-art{background:none;opacity:.13;filter:grayscale(1);mix-blend-mode:multiply}
+.hero .primary{border-radius:30px;padding:11px 21px}
+.light{position:absolute;inset:-82px auto 0 50%;transform:translateX(-50%);width:100vw;overflow:hidden;background:#d3d8d1;pointer-events:none}
+.light i{position:absolute;inset:-8% -11% 0 auto;width:56%;background:url(/willow-13.svg) center / 100% 100% no-repeat;opacity:.19;filter:blur(13px);transform-origin:75% 0;animation:breeze 13s ease-in-out infinite alternate}
+.light i:nth-child(2){right:-1%;width:86%;bottom:10%;background-image:url(/willow-61.svg);opacity:.12;filter:blur(25px);animation-duration:19s;animation-delay:-8s}
+.light i:last-child{right:79%;bottom:23%;opacity:.13;filter:blur(18px);animation-duration:16s;animation-delay:-11s}
+.light:after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 56% 85% at 31% 63%,#e9ede5ad,transparent)}
+@keyframes breeze{0%{transform:rotate(-2deg) translateX(-1%)}38%{transform:rotate(1deg) translateY(1%)}64%{transform:rotate(.4deg)}100%{transform:rotate(3deg) translateX(1%)}}
+@media(prefers-reduced-motion:reduce){.light i{animation:none}html{scroll-behavior:auto}}
+.garden-home{padding-top:64px}
+.garden-home h2{font:italic 46px Georgia,serif;margin:0 0 38px}
+.garden-home h2 span{font:15px var(--sans);color:var(--muted);margin-left:12px}
+.plots{display:grid;grid-template-columns:repeat(3,1fr);gap:56px 6%}
+.plots section{border-top:1px solid #a8b3a1;scroll-margin:30px}
+#essays,#books{grid-column:span 2}
+.plots h3{font:28px var(--serif);margin:20px 0}
+.essays{display:grid;grid-template-columns:1fr 1fr;gap:9%}
+.plots h4{font:23px/1.5 var(--serif);margin:7px 0}
+.plots p,.plots small,.shelf,.plots summary{color:var(--muted);font-size:15px;margin:0}
+.plots section>a,.plots details{display:block;padding:13px 0;border-bottom:1px solid var(--line)}
+.plots details p{padding-top:10px}
+.garden-home a:hover{color:#688354}
+.shelf{display:flex;align-items:center;gap:25px;padding:8px 0 16px}
+.site-footer .footer-inner{padding-block:66px;grid-template-columns:1.6fr 1fr}
+.site-footer p{font:28px var(--serif);color:var(--ink);margin-top:0}
+.site-footer .footer-feed{border-radius:30px;font-size:15px;padding:6px 17px}
+.social{display:flex;gap:19px;align-items:center;margin:28px 0 12px}
+.social img{display:block;margin:0;opacity:.5}
+.social span{opacity:.55}
+.social a:hover img{opacity:1}
+.site-footer nav div{gap:16px;color:var(--muted)}
+@media(max-width:880px){
+.light{top:-70px}
+.hero{grid-template-columns:72% 28%}
+.hero-description{font-size:16px}
+.garden-menu{left:auto;right:-94px;transform:none}
+}
+@media(max-width:650px){
+.site-header .mascot{width:56px;height:56px}
+.site-header nav,.site-header nav a{font-size:14px}
+.hero{padding:42px 0 50px}
+.hero h1{font-size:clamp(20px,6.7vw,35px);line-height:1.6}
+.hero-description{font-size:15px}
+.hero-art{position:absolute;bottom:0;right:-15px;width:42%;opacity:.07}
+.light{top:-64px}
+.light i{width:85%;bottom:21%;opacity:.15;filter:blur(9px)}
+.light i:nth-child(2){width:120%;filter:blur(16px)}
+.light i:last-child{display:none}
+.garden-home{padding-top:40px}
+.garden-home h2{font-size:35px;margin-bottom:25px}
+.plots,.essays,.site-footer .footer-inner{grid-template-columns:1fr;gap:28px}
+#essays,#books{grid-column:auto}
+.site-footer .footer-inner{padding-block:36px}
+.site-footer nav{grid-row:1}
+.garden-menu{right:-134px}
+}
+.plots h4,.essays p,.hero-description p{text-wrap:balance}
+@media(max-width:1050px) and (min-width:881px){.hero{grid-template-columns:68% 32%}}
+@media(max-width:650px){
+.hero{min-height:0}
+.hero h1{font-size:clamp(29px,8vw,36px);line-height:1.42}
+.phrase{display:block}
+.hero-description p{text-wrap:pretty}
+}
+.social>button{border:0;background:none;padding:0;cursor:pointer}
+.social>button:hover img{opacity:1}
+.social .account{margin:auto;background:var(--paper);color:var(--ink);border:1px solid var(--line);padding:24px 32px;border-radius:12px;box-shadow:0 12px 40px #1c302217;font:16px/2 var(--sans)}
+.account::backdrop{background:#20292026}
+.account strong{user-select:all}
+.account button{background:var(--ink);color:var(--paper);padding:6px 14px;margin-left:16px;border:0;border-radius:20px;cursor:pointer}
+@media(max-width:880px){.desktop-break{display:none}}
+@media(min-width:881px){.hero-description p{text-wrap:wrap}}

@@ -1,25 +1,36 @@
-const sections = [
-  ["首页", "/"], ["作品", "/work/"], ["花园", "/garden/"], ["关于", "/about/"],
-]
-
+const gardenLinks = [["长文","essays"],["随手记","notes"],["我的洞察","ideas"],["灵感收集","inspiration"],["已读书架","books"],["想读书单","wishlist"]]
+const gardenMenu = gardenLinks.map(([name,id])=>`<a href="/#${id}">${name}</a>`).join("")
 export function navigation(active) {
   return `<header class="site-header"><div class="shell header-inner">
-    <a class="wordmark" href="/" aria-label="Jasmine 首页"><span class="flower" aria-hidden="true">✳</span> Jasmine<span class="period">.</span></a>
-    <nav aria-label="主导航">${sections.map(([label, url]) => `<a href="${url}"${active === url ? ' aria-current="page"' : ''}>${label}</a>`).join("")}</nav>
-  </div></header>`
+    <a href="/" aria-label="Jasmine 首页"><img class="mascot" src="/jasmine.png" alt=""></a>
+    <nav aria-label="主导航">
+      <details name="sections"><summary>数字花园</summary><div class="dropdown garden-menu"><a href="/garden/">全部笔记 ↗</a>${gardenMenu}</div></details>
+      <a href="/work/" ${active==="/work/"?'aria-current="page"':""}>作品展示</a>
+      <details name="sections"><summary>关于</summary><div class="dropdown"><span>简历 · 待补充</span><a href="/about/">了解我</a><a href="#contact">联系我</a></div></details>
+    </nav></div></header><script type="module" src="/menu.js"></script>`
 }
 
-export const footer = `<footer class="site-footer"><div class="shell footer-inner">
+// Monochrome marks from Simple Icons 11 (CC0)
+const social = [
+  ["Github","GitHub","https://github.com/jasmineztoh"],["Linkedin","LinkedIn"],["Tencentqq","QQ 邮箱","mailto:1798457623@qq.com"],
+  ["Gmail","Gmail","mailto:zhangyanhua574@gmail.com"],["Xiaohongshu","小红书",null,"452306810"],["Wechat","微信",null,"13635746647"]
+].map(([icon,label,url,account])=>{
+  const mark = `<img width="23" height="23" src="/${icon}.svg" alt="">`
+  if (account) return `<button type="button" aria-label="${label}" title="${label}" popovertarget="id-${icon}">${mark}</button>
+    <div class="account" id="id-${icon}" popover><div>${label}号</div><strong>${account}</strong>
+    <button type="button" data-copy="${account}">复制</button></div>`
+  return url ? `<a href="${url}" aria-label="${label}" title="${label}">${mark}</a>` :
+    `<span role="img" aria-label="${label}暂未开放" title="${label}暂未开放">${mark}</span>`
+}).join("")
+export const footer = `<footer class="site-footer" id="contact"><div class="shell footer-inner">
   <div class="footer-intro">
-    <a href="/" class="wordmark"><span class="flower" aria-hidden="true">✳</span> Jasmine<span class="period">.</span></a>
-    <p>记录广告、数据与做工具的过程。</p>
-    <a class="footer-feed" href="/index.xml" type="application/rss+xml">RSS 订阅 <span aria-hidden="true">↗</span></a>
+    <p>想了解最新动态吗？</p>
+    <a class="footer-feed" href="/index.xml" type="application/rss+xml"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="3" cy="13" r=".8"/><path d="M2 7a7 7 0 0 1 7 7M2 2a12 12 0 0 1 12 12"/></svg>通过 RSS 订阅</a>
+    <div class="social">${social}</div>
+    <small>© ${new Date().getFullYear()} Jasmine</small>
   </div>
-  <nav aria-label="页脚导航">
-    <div><h2>浏览</h2><a href="/work/">作品</a><a href="/garden/">数字花园</a></div>
-    <div><h2>更多</h2><a href="/garden/published/">公开笔记</a><a href="/about/">关于 Jasmine</a></div>
-  </nav>
-  <small>© ${new Date().getFullYear()} Jasmine</small>
+  <nav aria-label="页脚导航"><div><a href="/">首页</a><a href="/garden/">数字花园</a><a href="/work/">作品展示</a><a href="/about/">了解我</a></div>
+    <div><a href="/#essays">长文</a><a href="/#notes">随手记</a><a href="/#ideas">我的洞察</a><a href="/#books">已读书架</a></div></nav>
 </div></footer>`
 
 const projects = [
@@ -45,9 +56,6 @@ function projectGrid() {
     <h3>${p.title}<span aria-hidden="true">↗</span></h3><p>${p.summary}</p></div></a>`).join("")}</div>`
 }
 
-function notesList(items = notes) {
-  return `<ul class="note-list">${items.map(n => `<li><a href="/garden/${n.slug}"><span class="note-topic">${n.type}</span><span>${n.title}</span><span aria-hidden="true">↗</span></a></li>`).join("")}</ul>`
-}
 
 function document(title, active, body, description) {
   return `<!doctype html>
@@ -59,13 +67,29 @@ function document(title, active, body, description) {
 
 export const pages = {
   "index.html": document("首页", "/", `<main class="shell">
-    <section class="hero"><div class="hero-copy">
-      <h1>我的作品<span class="hero-title-line">与笔记<span>。</span></span></h1>
-      <p class="hero-description">这里放做过的项目，也记录还在思考的问题。关于广告、数据，以及怎样把想法做成工具。</p>
+    <section class="hero">
+      <div class="light" aria-hidden="true"><i></i><i></i><i></i></div>
+      <div class="hero-copy">
+      <h1>对世界保持好奇，<br>用思考理解它，<span class="phrase">用创造参与它。</span></h1>
+      <div class="hero-description"><p>你好，我是 Jasmine。</p>
+      <p>我喜欢阅读、独立思考和动手创造，<br class="desktop-break">目前正在探索人工智能、技术与人的生活之间的关系。</p>
+      <p>这里是我的数字花园，记录我感兴趣的问题、<br class="desktop-break">尚未成熟的想法，以及从想法走向现实的实践。</p></div>
       <div class="actions"><a class="primary" href="/work/">浏览作品 <span aria-hidden="true">↗</span></a><a class="text-link" href="/garden/">进入数字花园 <span aria-hidden="true">↗</span></a></div>
     </div><div class="hero-art" aria-hidden="true"><canvas id="field" width="640" height="530"></canvas></div></section>
-    <section class="homepage-section" aria-labelledby="work-title"><div class="section-heading"><h2 id="work-title">精选作品</h2><a href="/work/">全部作品 <span aria-hidden="true">↗</span></a></div>${projectGrid()}</section>
-    <section class="homepage-section" aria-labelledby="notes-title"><div class="section-heading"><h2 id="notes-title">花园笔记</h2><a href="/garden/">进入花园 <span aria-hidden="true">↗</span></a></div>${notesList()}<p><a class="text-link" href="/garden/published/">查看 Obsidian 发布的文章 <span aria-hidden="true">↗</span></a></p></section>
+    <section class="garden-home">
+      <h2><a href="/garden/">The Garden <span>数字花园 ↗</span></a></h2>
+      <div class="plots">
+        <section id="essays"><h3>长文</h3><div class="essays">
+          ${notes.slice(0,2).map((n,i)=>`<a href="/garden/${n.slug}"><small>${n.type}</small><h4>${n.title}</h4><p>${i?"一条可跟进的记录，应该让下次打开它的人知道什么？":"同一份复盘里，广告、搜索词和投放目标各自能回答什么问题？"}</p></a>`).join("")}
+        </div></section>
+        <section id="notes"><h3>随手记</h3><a href="/garden/tending-notes">什么样的笔记值得公开？</a><a href="/garden/published/">公开笔记 ↗</a></section>
+        <section id="ideas"><h3>我的洞察</h3><a href="/work/data-notes/">广告报表，如何变成决策</a><a href="/work/research-desk/">把零散的研究放回一个工作台</a>
+        <details id="inspiration"><summary>灵感收集</summary><p>还没有公开的灵感笔记。</p></details></section>
+        <section id="books"><h3>已读书架</h3>
+        <div class="shelf"><svg viewBox="0 0 128 76" width="128" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M2 69Q59 68 126 69M20 68l1-48 13 1-1 47m-12-39h13M35 68l1-58 16 1-1 57m-15-11h15m-15 4h15M54 25l13-5 16 44-13 5zM76 68h31V56H81m0 4h22M84 55l-1-8 29-1 1 9z"/></svg>还没有公开的读书记录。</div>
+        <details id="wishlist"><summary>想读书单</summary><p>还没有公开的书单。</p></details></section>
+      </div>
+    </section>
     <script type="module" src="/field.js"></script>
   </main>`, "Jasmine 的个人作品与数字花园"),
   "work/index.html": document("作品", "/work/", `<main class="shell inner-page"><section class="intro"><h1>作品<span>。</span></h1><p>从一个问题出发，记录做判断、做设计和做工具的过程。</p></section>${projectGrid()}</main>`, "案例目录与作品介绍"),
@@ -91,4 +115,9 @@ for (const [index, p] of projects.entries()) {
     ${art(p.art)}
     <div class="case-copy">${caseSections[index].map(([title, copy]) => `<section><h2>${title}</h2><p>${copy}</p></section>`).join("")}<section><h2>关联笔记</h2>${notesList([notes[index]])}</section></div>
   </main>`, p.summary)
+}
+
+
+function notesList(items = notes) {
+  return `<ul class="note-list">${items.map(n => `<li><a href="/garden/${n.slug}"><span class="note-topic">${n.type}</span><span>${n.title}</span><span aria-hidden="true">↗</span></a></li>`).join("")}</ul>`
 }
