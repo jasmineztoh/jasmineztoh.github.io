@@ -13,11 +13,15 @@ const editions = [
   ["人类简史","尤瓦尔·赫拉利","#313849","#f2e4c5",1.6,
     '<circle cx="59" cy="70" r="35" fill="#c57554"/><path d="M23 74Q94 15 100 74Q69 108 23 74Z"/><circle cx="65" cy="69" r="15" fill="#313849"/>']
 ]
-export const shelf = [0,3].map(start=>`<div class="plank">${editions.slice(start,start+3).map(([title,author,paper,ink,ratio,art])=>`
-  <div class="volume" style="background-color:${paper};color:${ink};aspect-ratio:1/${ratio}">
-    <svg viewBox="0 0 120 180" fill="currentColor" role="img" aria-label="${title}，${author}">
-      <text x="63" y="32" text-anchor="middle" font-size="15">${title}</text>
-      <g transform="translate(0 22)">${art}</g>
-      <text x="63" y="159" text-anchor="middle" font-size="8">${author}</text>
-    </svg>
-  </div>`).join("")}</div>`).join("")
+export const library = `<div class="library">${editions.map(([title,author,paper,ink,ratio,art])=>`
+  <a href="https://www.google.com/search?tbm=bks&amp;q=${encodeURIComponent(title+' '+author)}" target="_blank" rel="noopener noreferrer" aria-label="在 Google 图书搜索《${title}》 · ${author}（新标签页）">
+    <div class="cover" style="background-color:${paper};color:${ink};aspect-ratio:1/${ratio}">
+      <svg viewBox="0 0 120 180" fill="currentColor" aria-hidden="true">
+        <text x="63" y="32" text-anchor="middle" font-size="15">${title}</text>
+        <g transform="translate(0 22)">${art}</g>
+        <text x="63" y="159" text-anchor="middle" font-size="8">${author}</text>
+      </svg>
+      <span>Google 图书 ↗</span>
+    </div>
+    <strong>${title}</strong><small>${author}</small>
+  </a>`).join("")}</div>`

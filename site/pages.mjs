@@ -1,13 +1,11 @@
-import { shelf } from "./library.mjs"
+import { library } from "./library.mjs"
 const gardenLinks = [
   ["长文","essays","围绕感兴趣主题撰写的带有强烈个人观点的文章",
     '<path fill="currentColor" stroke="none" d="M12 1Q6 8 12 14Q18 8 12 1M1 10Q3 18 11 19Q10 11 1 10M23 10Q21 18 13 19Q14 11 23 10M0 23Q6 16 12 22Q18 16 24 23Z"/>'],
   ["随手记","notes","一些我还未完全理解的事情的零散笔记，包括部分日记",
     '<path fill="currentColor" stroke="none" d="M0 6Q3 16 12 17Q10 7 0 6M24 6Q21 16 12 17Q14 7 24 6"/>'],
-  ["知识沉淀","ideas","源于我的观察与研究",
+  ["知识主题沉淀","ideas","源于我的观察与研究",
     '<circle cx="12" cy="12" r="10"/><path d="M12 2Q13 10 22 12Q13 14 12 22Q10 13 2 12Q11 10 12 2Z"/>'],
-  ["灵感收集","inspiration","看到的有趣链接、文章、研究资料和一闪而过的念头",
-    '<path d="M20 11 11 20C5 26-2 18 4 12L14 2C18-2 24 4 20 8L10 18C8 20 5 17 7 15L16 6"/>'],
   ["图书馆","books","我读过的和我想读的书",
     '<path d="M2 4Q7 2 12 6Q17 2 22 4V20Q17 18 12 22Q7 18 2 20ZM12 6V22"/>'],
 
@@ -19,7 +17,7 @@ function menuItem(name,href,description,icon) {
     <span><strong>${name}</strong><span>${description}</span></span>
   </${tag}>`
 }
-const gardenMenu = gardenLinks.map(([name,id,description,icon])=>menuItem(name,`/#${id}`,description,icon)).join("")
+const gardenMenu = gardenLinks.map(([name,id,description,icon])=>menuItem(name,`/${id}/`,description,icon)).join("")
 const aboutMenu = [
   menuItem("简历",null,"暂未公开",'<path d="M5 2H15L20 7V22H5ZM15 2V7H20M9 12H16M9 16H14"/>'),
   menuItem("了解我","/about/","我在做什么，最近在想什么",'<circle cx="12" cy="7" r="4"/><path d="M3 21a9 8 0 0 1 18 0"/>'),
@@ -55,7 +53,7 @@ export const footer = `<footer class="site-footer" id="contact"><div class="shel
     <small>© ${new Date().getFullYear()} Jasmine</small>
   </div>
   <nav aria-label="页脚导航"><div><a href="/">首页</a><a href="/garden/">数字花园</a><a href="/work/">作品展示</a><a href="/about/">了解我</a></div>
-    <div><a href="/#essays">长文</a><a href="/#notes">随手记</a><a href="/#ideas">知识沉淀</a><a href="/#books">图书馆</a></div></nav>
+    <div><a href="/essays/">长文</a><a href="/notes/">随手记</a><a href="/ideas/">知识主题沉淀</a><a href="/books/">图书馆</a></div></nav>
 </div></footer>`
 
 const projects = [
@@ -63,7 +61,7 @@ const projects = [
   { slug: "research-desk", type: "产品与工具", title: "把零散的研究放回一个工作台", summary: "用更清晰的界面组织进展、下一步和回顾。", art: "desk" },
 ]
 
-const descriptions = Object.fromEntries(gardenLinks.map(([,id,text])=>[id,text]))
+
 const stages = {
   seedling: ["幼苗","初步想法",2],
   budding: ["成长中","已有脉络，仍在补充",3],
@@ -101,6 +99,29 @@ function document(title, active, body, description) {
 <body class="studio">${navigation(active)}${body}${footer}</body></html>`
 }
 
+const collections = {
+  essays: `<div class="essays">${notes.slice(0,2).map((n,i)=>`
+    <a href="/garden/${n.slug}">
+      <img src="/${n.slug}.svg" alt="" width="320" height="310">
+      <h4>${n.title}</h4>
+      <p>${i?"一条可跟进的记录，应该让下次打开它的人知道什么？":"同一份复盘里，广告、搜索词和投放目标各自能回答什么问题？"}</p>
+      <small><time datetime="2026-12-12">2026 年 12 月 12 日</time>${leaves("seedling")}</small>
+    </a>`).join("")}</div>`,
+  notes: `${notes.filter(n=>n.stage).map(n=>`<a class="sprout" href="/garden/${n.slug}">${leaves(n.stage)}${n.title}</a>`).join("")}
+    <details class="key"><summary>叶片代表什么？</summary>${Object.entries(stages).map(([id,[name,text]])=>`<p>${leaves(id)}${name} · ${text}</p>`).join("")}</details>
+    <a href="/garden/published/">公开笔记 ↗</a>`,
+  ideas: projects.map(p=>`<a class="topic" href="/work/${p.slug}/">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true">${gardenLinks.find(([,id])=>id==="ideas")[3]}</svg>
+    <div><h4>${p.title}</h4><p>${p.summary}</p><small>${p.type} · 示例案例</small></div>
+  </a>`).join(""),
+  books: library,
+}
+const topicBlocks = gardenLinks.map(([name,id,description])=>`
+  <section id="${id}">
+    <h3><a href="/${id}/">${name} <span aria-hidden="true">→</span></a></h3>
+    <p class="plot-description">${description}</p>${collections[id]}
+  </section>`).join("")
+
 export const pages = {
   "index.html": document("首页", "/", `<main class="shell">
     <section class="hero">
@@ -112,17 +133,7 @@ export const pages = {
     </div><div class="hero-art" aria-hidden="true"><canvas id="field" width="640" height="530"></canvas></div></section>
     <section class="garden-home">
       <h2><a href="/garden/">The Garden</a></h2><p class="garden-lead">数字花园是一个由不完美的笔记、文章和想法组成的集合，随着时间的推移慢慢生长。 <a href="/garden/">了解更多 →</a></p>
-      <div class="plots">
-        <section id="essays"><h3>长文</h3><p class="plot-description">${descriptions.essays}</p><div class="essays">
-          ${notes.slice(0,2).map((n,i)=>`<a href="/garden/${n.slug}"><img src="/${n.slug}.svg" alt="" width="360" height="215"><small>${n.type}</small><h4>${n.title}</h4><p>${i?"一条可跟进的记录，应该让下次打开它的人知道什么？":"同一份复盘里，广告、搜索词和投放目标各自能回答什么问题？"}</p></a>`).join("")}
-        </div></section>
-        <section id="notes"><h3>随手记</h3><p class="plot-description">${descriptions.notes}</p>${notes.filter(n=>n.stage).map(n=>`<a class="sprout" href="/garden/${n.slug}">${leaves(n.stage)}${n.title}</a>`).join("")}
-        <details class="key"><summary>叶片代表什么？</summary>${Object.entries(stages).map(([id,[name,text]])=>`<p>${leaves(id)}${name} · ${text}</p>`).join("")}</details><a href="/garden/published/">公开笔记 ↗</a></section>
-        <section id="ideas"><h3>知识沉淀</h3><p class="plot-description">${descriptions.ideas}</p><a href="/work/data-notes/">广告报表，如何变成决策</a><a href="/work/research-desk/">把零散的研究放回一个工作台</a>
-        </section><section id="inspiration"><h3>灵感收集</h3><p class="plot-description">${descriptions.inspiration}</p><div class="idea-tags"><!--published-tags--></div></section>
-        <section id="books"><h3>图书馆</h3><p class="plot-description">${descriptions.books}</p>
-        <div class="library">${shelf}</div></section>
-      </div>
+      <div class="plots">${topicBlocks}</div>
     </section>
     <script type="module" src="/field.js"></script>
   </main>`, "Jasmine 的个人作品与数字花园"),
@@ -154,4 +165,12 @@ for (const [index, p] of projects.entries()) {
 
 function notesList(items = notes) {
   return `<ul class="note-list">${items.map(n => `<li><a href="/garden/${n.slug}"><span class="note-topic">${n.type}</span><span>${n.title}</span><span aria-hidden="true">↗</span></a></li>`).join("")}</ul>`
+}
+
+for (const [name,id,description] of gardenLinks) {
+  pages[`${id}/index.html`] = document(name,"/garden/",`<main class="shell collection">
+    <a class="back-link" href="/#${id}">← The Garden</a>
+    <h1>${name}</h1><p>${description}</p>
+    <div class="plots"><section id="${id}">${collections[id]}</section></div>
+  </main>`,description)
 }
