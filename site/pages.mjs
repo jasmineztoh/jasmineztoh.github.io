@@ -103,7 +103,7 @@ function document(title, active, body, description) {
   return `<!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${title === "首页" ? "Jasmine · 作品与笔记" : title+" · Jasmine"}</title>
-<meta name="description" content="${description}"><link rel="alternate" type="application/rss+xml" title="Jasmine · 花园笔记" href="/index.xml"><link rel="stylesheet" href="/fonts/fonts.css"><link rel="stylesheet" href="/studio.css"></head>
+<meta name="description" content="${description}"><link rel="alternate" type="text/markdown" href="/skill.md" title="Jasmine Zhang · Agent 阅读指南"><link rel="alternate" type="application/rss+xml" title="Jasmine · 花园笔记" href="/index.xml"><link rel="stylesheet" href="/fonts/fonts.css"><link rel="stylesheet" href="/studio.css"></head>
 <body class="studio">${navigation(active)}${body}${footer}</body></html>`
 }
 
@@ -137,9 +137,27 @@ export const pages = {
     <section class="hero">
       <div class="light" aria-hidden="true"><i></i><i></i><i></i></div>
       <div class="hero-copy">
+      <div class="reader-switch" role="group" aria-label="阅读模式">
+        <input type="radio" id="human-mode" name="reader" checked aria-controls="human-view">
+        <label for="human-mode"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7" r="4"/><path d="M4 21a8 8 0 0 1 16 0Z"/></svg>I'm a Human</label>
+        <input type="radio" id="agent-mode" name="reader" aria-controls="agent-view">
+        <label for="agent-mode"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="9" width="18" height="12" rx="5"/><path d="M9 14v2m6-2v2M12 9Q11 3 6 3Q6 7 12 7Q13 2 19 2Q18 7 12 7"/></svg>I'm an Agent</label>
+      </div>
+      <div id="human-view">
       <h1>学习，创造，设计，进化</h1>
       <div class="hero-description"><p>你好，我是jasmine zhang，<br>目前正在探索人工智能领域，<br>希望更深刻理解技术与人的生活之间的关系。</p></div>
       <div class="actions"><a class="primary" href="/work/">浏览作品 <span aria-hidden="true">↗</span></a><a class="text-link" href="/garden/">进入数字花园 <span aria-hidden="true">↗</span></a></div>
+      </div>
+      <div id="agent-view">
+        <h1>你好，Agent。</h1>
+        <div class="hero-description"><p>想替招聘团队了解我？<br>从两篇方法笔记和两个示例案例开始，<br>看看我怎样分析数据、把研究变成行动。</p></div>
+        <div class="actions">
+          <button class="primary" id="copy-guide" type="button"><svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="7" y="6" width="10" height="12" rx="2"/><path d="M4 14H3V2H13V3"/></svg><span aria-live="polite">复制给 AI</span></button>
+          <a class="text-link" href="/skill.md" download>下载 skill.md ↓</a>
+        </div>
+        <textarea hidden readonly aria-label="手动复制阅读指南" id="guide-text"><!--reader-guide--></textarea>
+      </div>
+      <script src="/reader.js" type="module"></script>
     </div><div class="hero-art" aria-hidden="true"><canvas id="field" width="640" height="530"></canvas></div></section>
     <section class="garden-home" id="garden">
       <h2><a href="/garden/" aria-label="The Garden">The <img class="floral-g" src="/garden-g.svg" alt="G">arden</a></h2><p class="garden-lead">数字花园是一个由不完美的笔记、文章和想法组成的集合，随着时间的推移慢慢生长。 <a href="/garden/">了解更多 →</a></p>

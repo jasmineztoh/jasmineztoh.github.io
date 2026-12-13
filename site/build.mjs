@@ -34,6 +34,9 @@ const tags = (await readdir(outputPath("tags/"), {recursive:true}))
     const label = tag.replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;")
     return `<a href="/tags/${tag.split("/").map(encodeURIComponent).join("/")}">#${label}</a>`
   }).join("")
+const guide = await readFile(new URL("./assets/skill.md", import.meta.url), "utf8")
+pages["index.html"] = pages["index.html"].replace("<!--reader-guide-->", () =>
+  guide.replaceAll("&","&amp;").replaceAll("<","&lt;"))
 for (const [name, html] of Object.entries(pages)) {
   const path = outputPath(name)
   await mkdir(dirname(fileURLToPath(path)), { recursive: true })

@@ -77,7 +77,7 @@ let timer
 function updateMotion() {
   clearInterval(timer)
   draw()
-  if (!motion.matches && !document.hidden) {
+  if (!motion.matches && !document.hidden && !document.querySelector("#agent-mode:checked")) {
     const start = performance.now()
     timer = setInterval(() => draw((performance.now() - start) / 10000), 100)
   }
@@ -85,3 +85,5 @@ function updateMotion() {
 updateMotion()
 motion.addEventListener("change", updateMotion)
 document.addEventListener("visibilitychange", updateMotion)
+
+document.querySelector(".reader-switch")?.addEventListener("change", updateMotion)
