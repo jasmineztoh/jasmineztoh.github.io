@@ -12,18 +12,26 @@ const gardenLinks = [
   ["想读书单","wishlist","还未读过，但非常吸引我的书",
     '<path stroke-dasharray="3 4" d="M12 1 22 6.5V17.5L12 23 2 17.5V6.5ZM2 6.5 12 12 22 6.5M12 12V23"/>'],
 ]
-const gardenMenu = gardenLinks.map(([name,id,description,icon])=>`
-  <a href="/#${id}">
+function menuItem(name,href,description,icon) {
+  const tag = href ? "a" : "div"
+  return `<${tag} class="menu-item" ${href ? `href="${href}"` : 'aria-disabled="true"'}>
     <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">${icon}</svg>
     <span><strong>${name}</strong><span>${description}</span></span>
-  </a>`).join("")
+  </${tag}>`
+}
+const gardenMenu = gardenLinks.map(([name,id,description,icon])=>menuItem(name,`/#${id}`,description,icon)).join("")
+const aboutMenu = [
+  menuItem("简历",null,"暂未公开",'<path d="M5 2H15L20 7V22H5ZM15 2V7H20M9 12H16M9 16H14"/>'),
+  menuItem("了解我","/about/","我在做什么，最近在想什么",'<circle cx="12" cy="7" r="4"/><path d="M3 21a9 8 0 0 1 18 0"/>'),
+  menuItem("联系我","#contact","邮箱和社交账号",'<rect x="2" y="4" width="20" height="16" rx="2"/><path d="m3 6 9 7 9-7"/>')
+].join("")
 export function navigation(active) {
   return `<header class="site-header"><div class="shell header-inner">
     <a href="/" aria-label="Jasmine 首页"><img class="garden-mark" src="/z.svg" alt=""></a>
     <nav aria-label="主导航">
       <div class="garden-control"><a href="/garden/">数字花园</a><details name="sections"><summary aria-label="数字花园菜单"></summary><div class="dropdown garden-menu">${gardenMenu}</div></details></div>
       <a href="/work/" ${active==="/work/"?'aria-current="page"':""}>作品展示</a>
-      <details name="sections"><summary>关于</summary><div class="dropdown"><span>简历 · 待补充</span><a href="/about/">了解我</a><a href="#contact">联系我</a></div></details>
+      <details name="sections"><summary>关于</summary><div class="dropdown about-menu">${aboutMenu}</div></details>
     </nav></div></header><script type="module" src="/menu.js"></script>`
 }
 
