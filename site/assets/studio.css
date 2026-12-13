@@ -287,9 +287,9 @@ body:has(.light){overflow-x:clip}
 .plots section>a.topic{display:grid;grid-template-columns:23px 1fr;gap:14px;padding-block:18px}
 .topic svg{color:#415e46;width:23px;margin-top:4px}
 .library{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px 8%;align-items:start}
-.library a{display:block;align-self:end}
-.cover{position:relative;box-shadow:0 5px 14px #38281d26;border-radius:2px;overflow:hidden;font-family:var(--serif)}
-.cover svg{width:100%;height:100%;display:block}
+.library a{display:block;min-width:0}
+.cover{aspect-ratio:2/3;position:relative;box-shadow:0 5px 14px #38281d26;border-radius:2px;overflow:hidden;font-family:var(--serif)}
+.cover svg{display:block;width:100%;height:100%}
 .cover:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#160d0628,transparent 3%,#ffffff42 4%,#24171016 6%,transparent 9%)}
 .cover span{position:absolute;inset:0;display:grid;place-items:center;background:#233729ab;color:white;font:15px var(--sans);opacity:0;transition:opacity .18s}
 .library a:is(:hover,:focus-visible) .cover span{opacity:1}
