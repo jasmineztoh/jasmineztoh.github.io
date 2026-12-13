@@ -1,10 +1,27 @@
-const gardenLinks = [["长文","essays"],["随手记","notes"],["我的洞察","ideas"],["灵感收集","inspiration"],["已读书架","books"],["想读书单","wishlist"]]
-const gardenMenu = gardenLinks.map(([name,id])=>`<a href="/#${id}">${name}</a>`).join("")
+const gardenLinks = [
+  ["长文","essays","围绕感兴趣主题撰写的带有强烈个人观点的文章",
+    '<path fill="currentColor" stroke="none" d="M12 1Q6 8 12 14Q18 8 12 1M1 10Q3 18 11 19Q10 11 1 10M23 10Q21 18 13 19Q14 11 23 10M0 23Q6 16 12 22Q18 16 24 23Z"/>'],
+  ["随手记","notes","一些我还未完全理解的事情的零散笔记，包括部分日记",
+    '<path fill="currentColor" stroke="none" d="M0 6Q3 16 12 17Q10 7 0 6M24 6Q21 16 12 17Q14 7 24 6"/>'],
+  ["知识沉淀","ideas","我从阅读、日常观察和实践得到的知识总结",
+    '<circle cx="12" cy="12" r="10"/><path d="M12 2Q13 10 22 12Q13 14 12 22Q10 13 2 12Q11 10 12 2Z"/>'],
+  ["灵感收集","inspiration","看到的有趣链接、文章、研究资料和一闪而过的念头",
+    '<path d="M20 11 11 20C5 26-2 18 4 12L14 2C18-2 24 4 20 8L10 18C8 20 5 17 7 15L16 6"/>'],
+  ["已读书架","books","我读过的，影响深刻的和想推荐的书",
+    '<path d="M2 4Q7 2 12 6Q17 2 22 4V20Q17 18 12 22Q7 18 2 20ZM12 6V22"/>'],
+  ["想读书单","wishlist","还未读过，但非常吸引我的书",
+    '<path stroke-dasharray="3 4" d="M12 1 22 6.5V17.5L12 23 2 17.5V6.5ZM2 6.5 12 12 22 6.5M12 12V23"/>'],
+]
+const gardenMenu = gardenLinks.map(([name,id,description,icon])=>`
+  <a href="/#${id}">
+    <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">${icon}</svg>
+    <span><strong>${name}</strong><span>${description}</span></span>
+  </a>`).join("")
 export function navigation(active) {
   return `<header class="site-header"><div class="shell header-inner">
     <a href="/" aria-label="Jasmine 首页"><img class="mascot" src="/jasmine.png" alt=""></a>
     <nav aria-label="主导航">
-      <details name="sections"><summary>数字花园</summary><div class="dropdown garden-menu"><a href="/garden/">全部笔记 ↗</a>${gardenMenu}</div></details>
+      <div class="garden-control"><a href="/garden/">数字花园</a><details name="sections"><summary aria-label="数字花园菜单"></summary><div class="dropdown garden-menu">${gardenMenu}</div></details></div>
       <a href="/work/" ${active==="/work/"?'aria-current="page"':""}>作品展示</a>
       <details name="sections"><summary>关于</summary><div class="dropdown"><span>简历 · 待补充</span><a href="/about/">了解我</a><a href="#contact">联系我</a></div></details>
     </nav></div></header><script type="module" src="/menu.js"></script>`
@@ -30,7 +47,7 @@ export const footer = `<footer class="site-footer" id="contact"><div class="shel
     <small>© ${new Date().getFullYear()} Jasmine</small>
   </div>
   <nav aria-label="页脚导航"><div><a href="/">首页</a><a href="/garden/">数字花园</a><a href="/work/">作品展示</a><a href="/about/">了解我</a></div>
-    <div><a href="/#essays">长文</a><a href="/#notes">随手记</a><a href="/#ideas">我的洞察</a><a href="/#books">已读书架</a></div></nav>
+    <div><a href="/#essays">长文</a><a href="/#notes">随手记</a><a href="/#ideas">知识沉淀</a><a href="/#books">已读书架</a></div></nav>
 </div></footer>`
 
 const projects = [
@@ -83,7 +100,7 @@ export const pages = {
           ${notes.slice(0,2).map((n,i)=>`<a href="/garden/${n.slug}"><small>${n.type}</small><h4>${n.title}</h4><p>${i?"一条可跟进的记录，应该让下次打开它的人知道什么？":"同一份复盘里，广告、搜索词和投放目标各自能回答什么问题？"}</p></a>`).join("")}
         </div></section>
         <section id="notes"><h3>随手记</h3><a href="/garden/tending-notes">什么样的笔记值得公开？</a><a href="/garden/published/">公开笔记 ↗</a></section>
-        <section id="ideas"><h3>我的洞察</h3><a href="/work/data-notes/">广告报表，如何变成决策</a><a href="/work/research-desk/">把零散的研究放回一个工作台</a>
+        <section id="ideas"><h3>知识沉淀</h3><a href="/work/data-notes/">广告报表，如何变成决策</a><a href="/work/research-desk/">把零散的研究放回一个工作台</a>
         <details id="inspiration"><summary>灵感收集</summary><p>还没有公开的灵感笔记。</p></details></section>
         <section id="books"><h3>已读书架</h3>
         <div class="shelf"><svg viewBox="0 0 128 76" width="128" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M2 69Q59 68 126 69M20 68l1-48 13 1-1 47m-12-39h13M35 68l1-58 16 1-1 57m-15-11h15m-15 4h15M54 25l13-5 16 44-13 5zM76 68h31V56H81m0 4h22M84 55l-1-8 29-1 1 9z"/></svg>还没有公开的读书记录。</div>
@@ -121,3 +138,4 @@ for (const [index, p] of projects.entries()) {
 function notesList(items = notes) {
   return `<ul class="note-list">${items.map(n => `<li><a href="/garden/${n.slug}"><span class="note-topic">${n.type}</span><span>${n.title}</span><span aria-hidden="true">↗</span></a></li>`).join("")}</ul>`
 }
+

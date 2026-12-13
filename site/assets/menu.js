@@ -27,3 +27,6 @@ document.addEventListener("click", async event => {
   }
   setTimeout(() => button.textContent = "复制", 2000)
 })
+document.addEventListener("focusin", event => {
+  if (!event.target.closest(".site-header details")) closeMenu()
+})
