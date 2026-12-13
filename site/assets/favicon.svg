@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <style>@media (prefers-color-scheme:dark){path{fill:#c4dfbe}}</style>
+  <path fill="#203b2b" transform="translate(-28 12)" d="M45 1H77V2L54 37H63Q73 37 76 26H77L76 39H43V38L66 3H57Q48 3 45 13H44Z"/>
+  <g fill="#415e46">
+    <path d="M2 13Q15 15 14 30Q2 28 2 13M0 32Q6 25 13 32Q6 39 0 32M2 51Q15 49 14 34Q2 36 2 51"/>
+    <path transform="translate(64 0) scale(-1 1)" d="M2 13Q15 15 14 30Q2 28 2 13M0 32Q6 25 13 32Q6 39 0 32M2 51Q15 49 14 34Q2 36 2 51"/>
+  </g>
+</svg>

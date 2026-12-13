@@ -17,6 +17,7 @@ async function decorateQuartz(directory, prefix = "") {
       const isNote = markup.includes('data-quartz-plugin="content-page"')
       const back = isNote ? readingLabel(relative) : '<a class="reading-back" href="/">← 首页</a>'
       const decorated = markup
+        .replace(/<link rel="icon"[^>]*>/g, "").replace("</head>", '<link rel="icon" type="image/svg+xml" href="/favicon.svg"></head>')
         .replace(/<aside class="left sidebar"[^>]*>/, tag => tag + back)
         .replaceAll('<sup class="footnote-ref">', '&#8288;<sup class="footnote-ref">')
         .replace("</head>", '<link rel="stylesheet" href="/fonts/fonts.css"><link rel="stylesheet" href="/fonts/song/index.css"><link rel="stylesheet" href="/studio.css"><script type="module" src="/sidenotes.js"></script></head>')
