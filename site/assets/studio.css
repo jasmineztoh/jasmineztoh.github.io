@@ -266,8 +266,9 @@ body:has(.light){overflow-x:clip}
 .sprout svg,.key svg{flex:none;color:#415e46;margin-top:3px}
 .plots #notes .plot-description{margin-bottom:8px}
 .collection:has(#notes)>p{margin-bottom:8px}
-.key{display:flex;flex-wrap:wrap;gap:2px 16px;margin-bottom:8px;font:13px/1.55 var(--sans);color:var(--muted)}
-.key span{display:flex;align-items:center;gap:6px}
+.key{display:grid;gap:4px;margin-bottom:8px;font:13px/1.55 var(--sans);color:var(--muted)}
+.key span{display:grid;grid-template-columns:14px 3em 1fr;align-items:center;gap:9px}
+.key b{font-weight:400;color:var(--ink)}
 .key svg{width:14px;height:14px;margin:0}
 @media(max-width:900px){
  .hero{min-height:max(460px,calc(100svh - 250px))}

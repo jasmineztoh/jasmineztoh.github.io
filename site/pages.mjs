@@ -115,7 +115,7 @@ const collections = {
       <p>${i?"一条可跟进的记录，应该让下次打开它的人知道什么？":"同一份复盘里，广告、搜索词和投放目标各自能回答什么问题？"}</p>
       <small><time datetime="2026-12-12">2026 年 12 月 12 日</time>${leaves("seedling")}</small>
     </a>`).join("")}</div>`,
-  notes: `<div class="key" role="group" aria-label="叶片代表的成熟度">${Object.entries(stages).map(([id,[name,text]])=>`<span>${leaves(id)}${name} · ${text}</span>`).join("")}</div>
+  notes: `<div class="key" role="group" aria-label="叶片代表的成熟度">${Object.entries(stages).map(([id,[name,text]])=>`<span>${leaves(id)}<b>${name}</b>${text}</span>`).join("")}</div>
     ${notes.filter(n=>n.stage).map(n=>`<a class="sprout" href="/garden/${n.slug}">${leaves(n.stage)}${n.title}</a>`).join("")}`,
   ideas: projects.map(p=>`<a class="topic" href="/work/${p.slug}/">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true">${gardenLinks.find(([,id])=>id==="ideas")[3]}</svg>
