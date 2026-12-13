@@ -312,3 +312,35 @@ body:has(.light){overflow-x:clip}
 .idea-tags a{padding:6px 15px;border:1px solid #d4ddcf;border-radius:6px;background:#edf1e8;color:#35553f;font-size:15px;overflow-wrap:anywhere}
 .idea-tags a:hover{background:#dfe9db}
 .garden-home .floral-g{display:inline-block;width:.93em;height:auto;vertical-align:-.15em;margin:0 -.11em 0 -.06em}
+
+/* Keep the glass surface separate from the dropdown layers. */
+.site-header .header-inner nav{position:relative;isolation:isolate;gap:4px;padding:4px;color:#203428}
+.site-header .header-inner nav::before{
+  content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;border-radius:999px;
+  background:linear-gradient(155deg,#ffffff75,#f2f7ed38 55%,#fcfff858);
+  border:1px solid #ffffff85;
+  box-shadow:inset 0 1px 1px #ffffff94,inset 0 -1px 2px #42533c14,0 4px 14px #22372112;
+  -webkit-backdrop-filter:blur(14px) saturate(125%);
+  backdrop-filter:blur(14px) saturate(125%)
+}
+.site-header nav>:is(a,.garden-control,details){
+  border-radius:999px;padding:0 14px;line-height:42px;transition:background-color .2s
+}
+.site-header nav>:is(.garden-control,details){padding-right:5px}
+.site-header nav>:is(a,.garden-control,details):is(:hover,:focus-within,[open],[aria-current]),
+.site-header .garden-control:has(details[open]){background:#ffffff61;box-shadow:inset 0 1px #ffffff73}
+.site-header nav .dropdown{top:calc(100% + 10px)}
+.site-header nav .garden-control>a{padding:0}
+@media(max-width:760px){
+ .site-header nav .garden-menu{right:0;transform:none;width:min(600px,calc(100vw - 52px))}
+ .site-header nav>:is(a,.garden-control,details){padding-inline:7px}
+ .site-header nav>:is(.garden-control,details){padding-right:0}
+}
+@media(max-width:400px){
+ .site-header .header-inner{margin-inline:10px;gap:4px}
+ .site-header .header-inner nav{gap:0;padding:3px}
+ .site-header nav>:is(a,.garden-control,details){padding-left:5px}
+ .site-header nav summary:after,.site-header .garden-control summary:after{margin-inline:7px;width:7px;height:7px}
+ .garden-control summary{width:22px}
+ .site-header nav .dropdown{width:calc(100vw - 44px)}
+}
