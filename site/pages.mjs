@@ -142,7 +142,7 @@ export const pages = {
       <div class="actions"><a class="primary" href="/work/">浏览作品 <span aria-hidden="true">↗</span></a><a class="text-link" href="/garden/">进入数字花园 <span aria-hidden="true">↗</span></a></div>
     </div><div class="hero-art" aria-hidden="true"><canvas id="field" width="640" height="530"></canvas></div></section>
     <section class="garden-home" id="garden">
-      <h2><a href="/garden/">The Garden</a></h2><p class="garden-lead">数字花园是一个由不完美的笔记、文章和想法组成的集合，随着时间的推移慢慢生长。 <a href="/garden/">了解更多 →</a></p>
+      <h2><a href="/garden/" aria-label="The Garden">The <img class="floral-g" src="/garden-g.svg" alt="G">arden</a></h2><p class="garden-lead">数字花园是一个由不完美的笔记、文章和想法组成的集合，随着时间的推移慢慢生长。 <a href="/garden/">了解更多 →</a></p>
       <div class="plots">${topicBlocks}</div>
     </section>
     <script type="module" src="/field.js"></script>

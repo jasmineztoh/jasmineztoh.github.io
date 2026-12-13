@@ -311,3 +311,4 @@ body:has(.light){overflow-x:clip}
 .idea-tags{display:flex;gap:10px;flex-wrap:wrap}
 .idea-tags a{padding:6px 15px;border:1px solid #d4ddcf;border-radius:6px;background:#edf1e8;color:#35553f;font-size:15px;overflow-wrap:anywhere}
 .idea-tags a:hover{background:#dfe9db}
+.garden-home .floral-g{display:inline-block;width:.93em;height:auto;vertical-align:-.15em;margin:0 -.11em 0 -.06em}
