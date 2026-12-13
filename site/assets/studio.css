@@ -110,7 +110,7 @@ body[data-slug="garden/index"] .popover-hint>p{color:var(--muted)}
 
 /* Garden edition */
 :root{--paper:#f8f7f2;--ink:#262e26;--muted:#596256;--rust:#496249;--line:#d9dcd2}
-.site-header .mascot{display:block;width:72px;height:72px;margin-left:-12px}
+.site-header .garden-mark{display:block;width:90px;height:44px;object-fit:contain;margin:0}
 .header-inner{border:0}
 body:has(.light) .site-header{background:transparent}
 .site-header nav,.site-header nav a{font:16px/1.6 var(--sans)}
@@ -163,7 +163,7 @@ body:has(.light){overflow-x:clip}
 .hero-description{font-size:16px}
 }
 @media(max-width:650px){
-.site-header .mascot{width:56px;height:56px}
+.site-header .garden-mark{width:clamp(48px,16vw,72px)}
 .site-header nav,.site-header nav a{font-size:14px}
 .hero{padding:42px 0 50px}
 .hero h1{font-size:clamp(20px,6.7vw,35px);line-height:1.6}

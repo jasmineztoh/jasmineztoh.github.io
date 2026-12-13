@@ -19,7 +19,7 @@ const gardenMenu = gardenLinks.map(([name,id,description,icon])=>`
   </a>`).join("")
 export function navigation(active) {
   return `<header class="site-header"><div class="shell header-inner">
-    <a href="/" aria-label="Jasmine 首页"><img class="mascot" src="/jasmine.png" alt=""></a>
+    <a href="/" aria-label="Jasmine 首页"><img class="garden-mark" src="/z.svg" alt=""></a>
     <nav aria-label="主导航">
       <div class="garden-control"><a href="/garden/">数字花园</a><details name="sections"><summary aria-label="数字花园菜单"></summary><div class="dropdown garden-menu">${gardenMenu}</div></details></div>
       <a href="/work/" ${active==="/work/"?'aria-current="page"':""}>作品展示</a>
@@ -138,4 +138,3 @@ for (const [index, p] of projects.entries()) {
 function notesList(items = notes) {
   return `<ul class="note-list">${items.map(n => `<li><a href="/garden/${n.slug}"><span class="note-topic">${n.type}</span><span>${n.title}</span><span aria-hidden="true">↗</span></a></li>`).join("")}</ul>`
 }
-

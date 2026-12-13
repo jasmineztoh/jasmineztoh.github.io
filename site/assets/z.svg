@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 40">
+  <g fill="#415e46">
+    <path id="sprig" d="M0 20Q13 9 29 20Q14 31 0 20M18 1Q34 2 35 19Q19 15 18 1M18 39Q34 38 35 21Q19 25 18 39"/>
+    <use href="#sprig" transform="translate(120 0) scale(-1 1)"/>
+  </g>
+  <path fill="#203b2b" d="M45 1H77V2L54 37H63Q73 37 76 26H77L76 39H43V38L66 3H57Q48 3 45 13H44Z"/>
+</svg>
