@@ -14,7 +14,10 @@ async function decorateQuartz(directory, prefix = "") {
       await decorateQuartz(path, relative + "/")
     } else if (entry.name.endsWith(".html")) {
       const markup = await readFile(path, "utf8")
+      const isNote = markup.includes('data-quartz-plugin="content-page"')
+      const back = isNote ? '<a class="reading-back" href="/garden/">← 数字花园</a>' : '<a class="reading-back" href="/">← 首页</a>'
       const decorated = markup
+        .replace(/<aside class="left sidebar"[^>]*>/, tag => tag + back)
         .replace("</head>", '<link rel="stylesheet" href="/fonts/fonts.css"><link rel="stylesheet" href="/studio.css"></head>')
         .replace(/<body[^>]*>/, tag => `${tag}${navigation("/garden/")}`)
         .replace("</body>", `${footer}</body>`)
