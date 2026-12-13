@@ -1,14 +1,22 @@
-import { library } from "./library.mjs"
+import { library, bookGrid } from "./library.mjs"
 const gardenLinks = [
   ["长文","essays","围绕感兴趣主题撰写的带有强烈个人观点的文章",
     '<path fill="currentColor" stroke="none" d="M12 1Q6 8 12 14Q18 8 12 1M1 10Q3 18 11 19Q10 11 1 10M23 10Q21 18 13 19Q14 11 23 10M0 23Q6 16 12 22Q18 16 24 23Z"/>'],
   ["随手记","notes","一些我还未完全理解的事情的零散笔记，包括部分日记",
     '<path fill="currentColor" stroke="none" d="M0 6Q3 16 12 17Q10 7 0 6M24 6Q21 16 12 17Q14 7 24 6"/>'],
-  ["知识主题沉淀","ideas","源于我的观察与研究",
+  ["知识沉淀","ideas","我从阅读、日常观察和实践得到的知识总结",
     '<circle cx="12" cy="12" r="10"/><path d="M12 2Q13 10 22 12Q13 14 12 22Q10 13 2 12Q11 10 12 2Z"/>'],
-  ["图书馆","books","我读过的和我想读的书",
+  ["灵感收集","inspiration","看到的有趣链接、文章、研究资料和一闪而过的念头",
+    '<path d="M20 11 11 20C5 26-2 18 4 12L14 2C18-2 24 4 20 8L10 18C8 20 5 17 7 15L16 6"/>'],
+  ["已读书架","read","我读过的，影响深刻的和想推荐的书",
     '<path d="M2 4Q7 2 12 6Q17 2 22 4V20Q17 18 12 22Q7 18 2 20ZM12 6V22"/>'],
-
+  ["想读书单","wishlist","还未读过，但非常吸引我的书",
+    '<path stroke-dasharray="3 4" d="M12 1 22 6.5V17.5L12 23 2 17.5V6.5ZM2 6.5 12 12 22 6.5M12 12V23"/>'],
+]
+const homeLinks = [
+  gardenLinks[0], gardenLinks[1],
+  ["知识主题沉淀","ideas","源于我的观察与研究"],
+  ["图书馆","books","我读过的和我想读的书"]
 ]
 function menuItem(name,href,description,icon) {
   const tag = href ? "a" : "div"
@@ -114,8 +122,11 @@ const collections = {
     <div><h4>${p.title}</h4><p>${p.summary}</p><small>${p.type} · 示例案例</small></div>
   </a>`).join(""),
   books: library,
+  inspiration: '<div class="idea-tags"><!--published-tags--></div>',
+  read: bookGrid(0,3),
+  wishlist: bookGrid(3,6),
 }
-const topicBlocks = gardenLinks.map(([name,id,description])=>`
+const topicBlocks = homeLinks.map(([name,id,description])=>`
   <section id="${id}">
     <h3><a href="/${id}/">${name} <span aria-hidden="true">→</span></a></h3>
     <p class="plot-description">${description}</p>${collections[id]}
@@ -130,7 +141,7 @@ export const pages = {
       <div class="hero-description"><p>你好，我是jasmine zhang，<br>目前正在探索人工智能领域，<br>希望更深刻理解技术与人的生活之间的关系。</p></div>
       <div class="actions"><a class="primary" href="/work/">浏览作品 <span aria-hidden="true">↗</span></a><a class="text-link" href="/garden/">进入数字花园 <span aria-hidden="true">↗</span></a></div>
     </div><div class="hero-art" aria-hidden="true"><canvas id="field" width="640" height="530"></canvas></div></section>
-    <section class="garden-home">
+    <section class="garden-home" id="garden">
       <h2><a href="/garden/">The Garden</a></h2><p class="garden-lead">数字花园是一个由不完美的笔记、文章和想法组成的集合，随着时间的推移慢慢生长。 <a href="/garden/">了解更多 →</a></p>
       <div class="plots">${topicBlocks}</div>
     </section>
@@ -166,10 +177,11 @@ function notesList(items = notes) {
   return `<ul class="note-list">${items.map(n => `<li><a href="/garden/${n.slug}"><span class="note-topic">${n.type}</span><span>${n.title}</span><span aria-hidden="true">↗</span></a></li>`).join("")}</ul>`
 }
 
-for (const [name,id,description] of gardenLinks) {
+for (const [name,id,description] of [...gardenLinks, homeLinks.find(([,key])=>key==="books")]) {
+  const anchor = homeLinks.some(([,key])=>key===id) ? id : id==="inspiration" ? "garden" : "books"
   pages[`${id}/index.html`] = document(name,"/garden/",`<main class="shell collection">
-    <a class="back-link" href="/#${id}">← The Garden</a>
+    <a class="back-link" href="/#${anchor}">← The Garden</a>
     <h1>${name}</h1><p>${description}</p>
-    <div class="plots"><section id="${id}">${collections[id]}</section></div>
+    ${["read","wishlist"].includes(id) ? `<p>示例书目 · <a href="/books/">查看全部图书 →</a></p>` : ""}<div class="plots"><section id="${id}">${collections[id]}</section></div>
   </main>`,description)
 }

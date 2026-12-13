@@ -307,3 +307,6 @@ body:has(.light){overflow-x:clip}
 .collection #notes,.collection #ideas{max-width:640px}
 @media(max-width:950px){.library{grid-template-columns:repeat(2,minmax(0,1fr))}.library strong{font-size:17px}}
 @media(prefers-reduced-motion:reduce){.cover span,.plots h3 span{transition:none}}
+.idea-tags{display:flex;gap:10px;flex-wrap:wrap}
+.idea-tags a{padding:6px 15px;border:1px solid #d4ddcf;border-radius:6px;background:#edf1e8;color:#35553f;font-size:15px;overflow-wrap:anywhere}
+.idea-tags a:hover{background:#dfe9db}

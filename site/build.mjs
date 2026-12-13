@@ -26,10 +26,18 @@ async function decorateQuartz(directory, prefix = "") {
 
 const { fileURLToPath } = await import("node:url")
 await decorateQuartz(fileURLToPath(output))
+// Only use tag pages emitted by Quartz for published content.
+const tags = (await readdir(outputPath("tags/"), {recursive:true}))
+  .filter(file => file.endsWith(".html") && !["index.html","发布测试.html"].includes(file))
+  .sort().map(file => {
+    const tag = file.slice(0,-5).replaceAll("\\","/")
+    const label = tag.replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;")
+    return `<a href="/tags/${tag.split("/").map(encodeURIComponent).join("/")}">#${label}</a>`
+  }).join("")
 for (const [name, html] of Object.entries(pages)) {
   const path = outputPath(name)
   await mkdir(dirname(fileURLToPath(path)), { recursive: true })
-  await writeFile(path, html)
+  await writeFile(path, html.replace("<!--published-tags-->", () => tags || "暂无公开标签"))
 }
 await cp(new URL("./assets/", import.meta.url), output, { recursive: true })
 await buildFonts(output)

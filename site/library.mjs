@@ -13,7 +13,7 @@ const editions = [
   ["人类简史","尤瓦尔·赫拉利","#313849","#f2e4c5",
     '<circle cx="59" cy="70" r="35" fill="#c57554"/><path d="M23 74Q94 15 100 74Q69 108 23 74Z"/><circle cx="65" cy="69" r="15" fill="#313849"/>']
 ]
-export const library = `<div class="library">${editions.map(([title,author,paper,ink,art])=>`
+export const bookGrid = (start,end) => `<div class="library">${editions.slice(start,end).map(([title,author,paper,ink,art])=>`
   <a href="https://www.google.com/search?tbm=bks&amp;q=${encodeURIComponent(title+' '+author)}" target="_blank" rel="noopener noreferrer" aria-label="在 Google 图书搜索《${title}》 · ${author}（新标签页）">
     <div class="cover" style="background-color:${paper};color:${ink}">
       <svg viewBox="0 0 120 180" fill="currentColor" aria-hidden="true">
@@ -25,3 +25,4 @@ export const library = `<div class="library">${editions.map(([title,author,paper
     </div>
     <strong>${title}</strong><small>${author}</small>
   </a>`).join("")}</div>`
+export const library = bookGrid()
