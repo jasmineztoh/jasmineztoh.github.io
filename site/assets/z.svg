@@ -1,7 +1,31 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 40">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -6 120 52">
+  <style>
+    @media (prefers-reduced-motion: no-preference) {
+      .leaves path { transform-origin:35px 20px; animation:sway 5.8s ease-in-out infinite }
+      .leaves .middle { transform-origin:29px 20px; animation-duration:6.7s; animation-delay:-.5s }
+      .leaves .lower { animation-duration:5.2s; animation-delay:-1s }
+      .right path { animation-delay:-2s }
+      .right .middle { animation-delay:-2.6s }
+      .right .lower { animation-delay:-3s }
+    }
+    @keyframes sway {
+      0%,100% { transform:rotate(-5deg) }
+      36% { transform:rotate(8deg) }
+      62% { transform:rotate(1deg) }
+      76% { transform:rotate(3deg) }
+    }
+  </style>
   <g fill="#415e46">
-    <path id="sprig" d="M0 20Q13 9 29 20Q14 31 0 20M18 1Q34 2 35 19Q19 15 18 1M18 39Q34 38 35 21Q19 25 18 39"/>
-    <use href="#sprig" transform="translate(120 0) scale(-1 1)"/>
+    <g class="leaves">
+      <path d="M18 1Q34 2 35 19Q19 15 18 1"/>
+      <path class="middle" d="M0 20Q13 9 29 20Q14 31 0 20"/>
+      <path class="lower" d="M18 39Q34 38 35 21Q19 25 18 39"/>
+    </g>
+    <g class="leaves right" transform="translate(120 0) scale(-1 1)">
+      <path d="M18 1Q34 2 35 19Q19 15 18 1"/>
+      <path class="middle" d="M0 20Q13 9 29 20Q14 31 0 20"/>
+      <path class="lower" d="M18 39Q34 38 35 21Q19 25 18 39"/>
+    </g>
   </g>
   <path fill="#203b2b" d="M45 1H77V2L54 37H63Q73 37 76 26H77L76 39H43V38L66 3H57Q48 3 45 13H44Z"/>
 </svg>
