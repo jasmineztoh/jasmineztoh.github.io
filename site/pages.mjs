@@ -86,6 +86,13 @@ const notes = [
   { slug: "tending-notes", stage: "budding", type: "数字花园", title: "什么样的笔记值得公开？" },
 ]
 
+export function readingLabel(path) {
+  const entry = notes.find(n=>path === `garden/${n.slug}.html`)
+  if (!entry) return '<a class="reading-back" href="/garden/">← 数字花园</a>'
+  const stage = entry.stage || "seedling"
+  return `<div class="reading-label"><a href="/${entry.stage ? "notes" : "essays"}/">${entry.stage ? "随手记" : "长文"}</a>${leaves(stage)}${stages[stage][0]}</div>`
+}
+
 function art(kind) {
   return kind === "report"
     ? `<div class="project-art report" aria-hidden="true"><div class="mock report-sheet"><div class="mock-top"><i></i><i></i><i></i></div><div class="mock-body"><div class="mock-text"><i></i><i></i><i></i></div><div class="mock-chart">${[26,48,35,67,55,79,62,92,76].map(v=>`<b style="--bar:${v}%"></b>`).join("")}</div><div class="mock-legend"><i></i><i></i></div></div></div></div>`

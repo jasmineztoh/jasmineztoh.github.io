@@ -35,6 +35,10 @@ configuration:
         highlight: "#0000000a"
         textHighlight: "#e7e7e7"
 plugins:
+  - source: "@quartz-community/github-flavored-markdown"
+    enabled: true
+    options: { enableSmartyPants: false, linkHeadings: false }
+    order: 30
   - source: "@quartz-community/obsidian-flavored-markdown"
     enabled: true
     order: 40

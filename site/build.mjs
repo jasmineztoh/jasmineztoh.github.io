@@ -1,7 +1,7 @@
 import { cp, mkdir, readFile, readdir, writeFile } from "node:fs/promises"
 import { dirname, join } from "node:path"
 import { buildFonts } from "./fonts.mjs"
-import { footer, navigation, pages } from "./pages.mjs"
+import { footer, navigation, pages, readingLabel } from "./pages.mjs"
 
 const output = new URL("../public/", import.meta.url)
 const outputPath = path => new URL(path, output)
@@ -15,10 +15,11 @@ async function decorateQuartz(directory, prefix = "") {
     } else if (entry.name.endsWith(".html")) {
       const markup = await readFile(path, "utf8")
       const isNote = markup.includes('data-quartz-plugin="content-page"')
-      const back = isNote ? '<a class="reading-back" href="/garden/">← 数字花园</a>' : '<a class="reading-back" href="/">← 首页</a>'
+      const back = isNote ? readingLabel(relative) : '<a class="reading-back" href="/">← 首页</a>'
       const decorated = markup
         .replace(/<aside class="left sidebar"[^>]*>/, tag => tag + back)
-        .replace("</head>", '<link rel="stylesheet" href="/fonts/fonts.css"><link rel="stylesheet" href="/studio.css"></head>')
+        .replaceAll('<sup class="footnote-ref">', '&#8288;<sup class="footnote-ref">')
+        .replace("</head>", '<link rel="stylesheet" href="/fonts/fonts.css"><link rel="stylesheet" href="/fonts/song/index.css"><link rel="stylesheet" href="/studio.css"><script type="module" src="/sidenotes.js"></script></head>')
         .replace(/<body[^>]*>/, tag => `${tag}${navigation("/garden/")}`)
         .replace("</body>", `${footer}</body>`)
       if (decorated === markup) throw new Error(`Could not apply the site layout to ${relative}`)
@@ -47,6 +48,10 @@ for (const [name, html] of Object.entries(pages)) {
 }
 await cp(new URL("./assets/", import.meta.url), output, { recursive: true })
 await buildFonts(output)
+const song = new URL("../node_modules/@fontsource-variable/noto-serif-sc/",import.meta.url)
+for (const part of ["index.css","files","LICENSE"]) {
+  await cp(new URL(part,song),outputPath("fonts/song/"+part),{recursive:true})
+}
 await writeFile(outputPath("release.json"), JSON.stringify({ revision: process.env.GITHUB_SHA || "local" }) + "\n")
 import { willow } from "./willow.mjs"
 for (const seed of [13, 61]) await writeFile(outputPath(`willow-${seed}.svg`), willow(seed))

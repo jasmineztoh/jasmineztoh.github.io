@@ -44,6 +44,7 @@
   "dependencies": {
     "@clack/prompts": "^1.8.0",
     "@floating-ui/dom": "^1.7.4",
+    "@fontsource-variable/noto-serif-sc": "^5.3.2",
     "@free-fonts/lxgw-wenkai": "1.0.1",
     "@ibm/plex-sans-sc": "1.1.0",
     "@myriaddreamin/rehype-typst": "^0.7.0",
