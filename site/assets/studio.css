@@ -124,7 +124,7 @@ details[open]>summary:after{transform:rotate(225deg);margin-bottom:0}
 body:has(.light){overflow-x:clip}
 .hero{grid-template-columns:62% 38%;min-height:520px;padding:48px 0 72px}
 .hero h1{font-size:clamp(30px,4.05vw,57px);white-space:nowrap;line-height:1.45;letter-spacing:-.04em}
-.hero-description{max-width:36em;font-size:17px;line-height:1.85;color:#374136;margin-top:22px;text-wrap:pretty}
+.hero-description{max-width:36em;font-size:18px;line-height:1.85;color:#374136;margin-top:22px;text-wrap:pretty}
 .hero-description p{margin:8px 0}
 .hero-art{background:none;opacity:.13;filter:grayscale(1);mix-blend-mode:multiply}
 .hero .primary{border-radius:30px;padding:11px 21px}
@@ -160,14 +160,14 @@ body:has(.light){overflow-x:clip}
 @media(max-width:880px){
 .light{top:-70px}
 .hero{grid-template-columns:72% 28%}
-.hero-description{font-size:16px}
+.hero-description{font-size:17px}
 }
 @media(max-width:650px){
 .site-header .garden-mark{width:clamp(48px,16vw,72px)}
 .site-header nav,.site-header nav a{font-size:14px}
 .hero{padding:42px 0 50px}
 .hero h1{font-size:clamp(20px,6.7vw,35px);line-height:1.6}
-.hero-description{font-size:15px}
+.hero-description{font-size:16px}
 .hero-art{position:absolute;bottom:0;right:-15px;width:42%;opacity:.07}
 .light{top:-64px}
 .light i{width:85%;bottom:21%;opacity:.15;filter:blur(9px)}

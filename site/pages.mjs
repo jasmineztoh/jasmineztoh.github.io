@@ -96,7 +96,7 @@ export const pages = {
       <div class="light" aria-hidden="true"><i></i><i></i><i></i></div>
       <div class="hero-copy">
       <h1>学习，创造，设计，进化</h1>
-      <div class="hero-description"><p>Hi,<br>我喜欢阅读，独立思考与创造，<br>目前正在探索AI,技术与人的生活之间的关系。</p></div>
+      <div class="hero-description"><p>你好，我是jasmine zhang，<br>目前正在探索人工智能领域，<br>希望更深刻理解技术与人的生活之间的关系。</p></div>
       <div class="actions"><a class="primary" href="/work/">浏览作品 <span aria-hidden="true">↗</span></a><a class="text-link" href="/garden/">进入数字花园 <span aria-hidden="true">↗</span></a></div>
     </div><div class="hero-art" aria-hidden="true"><canvas id="field" width="640" height="530"></canvas></div></section>
     <section class="garden-home">
