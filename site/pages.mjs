@@ -95,7 +95,7 @@ export const pages = {
     <section class="hero">
       <div class="light" aria-hidden="true"><i></i><i></i><i></i></div>
       <div class="hero-copy">
-      <h1>对世界保持好奇，<br>用思考理解它，<span class="phrase">用创造参与它。</span></h1>
+      <h1>学习，创造，设计，进化</h1>
       <div class="hero-description"><p>你好，我是 Jasmine。</p>
       <p>我喜欢阅读、独立思考和动手创造，<br class="desktop-break">目前正在探索人工智能、技术与人的生活之间的关系。</p>
       <p>这里是我的数字花园，记录我感兴趣的问题、<br class="desktop-break">尚未成熟的想法，以及从想法走向现实的实践。</p></div>
