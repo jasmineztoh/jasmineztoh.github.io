@@ -38,7 +38,7 @@ export async function buildFonts(output) {
       const family = face.match(/font-family:\s*([^;]+);/)?.[1]
       if (!family) throw new Error(`Missing font family in ${css}`)
       assets.set(name, new URL(font, sheet))
-      styles.push(`@font-face{font-family:${family};font-style:normal;font-weight:${weight};font-display:swap;src:url("./${folder}/${name}") format("woff2");unicode-range:${range}}`)
+      styles.push(`@font-face{font-family:${family};font-style:normal;font-weight:${weight};font-display:optional;src:url("./${folder}/${name}") format("woff2");unicode-range:${range}}`)
     }
     if (assets.size === 0) throw new Error(`No webfont subsets found in ${css}`)
     await Promise.all(Array.from(assets, ([name, asset]) => copyFile(asset, new URL(name, destination))))

@@ -42,6 +42,9 @@ const tags = (await readdir(outputPath("tags/"), {recursive:true}))
 const guide = await readFile(new URL("./assets/skill.md", import.meta.url), "utf8")
 pages["index.html"] = pages["index.html"].replace("<!--reader-guide-->", () =>
   guide.replaceAll("&","&amp;").replaceAll("<","&lt;"))
+// The homepage embeds only the glyphs used by its heading, intro and navigation.
+const heroFonts = await readFile(new URL("./hero-fonts.css", import.meta.url), "utf8")
+pages["index.html"] = pages["index.html"].replace("</head>", () => "<style>"+heroFonts+"</style></head>")
 for (const [name, html] of Object.entries(pages)) {
   const path = outputPath(name)
   await mkdir(dirname(fileURLToPath(path)), { recursive: true })
@@ -50,9 +53,11 @@ for (const [name, html] of Object.entries(pages)) {
 await cp(new URL("./assets/", import.meta.url), output, { recursive: true })
 await buildFonts(output)
 const song = new URL("../node_modules/@fontsource-variable/noto-serif-sc/",import.meta.url)
-for (const part of ["index.css","files","LICENSE"]) {
+for (const part of ["files","LICENSE"]) {
   await cp(new URL(part,song),outputPath("fonts/song/"+part),{recursive:true})
 }
+const songCss = await readFile(new URL("index.css",song), "utf8")
+await writeFile(outputPath("fonts/song/index.css"), songCss.replaceAll("font-display: swap", "font-display: optional"))
 await writeFile(outputPath("release.json"), JSON.stringify({ revision: process.env.GITHUB_SHA || "local" }) + "\n")
 import { willow } from "./willow.mjs"
 for (const seed of [13, 61]) await writeFile(outputPath(`willow-${seed}.svg`), willow(seed))
