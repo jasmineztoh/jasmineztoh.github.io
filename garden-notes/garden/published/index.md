@@ -1,6 +1,6 @@
 ---
-title: Obsidian 发布
+title: 文章归档
 publish: true
 ---
 
-从 Obsidian 选取的公开文章。
+按主题浏览我的写作与作品。

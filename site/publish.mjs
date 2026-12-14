@@ -5,7 +5,7 @@ import { published, syncNotes } from "./sync-notes.mjs"
 
 const settings = JSON.parse(await readFile(new URL("../.publish-local.json", import.meta.url), "utf8"))
 const preview = process.argv.includes("--local")
-const git = (...args) => execFileSync("git", args, { encoding: "utf8", stdio: ["ignore", "pipe", "inherit"] }).trim()
+const git = (...args) => execFileSync("git", process.platform === "win32" ? ["-c", "http.sslBackend=openssl", ...args] : args, { encoding: "utf8", stdio: ["ignore", "pipe", "inherit"] }).trim()
 
 if (!preview) {
   if (git("branch", "--show-current") !== "main") throw new Error("发布前请切换到 main 分支。")

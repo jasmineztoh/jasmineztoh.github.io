@@ -1,6 +1,6 @@
 ---
 title: 什么样的笔记值得公开？
-publish: true
+publish: false
 tags:
   - 数字花园
 ---

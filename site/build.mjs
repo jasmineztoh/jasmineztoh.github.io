@@ -1,3 +1,4 @@
+import { writing } from "./writing.mjs"
 import { cp, mkdir, readFile, readdir, writeFile } from "node:fs/promises"
 import { dirname, join } from "node:path"
 import { buildFonts } from "./fonts.mjs"
@@ -39,7 +40,9 @@ const tags = (await readdir(outputPath("tags/"), {recursive:true}))
     const label = tag.replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;")
     return `<a href="/tags/${tag.split("/").map(encodeURIComponent).join("/")}">#${label}</a>`
   }).join("")
-const guide = await readFile(new URL("./assets/skill.md", import.meta.url), "utf8")
+const intro = await readFile(new URL("./assets/skill.md", import.meta.url), "utf8")
+const guideOrder = ["work", "ideas", "essays", "notes", "books"]
+const guide = intro + guideOrder.flatMap(group => writing.filter(n => n.group === group)).map(n => "- " + n.section + " · [" + n.title.replaceAll("]","\\]") + "](https://jasmineztoh.github.io" + n.href + ")\n").join("")
 pages["index.html"] = pages["index.html"].replace("<!--reader-guide-->", () =>
   guide.replaceAll("&","&amp;").replaceAll("<","&lt;"))
 // The homepage embeds only the glyphs used by its heading, intro and navigation.
@@ -51,6 +54,7 @@ for (const [name, html] of Object.entries(pages)) {
   await writeFile(path, html.replace("<!--published-tags-->", () => tags || "暂无公开标签"))
 }
 await cp(new URL("./assets/", import.meta.url), output, { recursive: true })
+await writeFile(outputPath("skill.md"), guide)
 await buildFonts(output)
 const song = new URL("../node_modules/@fontsource-variable/noto-serif-sc/",import.meta.url)
 for (const part of ["files","LICENSE"]) {
@@ -61,3 +65,16 @@ await writeFile(outputPath("fonts/song/index.css"), songCss.replaceAll("font-dis
 await writeFile(outputPath("release.json"), JSON.stringify({ revision: process.env.GITHUB_SHA || "local" }) + "\n")
 import { willow } from "./willow.mjs"
 for (const seed of [13, 61]) await writeFile(outputPath(`willow-${seed}.svg`), willow(seed))
+
+// Keep tag pages and generated folders out of the subscription feed.
+const feed = writing.slice(0, 30).map(n => {
+  const url = "https://jasmineztoh.github.io" + n.href
+  const date = Date.parse(n.date)
+  return `<item><title>${n.title}</title><link>${url}</link><guid>${url}</guid>
+    <description>${n.summary}</description>${Number.isFinite(date) ? "<pubDate>" + new Date(date).toUTCString() + "</pubDate>" : ""}</item>`
+})
+await writeFile(outputPath("index.xml"), `<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0"><channel><title>Jasmine · 数字花园</title>
+<link>https://jasmineztoh.github.io/</link><description>最新文章与作品</description>
+${feed.join("\n")}
+</channel></rss>\n`)

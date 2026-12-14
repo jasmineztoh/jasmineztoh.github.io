@@ -102,6 +102,6 @@ export async function syncNotes(source) {
   }
   const indexPath = resolve(output, index)
   if (existing.includes(index) && await realpath(indexPath) !== indexPath) throw new Error("目录页路径已重定向。")
-  await writeFile(indexPath, "---\ntitle: Obsidian 发布\npublish: true\n---\n\n从 Obsidian 选取的公开文章。\n")
+  await writeFile(indexPath, "---\ntitle: 文章归档\npublish: true\n---\n\n按主题浏览我的写作与作品。\n")
   console.log(`已同步 ${noteCount} 篇公开文章、${selected.size - noteCount} 个引用的附件。`)
 }

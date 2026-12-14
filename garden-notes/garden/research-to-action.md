@@ -1,6 +1,6 @@
 ---
 title: 怎样把研究整理成可执行的下一步？
-publish: true
+publish: false
 tags:
   - 研究工作流
 ---
