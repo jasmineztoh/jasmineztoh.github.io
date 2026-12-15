@@ -1,4 +1,3 @@
-import { willow } from "./willow.mjs"
 import { writing } from "./writing.mjs"
 import { cp, mkdir, readFile, readdir, writeFile } from "node:fs/promises"
 import { dirname, join } from "node:path"
@@ -22,7 +21,7 @@ async function decorateQuartz(directory, prefix = "") {
         .replace(/<link rel="icon"[^>]*>/g, "").replace("</head>", '<link rel="icon" type="image/svg+xml" href="/favicon.svg"></head>')
         .replace(/<aside class="left sidebar"[^>]*>/, tag => tag + back)
         .replaceAll('<sup class="footnote-ref">', '&#8288;<sup class="footnote-ref">')
-        .replace("</head>", '<link rel="stylesheet" href="/fonts/fonts.css"><link rel="stylesheet" href="/fonts/song/index.css"><link rel="stylesheet" href="/studio.css?v=visible-willow-1"><script type="module" src="/sidenotes.js"></script></head>')
+        .replace("</head>", '<link rel="stylesheet" href="/fonts/fonts.css"><link rel="stylesheet" href="/fonts/song/index.css"><link rel="stylesheet" href="/studio.css?v=willow-restore-99df960"><script type="module" src="/sidenotes.js"></script></head>')
         .replace(/<body[^>]*>/, tag => `${tag}${navigation("/garden/")}`)
         .replace("</body>", `${footer}</body>`)
       if (decorated === markup) throw new Error(`Could not apply the site layout to ${relative}`)
@@ -51,9 +50,6 @@ const heroFonts = await readFile(new URL("./hero-fonts.css", import.meta.url), "
 // Inline the fixed garden labels so their glyphs render together on cold loads.
 const gardenHeadingFonts = await readFile(new URL("./garden-heading-fonts.css", import.meta.url), "utf8")
 pages["index.html"] = pages["index.html"].replace("</head>", () => "<style>"+heroFonts+"\n"+gardenHeadingFonts+"</style></head>")
-pages["index.html"] = pages["index.html"]
-  .replace("<!--willow-near-->", () => willow(13, true))
-  .replace("<!--willow-far-->", () => willow(61, true))
 for (const [name, html] of Object.entries(pages)) {
   const path = outputPath(name)
   await mkdir(dirname(fileURLToPath(path)), { recursive: true })
@@ -79,7 +75,7 @@ for (const [family, files] of latinFonts) {
   for (const file of files) await cp(new URL("files/" + file, source), outputPath(folder + file))
 }
 await writeFile(outputPath("release.json"), JSON.stringify({ revision: process.env.GITHUB_SHA || "local" }) + "\n")
-
+import { willow } from "./willow.mjs"
 for (const seed of [13, 61]) await writeFile(outputPath(`willow-${seed}.svg`), willow(seed))
 
 // Keep tag pages and generated folders out of the subscription feed.
