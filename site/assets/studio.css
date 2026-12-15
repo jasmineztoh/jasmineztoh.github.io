@@ -532,17 +532,27 @@ body.studio .plots section>a.sprout{font-family:var(--serif)}
   .plots section>a.topic:is(:hover,:focus-visible) small svg{transform:translateY(-2px) rotate(-12deg) scale(1.12)}
 }
 
-.header-inner:has(.reader-switch){
-  display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;
+/* The links and reading modes share one glass surface. */
+.site-header nav .reader-switch{
+  margin:0 3px 0 2px;padding:2px 0 2px 7px;align-self:center;
+  background:none;box-shadow:none;border:0;border-left:1px solid #354c3930;border-radius:0;
 }
-.header-inner:has(.reader-switch) nav{justify-self:end}
-.header-inner .reader-switch{margin:0;padding:2px;align-self:center;justify-self:end}
-.header-inner .reader-switch::before{inset:2px auto 2px 2px;width:calc(50% - 2px)}
-.header-inner .reader-switch label{padding:5px 9px;gap:4px;font-size:12px;line-height:20px}
-.header-inner .reader-switch svg{width:13px;height:13px}
-@media(max-width:540px){
-  .header-inner:has(.reader-switch){grid-template-columns:auto minmax(0,1fr);gap:0 7px;padding-bottom:4px}
-  .header-inner .reader-switch{grid-column:2;margin-top:-1px}
+.site-header nav .reader-switch::before{
+  inset:2px auto 2px 7px;width:calc((100% - 7px) / 2)
+}
+.site-header nav .reader-switch label{padding:6px 9px;gap:4px;font-size:12px;line-height:20px}
+.site-header nav .reader-switch svg{width:13px;height:13px}
+@media(max-width:560px){
+  .site-header .header-inner nav:has(.reader-switch){
+    display:grid;grid-template-columns:repeat(3,max-content);justify-items:center;row-gap:1px;
+  }
+  .site-header .header-inner nav:has(.reader-switch)::before{border-radius:21px}
+  .site-header nav .reader-switch{
+    grid-column:1/-1;margin:0 7px 2px 0;padding:3px 0 0;border:0;
+    border-top:1px solid #354c3924;justify-self:end;
+  }
+  .site-header nav .reader-switch::before{inset:3px auto 0 0;width:50%}
+  .site-header nav .reader-switch label{padding-block:4px}
   body:has(.reader-switch) .hero .light{top:-100px}
 }
 

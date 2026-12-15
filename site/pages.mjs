@@ -45,7 +45,7 @@ export function navigation(active) {
       <div class="garden-control"><a href="/garden/">数字花园</a><details name="sections"><summary aria-label="数字花园菜单"></summary><div class="dropdown garden-menu">${gardenMenu}</div></details></div>
       <a href="/work/" ${active==="/work/"?'aria-current="page"':""}>作品展示</a>
       <details name="sections"><summary>关于</summary><div class="dropdown about-menu">${aboutMenu}</div></details>
-    </nav>${active === "/" ? readerSwitch : ""}</div></header><script type="module" src="/menu.js"></script>`
+    ${active === "/" ? readerSwitch : ""}</nav></div></header><script type="module" src="/menu.js"></script>`
 }
 
 // Monochrome marks from Simple Icons 11 (CC0)
@@ -108,7 +108,7 @@ function document(title, active, body, description) {
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <title>${title === "首页" ? "Jasmine zhang.com" : title+" · Jasmine"}</title>
-<meta name="description" content="${description}"><link rel="alternate" type="text/markdown" href="/skill.md" title="Jasmine Zhang · Agent 阅读指南"><link rel="alternate" type="application/rss+xml" title="Jasmine · 花园笔记" href="/index.xml"><link rel="stylesheet" href="/fonts/fonts.css"><link rel="stylesheet" href="/studio.css?v=willow-restore-99df960"></head>
+<meta name="description" content="${description}"><link rel="alternate" type="text/markdown" href="/skill.md" title="Jasmine Zhang · Agent 阅读指南"><link rel="alternate" type="application/rss+xml" title="Jasmine · 花园笔记" href="/index.xml"><link rel="stylesheet" href="/fonts/fonts.css"><link rel="stylesheet" href="/studio.css?v=combined-nav-1"></head>
 <body class="studio">${navigation(active)}${body}${footer}</body></html>`
 }
 
