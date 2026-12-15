@@ -125,9 +125,9 @@ body:has(.light){overflow-x:clip}
 .hero-art{background:none;opacity:.13;filter:grayscale(1);mix-blend-mode:multiply}
 .hero .primary{border-radius:30px;padding:11px 21px}
 .light{position:absolute;inset:-82px auto 0 50%;transform:translateX(-50%);width:100vw;overflow:hidden;background:#d3d8d1;pointer-events:none}
-.light i{position:absolute;inset:-8% -11% 0 auto;width:56%;opacity:.19;filter:blur(13px);transform-origin:75% 0;animation:breeze 11.5s ease-in-out infinite}
-.light i:nth-child(2){right:-1%;width:86%;bottom:10%;opacity:.12;filter:blur(25px);animation-duration:17s;animation-delay:-7s}
-.light i:last-child{right:79%;bottom:23%;background:url(/willow-13.svg) center / 100% 100% no-repeat;opacity:.13;filter:blur(18px);animation:none}
+.light i{position:absolute;inset:-8% -11% 0 auto;width:56%;opacity:.15;filter:blur(25px);mix-blend-mode:multiply;will-change:transform;transform-origin:75% 0;animation:breeze 12.8s ease-in-out -2.4s infinite}
+.light i:nth-child(2){right:-1%;width:86%;bottom:10%;opacity:.1;filter:blur(38px);animation-duration:13.6s;animation-delay:-8.3s}
+.light i:last-child{right:79%;bottom:23%;background:url(/willow-13.svg?v=dappled-1) center / 100% 100% no-repeat;opacity:.08;filter:blur(40px);animation:none;will-change:auto}
 .light:after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 56% 85% at 31% 63%,#e9ede5ad,transparent)}
 /* Small movements in different phases keep the layer from swaying as one shape. */
 .light i>svg{display:block;width:100%;height:100%;overflow:hidden}
@@ -135,22 +135,22 @@ body:has(.light){overflow-x:clip}
 .willow-branch{animation:willow-branch var(--period) ease-in-out var(--phase) infinite}
 .willow-tips{animation:willow-tips var(--tip-period) ease-in-out var(--phase) infinite}
 @keyframes breeze{
-  0%{transform:translate(-.8%,.1%) rotate(-1deg)}
-  38%{transform:translate(.2%,.8%) rotate(.5deg)}
-  72%{transform:translate(.8%,.25%) rotate(1.4deg)}
+  0%{transform:translateX(-5px) scale(.997)}
+  38%{transform:translate(1px,2px) scale(1.006)}
+  72%{transform:translateX(6px) scale(1.002)}
   100%{transform:translate(-.8%,.1%) rotate(-1deg)}
 }
 @keyframes willow-branch{
-  0%,100%{transform:rotate(-2.6deg)}
-  46%{transform:rotate(3.4deg)}
-  72%{transform:rotate(.7deg)}
+  0%,100%{transform:rotate(-1.7deg)}
+  46%{transform:rotate(2.65deg)}
+  72%{transform:rotate(1.15deg)}
 }
 @keyframes willow-tips{
-  0%,100%{transform:translate(-2px,0) rotate(-2deg)}
-  55%{transform:translate(3px,2px) rotate(2.4deg)}
+  0%,100%{transform:translate(-1px,0) rotate(-.65deg)}
+  55%{transform:translate(2px,1px) rotate(1.05deg)}
 }
 @media(prefers-reduced-motion:reduce){
-  .light i,.willow-branch,.willow-tips{animation:none}
+  .light i,.willow-branch,.willow-tips{animation:none;will-change:auto}
   html{scroll-behavior:auto}
 }
 .garden-home{padding-top:64px}
@@ -187,8 +187,8 @@ body:has(.light){overflow-x:clip}
 .hero-description{font-size:17px}
 .hero-art{position:absolute;bottom:0;right:-15px;width:42%;opacity:.07}
 .light{top:-64px}
-.light i{width:85%;bottom:21%;opacity:.15;filter:blur(9px)}
-.light i:nth-child(2){width:120%;filter:blur(16px)}
+.light i{width:85%;bottom:21%;opacity:.14;filter:blur(24px)}
+.light i:nth-child(2){width:120%;filter:blur(33px)}
 .light i:last-child{display:none}
 .garden-home{padding-top:40px}
 .garden-home h2{font-size:35px;margin-bottom:25px}
