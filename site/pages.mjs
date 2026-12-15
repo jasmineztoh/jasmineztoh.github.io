@@ -108,7 +108,7 @@ function document(title, active, body, description) {
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <title>${title === "首页" ? "Jasmine zhang.com" : title+" · Jasmine"}</title>
-<meta name="description" content="${description}"><link rel="alternate" type="text/markdown" href="/skill.md" title="Jasmine Zhang · Agent 阅读指南"><link rel="alternate" type="application/rss+xml" title="Jasmine · 花园笔记" href="/index.xml"><link rel="stylesheet" href="/fonts/fonts.css"><link rel="stylesheet" href="/studio.css?v=restore-hero-1"></head>
+<meta name="description" content="${description}"><link rel="alternate" type="text/markdown" href="/skill.md" title="Jasmine Zhang · Agent 阅读指南"><link rel="alternate" type="application/rss+xml" title="Jasmine · 花园笔记" href="/index.xml"><link rel="stylesheet" href="/fonts/fonts.css"><link rel="stylesheet" href="/studio.css?v=garden-motion-1"></head>
 <body class="studio">${navigation(active)}${body}${footer}</body></html>`
 }
 
@@ -124,7 +124,13 @@ const collections = {
   notes: `<div class="key" role="group" aria-label="叶片代表的成熟度">${Object.entries(stages).map(([id,[name,text]])=>`<span>${leaves(id)}<b>${name}</b>${text}</span>`).join("")}</div>
     ${articles("notes").map(n=>`<a class="sprout" href="${n.href}">${leaves(n.stage)}${n.title}</a>`).join("")}`,
   ideas: articles("ideas").map(n=>`<a class="topic" href="${n.href}">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true">${gardenLinks[2][3]}</svg>
+    <svg class="topic-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true">
+      <circle cx="12" cy="12" r="10"/>
+      <path class="topic-petal" d="M12 2Q13 10 22 12"/>
+      <path class="topic-petal" d="M22 12Q13 14 12 22"/>
+      <path class="topic-petal" d="M12 22Q10 13 2 12"/>
+      <path class="topic-petal" d="M2 12Q11 10 12 2"/>
+    </svg>
     <div><h4>${n.title}</h4><p>${n.summary}</p><small>${leaves(n.stage)} ${stages[n.stage][0]} · ${stages[n.stage][1]}</small></div>
   </a>`).join(""),
   books: bookGrid(),

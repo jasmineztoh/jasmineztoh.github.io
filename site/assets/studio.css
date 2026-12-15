@@ -253,7 +253,6 @@ body:has(.light){overflow-x:clip}
 
 
 
-.essays a:hover{box-shadow:0 6px 22px #35463118}
 .plots section>a.sprout{display:flex;align-items:flex-start;gap:12px}
 .sprout svg,.key svg{flex:none;color:#415e46;margin-top:3px}
 .plots #notes .plot-description{margin-bottom:8px}
@@ -522,11 +521,10 @@ body.studio .plots section>a.sprout{font-family:var(--serif)}
 .site-footer{margin-top:clamp(74px,11vw,156px)}
 .site-footer .footer-inner{padding-block:clamp(46px,7.5vw,108px)}
 @media(prefers-reduced-motion:no-preference){
-  .plots section>a:is(.sprout,.topic)>svg,
+  .plots section>a.sprout>svg,
   .plots section>a.topic small svg{transition:transform .24s ease;color:#415e46}
   .plots section>a.sprout:is(:hover,:focus-visible)>svg,
   .plots section>a.topic:is(:hover,:focus-visible) small svg{transform:translateY(-2px) rotate(-12deg) scale(1.12)}
-  .plots section>a.topic:is(:hover,:focus-visible)>svg{transform:rotate(18deg) scale(1.1)}
 }
 
 .header-inner:has(.reader-switch){
@@ -541,4 +539,32 @@ body.studio .plots section>a.sprout{font-family:var(--serif)}
   .header-inner:has(.reader-switch){grid-template-columns:auto minmax(0,1fr);gap:0 7px;padding-bottom:4px}
   .header-inner .reader-switch{grid-column:2;margin-top:-1px}
   body:has(.reader-switch) .hero .light{top:-100px}
+}
+
+.essays a:focus-visible{outline:2px solid #548060;outline-offset:4px}
+.essays a:focus-visible{box-shadow:0 12px 26px #34463b24;border-color:#7796836b}
+.essays a:focus-visible h4{color:#315c43}
+@media(hover:hover){
+  .essays a:hover{box-shadow:0 12px 26px #34463b24;border-color:#7796836b}
+  .essays a:hover h4{color:#315c43}
+}
+@media(prefers-reduced-motion:no-preference){
+  .topic-icon :is(circle,.topic-petal){
+    transform-origin:12px 12px;
+    transition:transform .34s cubic-bezier(.2,.8,.35,1.22);
+  }
+  .topic:is(:hover,:focus-visible) .topic-icon circle{transform:scale(.88,1.04)}
+  .topic:is(:hover,:focus-visible) .topic-petal:nth-of-type(1){transform:translate(-2px,2px) rotate(-12deg)}
+  .topic:is(:hover,:focus-visible) .topic-petal:nth-of-type(2){transform:translate(-2px,-2px) rotate(12deg)}
+  .topic:is(:hover,:focus-visible) .topic-petal:nth-of-type(3){transform:translate(2px,-2px) rotate(-12deg)}
+  .topic:is(:hover,:focus-visible) .topic-petal:nth-of-type(4){transform:translate(2px,2px) rotate(12deg)}
+  .essays a{
+    transition:transform .24s cubic-bezier(.2,.8,.35,1.16),box-shadow .2s ease,border-color .2s ease;
+  }
+  .essays a h4{transition:color .2s ease}
+  .essays a:focus-visible{transform:translateY(-3px) scale(1.012)}
+  @media(hover:hover){
+    .essays a:hover{transform:translateY(-3px) scale(1.012)}
+  }
+  .essays a:active{transform:none;transition-duration:.09s}
 }
