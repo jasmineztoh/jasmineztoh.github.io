@@ -21,7 +21,7 @@ async function decorateQuartz(directory, prefix = "") {
         .replace(/<link rel="icon"[^>]*>/g, "").replace("</head>", '<link rel="icon" type="image/svg+xml" href="/favicon.svg"></head>')
         .replace(/<aside class="left sidebar"[^>]*>/, tag => tag + back)
         .replaceAll('<sup class="footnote-ref">', '&#8288;<sup class="footnote-ref">')
-        .replace("</head>", '<link rel="stylesheet" href="/fonts/fonts.css"><link rel="stylesheet" href="/fonts/song/index.css"><link rel="stylesheet" href="/studio.css?v=layout-width-1"><script type="module" src="/sidenotes.js"></script></head>')
+        .replace("</head>", '<link rel="stylesheet" href="/fonts/fonts.css"><link rel="stylesheet" href="/fonts/song/index.css"><link rel="stylesheet" href="/studio.css?v=layout-width-2"><script type="module" src="/sidenotes.js"></script></head>')
         .replace(/<body[^>]*>/, tag => `${tag}${navigation("/garden/")}`)
         .replace("</body>", `${footer}</body>`)
       if (decorated === markup) throw new Error(`Could not apply the site layout to ${relative}`)

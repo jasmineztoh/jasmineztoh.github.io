@@ -5,9 +5,10 @@ body.studio{margin:0;color:var(--ink);font:16px/1.7 var(--sans)}
 .studio a,.site-header a{color:inherit;text-decoration:none}
 .studio a:focus-visible,.site-header a:focus-visible{outline:2px solid var(--rust);outline-offset:5px}
 .shell{
-  --side-gutter:clamp(48px,calc(12vw - 96px),76px);
+  --side-gutter:44px;
   width:min(1332px,calc(100% - 2 * var(--side-gutter)));margin-inline:auto
 }
+@media (881px <= width <= 1512px){.shell{width:min(1268px,calc(100% - 152px))}}
 .site-header{font:15px/1.4 var(--sans);color:var(--ink);background:var(--paper);position:relative;z-index:5}
 .header-inner{min-height:82px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);gap:24px}
 .wordmark{display:inline-flex;align-items:center;gap:0;color:var(--ink);font:600 27px/1 var(--sans);letter-spacing:-.035em;white-space:nowrap}
@@ -133,7 +134,7 @@ body:has(.light){overflow-x:clip}
 .garden-home{padding-top:64px}
 .garden-home h2{font:italic 46px Georgia,serif;margin:0 0 38px}
 .garden-home h2 span{font:15px var(--sans);color:var(--muted);margin-left:12px}
-.plots{display:grid;grid-template-columns:repeat(3,1fr);gap:56px 6%}
+.plots{display:grid;grid-template-columns:repeat(3,1fr);gap:56px clamp(30px, 4.6vw, 66px)}
 .plots section{border-top:1px solid #a8b3a1;scroll-margin:30px}
 #essays,#books{grid-column:span 2}
 .plots h3{font:28px var(--serif);margin:20px 0}
@@ -323,7 +324,7 @@ body:has(.light){overflow-x:clip}
   .library a:is(:hover,:focus-visible,:active) :is(.jacket,.book-link,strong,small),
   .library a :is(.jacket,.book-link,strong,small){transform:none;transition:none}
 }
-.collection{padding-block:50px;max-width:1100px}
+.collection{padding-block:50px}
 .collection h1{font:44px var(--serif);margin:24px 0 8px}
 .collection>p{color:var(--muted);margin:0 0 40px}
 .collection .plots{display:block}
@@ -520,6 +521,7 @@ body.studio .plots section>a.sprout{font-family:var(--serif)}
 #human-view .hero-description p[lang="en"]{font-family:Lato,"Segoe UI",Arial,sans-serif;line-height:1.55}
 .library{grid-template-columns:repeat(4,minmax(0,1fr));gap:32px clamp(12px,3vw,40px)}
 .library strong{font-size:clamp(16px,1.5vw,18px)}
+@media(min-width:881px){.collection .library{column-gap:22px}}
 @media(max-width:560px){.library{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .site-footer{margin-top:clamp(74px,11vw,156px)}
 .site-footer .footer-inner{padding-block:clamp(46px,7.5vw,108px)}
