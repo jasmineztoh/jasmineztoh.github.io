@@ -21,7 +21,7 @@ async function decorateQuartz(directory, prefix = "") {
         .replace(/<link rel="icon"[^>]*>/g, "").replace("</head>", '<link rel="icon" type="image/svg+xml" href="/favicon.svg"></head>')
         .replace(/<aside class="left sidebar"[^>]*>/, tag => tag + back)
         .replaceAll('<sup class="footnote-ref">', '&#8288;<sup class="footnote-ref">')
-        .replace("</head>", '<link rel="stylesheet" href="/fonts/fonts.css"><link rel="stylesheet" href="/fonts/song/index.css"><link rel="stylesheet" href="/studio.css?v=layout-width-2"><script type="module" src="/sidenotes.js"></script></head>')
+        .replace("</head>", '<link rel="stylesheet" href="/fonts/fonts.css"><link rel="stylesheet" href="/fonts/song/index.css"><link rel="stylesheet" href="/studio.css?v=garden-font-1"><script type="module" src="/sidenotes.js"></script></head>')
         .replace(/<body[^>]*>/, tag => `${tag}${navigation("/garden/")}`)
         .replace("</body>", `${footer}</body>`)
       if (decorated === markup) throw new Error(`Could not apply the site layout to ${relative}`)
@@ -47,7 +47,9 @@ pages["index.html"] = pages["index.html"].replace("<!--reader-guide-->", () =>
   guide.replaceAll("&","&amp;").replaceAll("<","&lt;"))
 // The homepage embeds only the glyphs used by its heading, intro and navigation.
 const heroFonts = await readFile(new URL("./hero-fonts.css", import.meta.url), "utf8")
-pages["index.html"] = pages["index.html"].replace("</head>", () => "<style>"+heroFonts+"</style></head>")
+// Inline the fixed garden labels so their glyphs render together on cold loads.
+const gardenHeadingFonts = await readFile(new URL("./garden-heading-fonts.css", import.meta.url), "utf8")
+pages["index.html"] = pages["index.html"].replace("</head>", () => "<style>"+heroFonts+"\n"+gardenHeadingFonts+"</style></head>")
 for (const [name, html] of Object.entries(pages)) {
   const path = outputPath(name)
   await mkdir(dirname(fileURLToPath(path)), { recursive: true })

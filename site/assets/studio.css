@@ -137,7 +137,7 @@ body:has(.light){overflow-x:clip}
 .plots{display:grid;grid-template-columns:repeat(3,1fr);gap:56px clamp(30px, 4.6vw, 66px)}
 .plots section{border-top:1px solid #a8b3a1;scroll-margin:30px}
 #essays,#books{grid-column:span 2}
-.plots h3{font:28px var(--serif);margin:20px 0}
+
 .essays{display:grid;grid-template-columns:1fr 1fr;gap:9%}
 .plots h4{font:23px/1.5 var(--serif);margin:7px 0}
 .plots p,.plots small,.plots summary{color:var(--muted);font-size:15px;margin:0}
@@ -250,7 +250,7 @@ body:has(.light){overflow-x:clip}
 .garden-lead{margin:0 0 52px;color:var(--muted);line-height:1.8}
 .garden-lead a{color:#365a43;white-space:nowrap;font-weight:600}
 .plots section{border:0}
-.plots h3{margin:0 0 6px;font:600 21px/1.45 var(--sans)}
+.plots h3{margin:0 0 6px;font:400 clamp(23px,2.15vw,28px)/1.4 var(--serif)}
 .plots .plot-description{margin:0 0 20px;font-size:16px;line-height:1.7;text-wrap:pretty}
 .essays{gap:20px}
 
@@ -515,7 +515,7 @@ html:has(.light){overflow-x:clip}
   src:url("/fonts/lato/lato-latin-700-normal.woff2") format("woff2")
 }
 body.studio{--sans:Lato,"IBM Plex Sans SC",sans-serif}
-body.studio .plots h3{font:400 clamp(23px,2.15vw,28px)/1.4 var(--serif)}
+.garden-home .plots h3{font-family:"Garden WenKai",var(--serif);font-synthesis:none}
 body.studio .plots section>a.sprout{font-family:var(--serif)}
 #human-view .hero-description{max-width:38em;font-size:clamp(17px,1.8vw,22px)}
 #human-view .hero-description p[lang="en"]{font-family:Lato,"Segoe UI",Arial,sans-serif;line-height:1.55}
@@ -567,9 +567,9 @@ body.studio .plots section>a.sprout{font-family:var(--serif)}
     transition:transform .24s cubic-bezier(.2,.8,.35,1.16),box-shadow .2s ease,border-color .2s ease;
   }
   .essays a h4{transition:color .2s ease}
-  .essays a:focus-visible{transform:translateY(-3px) scale(1.012)}
+  .essays a:focus-visible{transform:translateY(-3px)}
   @media(hover:hover){
-    .essays a:hover{transform:translateY(-3px) scale(1.012)}
+    .essays a:hover{transform:translateY(-3px)}
   }
   .essays a:active{transform:none;transition-duration:.09s}
 }
