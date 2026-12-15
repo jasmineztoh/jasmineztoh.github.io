@@ -492,3 +492,14 @@ html:has(.light){overflow-x:clip}
 @media(prefers-reduced-motion:no-preference){
   .plots section>a:is(.sprout,.topic)::before{transition:opacity .16s ease}
 }
+
+#human-view .hero-description p[lang="en"]{
+  font-family:"Segoe UI",Arial,sans-serif;
+  line-height:1.7;
+  text-wrap:pretty;
+}
+#human-view .hero-description span{display:block}
+#human-view .hero-description span:first-child{font-weight:600;margin-bottom:.3em}
+@media(max-width:650px){
+  #human-view .hero-description span+span{margin-top:.35em}
+}
