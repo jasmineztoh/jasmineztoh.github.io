@@ -499,7 +499,7 @@ html:has(.light){overflow-x:clip}
   text-wrap:pretty;
 }
 #human-view .hero-description span{display:block}
-#human-view .hero-description span:first-child{font-weight:600;margin-bottom:.3em}
+#human-view .hero-description span:first-child{margin-bottom:.5em}
 @media(max-width:650px){
   #human-view .hero-description span+span{margin-top:.35em}
 }
@@ -522,9 +522,6 @@ body.studio .plots h3{font:400 clamp(23px,2.15vw,28px)/1.4 var(--serif)}
 body.studio .plots section>a.sprout{font-family:var(--serif)}
 #human-view .hero-description{max-width:38em;font-size:clamp(17px,1.8vw,22px)}
 #human-view .hero-description p[lang="en"]{font-family:Lato,"Segoe UI",Arial,sans-serif;line-height:1.55}
-#human-view .hero-description span:first-child{
-  font-size:clamp(17px,2vw,24px);font-weight:700;letter-spacing:.035em;margin-bottom:.5em
-}
 .library{grid-template-columns:repeat(4,minmax(0,1fr));gap:32px clamp(12px,3vw,40px)}
 .library strong{font-size:clamp(16px,1.5vw,18px)}
 @media(max-width:560px){.library{grid-template-columns:repeat(2,minmax(0,1fr))}}
