@@ -1,12 +1,15 @@
 ---
-title: 如果我的 Agent 和公司的 Agent 先见面
-description: 找一个人越来越容易，谁还是会被漏掉？我把自己的主页做成了一次小实验。
+title: 当双方都派出自己的Agent
+description: 求职市场会迎来新变化吗？就业市场会有新的模型变量出现吗？
 date: 2026-12-14
 publish: true
 stage: seedling
 order: 1
 key: agents
-tags: [AI, 就业市场, 信息差]
+tags:
+  - AI
+  - 就业市场
+  - 信息差
 ---
 
 我在自己的网站上放了两个按钮。一个写着 I'm a Human，另一个写着 I'm an Agent。
