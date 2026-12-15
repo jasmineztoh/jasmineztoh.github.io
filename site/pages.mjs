@@ -101,7 +101,7 @@ function document(title, active, body, description) {
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <title>${title === "首页" ? "Jasmine zhang.com" : title+" · Jasmine"}</title>
-<meta name="description" content="${description}"><link rel="alternate" type="text/markdown" href="/skill.md" title="Jasmine Zhang · Agent 阅读指南"><link rel="alternate" type="application/rss+xml" title="Jasmine · 花园笔记" href="/index.xml"><link rel="stylesheet" href="/fonts/fonts.css"><link rel="stylesheet" href="/studio.css?v=books-2"></head>
+<meta name="description" content="${description}"><link rel="alternate" type="text/markdown" href="/skill.md" title="Jasmine Zhang · Agent 阅读指南"><link rel="alternate" type="application/rss+xml" title="Jasmine · 花园笔记" href="/index.xml"><link rel="stylesheet" href="/fonts/fonts.css"><link rel="stylesheet" href="/studio.css?v=garden-3"></head>
 <body class="studio">${navigation(active)}${body}${footer}</body></html>`
 }
 
@@ -120,7 +120,7 @@ const collections = {
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true">${gardenLinks[2][3]}</svg>
     <div><h4>${n.title}</h4><p>${n.summary}</p><small>${leaves(n.stage)} ${stages[n.stage][0]} · ${stages[n.stage][1]}</small></div>
   </a>`).join(""),
-  books: booksIntro + bookGrid(),
+  books: bookGrid(),
   inspiration: '<div class="idea-tags"><!--published-tags--></div>',
   read: bookGrid(id=>id!=="habit"),
   wishlist: '<h3>想再读的书</h3>' + bookGrid(id=>["parachute","siddhartha"].includes(id)),
@@ -185,6 +185,6 @@ for (const [name,id,description] of [...gardenLinks, homeLinks.find(([,key])=>ke
   pages[`${id}/index.html`] = document(name,"/garden/",`<main class="shell collection">
     <a class="back-link" href="/#${anchor}">← The Garden</a>
     <h1>${name}</h1><p>${description}</p>
-    ${["read","wishlist"].includes(id) ? `<p><a href="/books/">查看全部图书 →</a></p>` : ""}<div class="plots"><section id="${id}">${collections[id]}</section></div>
+    ${["read","wishlist"].includes(id) ? `<p><a href="/books/">查看全部图书 →</a></p>` : ""}<div class="plots"><section id="${id}">${id==="books" ? booksIntro : ""}${collections[id]}</section></div>
   </main>`,description)
 }
