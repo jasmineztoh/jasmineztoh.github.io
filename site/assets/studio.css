@@ -284,22 +284,50 @@ body:has(.light){overflow-x:clip}
 .plots section>a.topic{display:grid;grid-template-columns:23px 1fr;gap:14px;padding-block:18px}
 .topic svg{color:#415e46;width:23px;margin-top:4px}
 .library{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px 8%;align-items:start}
-.library a{display:block;min-width:0}
-.cover{aspect-ratio:2/3;position:relative;box-shadow:0 5px 14px #38281d26;border-radius:2px;overflow:hidden;font-family:var(--serif)}
-.cover img{display:block;width:100%;height:100%;object-fit:contain;background:white}
-
-.cover span{position:absolute;inset:0;display:grid;place-items:center;background:#233729ab;color:white;font:15px var(--sans);opacity:0;transition:opacity .18s}
-.library a:is(:hover,:focus-visible) .cover span{opacity:1}
-.library strong,.library small{display:block}
+.library a{display:block;min-width:0;--book-ease:cubic-bezier(.2,.8,.25,1.25)}
+.library a:focus-visible{outline:2px solid var(--rust);outline-offset:7px;border-radius:3px}
+.library .cover{position:relative;display:grid;place-items:center}
+.library .jacket{
+  width:100%;filter:drop-shadow(0 2px 2px #36260912) drop-shadow(0 5px 7px #36260921);
+  transition:transform .32s var(--book-ease),opacity .19s ease
+}
+.library .jacket img{width:100%;height:auto;display:block;border-radius:2px}
+/* The photo of 新世界 includes a white backdrop. Follow the spine and page edges. */
+.library .jacket-photo{width:88%;aspect-ratio:355/580;position:relative}
+.library .jacket-photo img{
+  position:absolute;left:-6.48%;top:-3.62%;width:111.55%;max-width:none;
+  clip-path:polygon(5.8% 4.55%,12.9% 3.4%,93.3% 5.05%,95.45% 91.2%,11.6% 97.15%,6.05% 95.05%)
+}
+.library .book-link{
+  position:absolute;display:flex;align-items:center;gap:7px;pointer-events:none;
+  font:500 14px/1.35 var(--sans);white-space:nowrap;color:#2d4536;
+  background:#fffefa;padding:9px 13px;border-radius:5px;box-shadow:0 2px 5px #26392512,0 7px 18px #26392521;
+  opacity:0;transform:translateY(6px);transition:transform .28s var(--book-ease),opacity .16s ease
+}
+.library strong,.library small{display:block;transition:transform .3s var(--book-ease),color .18s ease}
 .library strong{margin:13px 0 4px;font:19px/1.4 var(--serif);text-wrap:pretty}
 .library small{font-size:14px}
+.library a:is(:hover,:focus-visible) .jacket{opacity:.24;transform:scale(1.03)}
+.library a:is(:hover,:focus-visible) .book-link{opacity:1;transform:translateY(0)}
+.library a:is(:hover,:focus-visible) :is(strong,small){transform:translateY(4px)}
+.library a:is(:hover,:focus-visible) strong{color:var(--rust)}
+.library a:active .jacket{transform:scale(.99);transition-duration:.09s}
+@media(hover:none){
+  .library a:hover:not(:focus-visible) .jacket{opacity:1;transform:none}
+  .library a:hover:not(:focus-visible) .book-link{opacity:0}
+  .library a:hover:not(:focus-visible) :is(strong,small){transform:none}
+}
+@media(prefers-reduced-motion:reduce){
+  .library a:is(:hover,:focus-visible,:active) :is(.jacket,.book-link,strong,small),
+  .library a :is(.jacket,.book-link,strong,small){transform:none;transition:none}
+}
 .collection{padding-block:50px;max-width:960px}
 .collection h1{font:44px var(--serif);margin:24px 0 8px}
 .collection>p{color:var(--muted);margin:0 0 40px}
 .collection .plots{display:block;max-width:780px}
 .collection #notes,.collection #ideas{max-width:640px}
 @media(max-width:950px){.library{grid-template-columns:repeat(2,minmax(0,1fr))}.library strong{font-size:17px}}
-@media(prefers-reduced-motion:reduce){.cover span,.plots h3 span{transition:none}}
+@media(prefers-reduced-motion:reduce){.plots h3 span{transition:none}}
 .idea-tags{display:flex;gap:10px;flex-wrap:wrap}
 .idea-tags a{padding:6px 15px;border:1px solid #d4ddcf;border-radius:6px;background:#edf1e8;color:#35553f;font-size:15px;overflow-wrap:anywhere}
 .idea-tags a:hover{background:#dfe9db}

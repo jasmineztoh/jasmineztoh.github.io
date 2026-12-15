@@ -42,8 +42,14 @@ export function bookGrid(filter = () => true) {
   return `<div class="library">${editions.filter(([id])=>filter(id)).map(([id,title,author,link])=>`
     <a href="${link}" target="_blank" rel="noopener noreferrer" aria-label="微信读书《${title}》 · ${author}（新标签页）">
       <div class="cover">
-        <img src="/books/${id}.jpg" alt="《${title}》封面" loading="lazy">
-        <span>微信读书 ↗</span>
+        <div class="jacket${id === "earth" ? " jacket-photo" : ""}">
+          <img src="/books/${id}.jpg" alt="《${title}》封面" ${id === "earth" ? 'width="396" height="616"' : 'width="250" height="360"'} loading="lazy">
+        </div>
+        <span class="book-link" aria-hidden="true">微信读书
+          <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M11 3h6v6m0-6-9 9M7 4H4a1 1 0 0 0-1 1v11a1 1 0 0 0 1 1h11a1 1 0 0 0 1-1v-3"/>
+          </svg>
+        </span>
       </div>
       <strong>${title}</strong><small>${author}</small>
     </a>`).join("")}</div>`
