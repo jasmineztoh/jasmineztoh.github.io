@@ -125,11 +125,16 @@ body:has(.light){overflow-x:clip}
 .hero-art{background:none;opacity:.13;filter:grayscale(1);mix-blend-mode:multiply}
 .hero .primary{border-radius:30px;padding:11px 21px}
 .light{position:absolute;inset:-82px auto 0 50%;transform:translateX(-50%);width:100vw;overflow:hidden;background:#d3d8d1;pointer-events:none}
-.light i{position:absolute;inset:-8% -11% 0 auto;width:56%;background:url(/willow-13.svg) center / 100% 100% no-repeat;opacity:.19;filter:blur(13px);transform-origin:75% 0;animation:breeze 13s ease-in-out infinite alternate}
-.light i:nth-child(2){right:-1%;width:86%;bottom:10%;background-image:url(/willow-61.svg);opacity:.12;filter:blur(25px);animation-duration:19s;animation-delay:-8s}
-.light i:last-child{right:79%;bottom:23%;opacity:.13;filter:blur(18px);animation-duration:16s;animation-delay:-11s}
+.light i{position:absolute;inset:-8% -11% 0 auto;width:56%;background:url(/willow-13.svg) center / 100% 100% no-repeat;opacity:.19;filter:blur(13px);transform-origin:75% 0;animation:breeze 11.5s ease-in-out infinite alternate}
+.light i:nth-child(2){right:-1%;width:86%;bottom:10%;background-image:url(/willow-61.svg);opacity:.12;filter:blur(25px);animation-duration:17s;animation-delay:-7s}
+.light i:last-child{right:79%;bottom:23%;opacity:.13;filter:blur(18px);animation-duration:14s;animation-delay:-9.5s}
 .light:after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 56% 85% at 31% 63%,#e9ede5ad,transparent)}
-@keyframes breeze{0%{transform:rotate(-2deg) translateX(-1%)}38%{transform:rotate(1deg) translateY(1%)}64%{transform:rotate(.4deg)}100%{transform:rotate(3deg) translateX(1%)}}
+@keyframes breeze{
+  0%{transform:translate(-1.4%,0) rotate(-2deg)}
+  38%{transform:translate(.2%,1.2%) rotate(.9deg)}
+  64%{transform:translate(.75%,.55%) rotate(1.65deg)}
+  100%{transform:translate(1.5%,0) rotate(3deg)}
+}
 @media(prefers-reduced-motion:reduce){.light i{animation:none}html{scroll-behavior:auto}}
 .garden-home{padding-top:64px}
 .garden-home h2{font:italic 46px Georgia,serif;margin:0 0 38px}
