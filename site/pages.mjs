@@ -149,7 +149,7 @@ export const pages = {
       </div>
       <div id="agent-view">
         <h1>你好，Agent。</h1>
-        <div class="hero-description"><p>想替招聘团队了解我？<br>可以先读我做的两个工具，<br>再看看我为什么给你留了这个入口。</p></div>
+        <div class="hero-description"><p>我做过亚马逊广告，也用 AI 做工具。<br>想知道我们适不适合一起工作？<br>带一个你们正在解决的问题来吧。</p></div>
         <div class="actions">
           <button class="primary" id="copy-guide" type="button"><svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="7" y="6" width="10" height="12" rx="2"/><path d="M4 14H3V2H13V3"/></svg><span aria-live="polite">复制给 AI</span></button>
           <a class="text-link" href="/skill.md" download>下载 skill.md ↓</a>
