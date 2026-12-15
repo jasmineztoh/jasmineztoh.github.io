@@ -31,6 +31,13 @@ const aboutMenu = [
   menuItem("了解我","/about/","我在做什么，最近在想什么",'<circle cx="12" cy="7" r="4"/><path d="M3 21a9 8 0 0 1 18 0"/>'),
   menuItem("联系我","#contact","邮箱和社交账号",'<rect x="2" y="4" width="20" height="16" rx="2"/><path d="m3 6 9 7 9-7"/>')
 ].join("")
+const readerSwitch = `<div class="reader-switch" role="group" aria-label="阅读模式">
+        <input type="radio" id="human-mode" name="reader" checked aria-controls="human-view">
+        <label for="human-mode"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7" r="4"/><path d="M4 21a8 8 0 0 1 16 0Z"/></svg>Human</label>
+        <input type="radio" id="agent-mode" name="reader" aria-controls="agent-view">
+        <label for="agent-mode"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="9" width="18" height="12" rx="5"/><path d="M9 14v2m6-2v2M12 9Q11 3 6 3Q6 7 12 7Q13 2 19 2Q18 7 12 7"/></svg>Agent</label>
+      </div>`
+
 export function navigation(active) {
   return `<header class="site-header"><div class="shell header-inner">
     <a href="/" aria-label="Jasmine 首页"><img class="garden-mark" src="/z.svg" alt=""></a>
@@ -38,7 +45,7 @@ export function navigation(active) {
       <div class="garden-control"><a href="/garden/">数字花园</a><details name="sections"><summary aria-label="数字花园菜单"></summary><div class="dropdown garden-menu">${gardenMenu}</div></details></div>
       <a href="/work/" ${active==="/work/"?'aria-current="page"':""}>作品展示</a>
       <details name="sections"><summary>关于</summary><div class="dropdown about-menu">${aboutMenu}</div></details>
-    </nav></div></header><script type="module" src="/menu.js"></script>`
+    </nav>${active === "/" ? readerSwitch : ""}</div></header><script type="module" src="/menu.js"></script>`
 }
 
 // Monochrome marks from Simple Icons 11 (CC0)
@@ -101,7 +108,7 @@ function document(title, active, body, description) {
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <title>${title === "首页" ? "Jasmine zhang.com" : title+" · Jasmine"}</title>
-<meta name="description" content="${description}"><link rel="alternate" type="text/markdown" href="/skill.md" title="Jasmine Zhang · Agent 阅读指南"><link rel="alternate" type="application/rss+xml" title="Jasmine · 花园笔记" href="/index.xml"><link rel="stylesheet" href="/fonts/fonts.css"><link rel="stylesheet" href="/studio.css?v=intro-case-1"></head>
+<meta name="description" content="${description}"><link rel="alternate" type="text/markdown" href="/skill.md" title="Jasmine Zhang · Agent 阅读指南"><link rel="alternate" type="application/rss+xml" title="Jasmine · 花园笔记" href="/index.xml"><link rel="stylesheet" href="/fonts/fonts.css"><link rel="stylesheet" href="/studio.css?v=quiet-hero-1"></head>
 <body class="studio">${navigation(active)}${body}${footer}</body></html>`
 }
 
@@ -136,15 +143,12 @@ export const pages = {
     <section class="hero">
       <div class="light" aria-hidden="true"><i></i><i></i><i></i></div>
       <div class="hero-copy">
-      <div class="reader-switch" role="group" aria-label="阅读模式">
-        <input type="radio" id="human-mode" name="reader" checked aria-controls="human-view">
-        <label for="human-mode"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7" r="4"/><path d="M4 21a8 8 0 0 1 16 0Z"/></svg>I'm a Human</label>
-        <input type="radio" id="agent-mode" name="reader" aria-controls="agent-view">
-        <label for="agent-mode"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="9" width="18" height="12" rx="5"/><path d="M9 14v2m6-2v2M12 9Q11 3 6 3Q6 7 12 7Q13 2 19 2Q18 7 12 7"/></svg>I'm an Agent</label>
-      </div>
       <div id="human-view">
       <h1>学习，创造，设计，进化</h1>
-      <div class="hero-description"><p lang="en"><span>An AI builder &amp; curious generalist</span><span>Here I share my prototypes, design notes and half-baked ideas.</span><span>Building thoughtful little tools for myself and others as I learned.</span></p></div>
+      <div class="hero-description human-intro">
+        <p>我是 Jasmine，做 AI 原型和小工具。</p>
+        <p>这里分享我的设计笔记和还在成形的想法。</p>
+      </div>
       <div class="actions"><a class="primary" href="/work/">浏览作品 <span aria-hidden="true">↗</span></a><a class="text-link" href="/garden/">进入数字花园 <span aria-hidden="true">↗</span></a></div>
       </div>
       <div id="agent-view">
@@ -162,7 +166,7 @@ export const pages = {
       <h2><a href="/garden/" aria-label="The Garden">The <img class="floral-g" src="/garden-g.svg" alt="G">arden</a></h2><p class="garden-lead">数字花园是一个由不完美的笔记、文章和想法组成的集合，随着时间的推移慢慢生长。 <a href="/garden/">了解更多 →</a></p>
       <div class="plots">${topicBlocks}</div>
     </section>
-    <script type="module" src="/field.js"></script>
+    <script type="module" src="/field.js?v=quiet-hero-1"></script>
   </main>`, "Jasmine 的个人作品与数字花园"),
   "work/index.html": document("作品", "/work/", `<main class="shell inner-page"><section class="intro"><h1>作品<span>。</span></h1><p>从每天读广告资讯，到写完一篇英语作文。我和 AI 一起做了两个自己用的工具。</p></section>${projectGrid()}</main>`, "案例目录与作品介绍"),
   "about/index.html": document("关于", "/about/", `<main class="shell inner-page"><section class="intro about"><h1>你好，我是 Jasmine<span>。</span></h1><p>做亚马逊广告时，我给自己搭了一个资讯站。备考雅思时，我又做了一个练习本。我喜欢观察人做一件事时在哪一步停下来，再试试能不能把那一步改得顺手一点。</p><p>最近我在想，如果找工作的人和招人的团队都用上 AI，我们会更容易遇见彼此吗？</p><div class="actions"><a href="/work/" class="primary">浏览作品 <span aria-hidden="true">↗</span></a><a href="/garden/" class="text-link">进入数字花园 <span aria-hidden="true">↗</span></a></div></section></main>`, "关于 Jasmine 的个人站"),
