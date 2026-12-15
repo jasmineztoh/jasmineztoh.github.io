@@ -101,7 +101,7 @@ function document(title, active, body, description) {
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <title>${title === "首页" ? "Jasmine zhang.com" : title+" · Jasmine"}</title>
-<meta name="description" content="${description}"><link rel="alternate" type="text/markdown" href="/skill.md" title="Jasmine Zhang · Agent 阅读指南"><link rel="alternate" type="application/rss+xml" title="Jasmine · 花园笔记" href="/index.xml"><link rel="stylesheet" href="/fonts/fonts.css"><link rel="stylesheet" href="/studio.css?v=intro-weight-1"></head>
+<meta name="description" content="${description}"><link rel="alternate" type="text/markdown" href="/skill.md" title="Jasmine Zhang · Agent 阅读指南"><link rel="alternate" type="application/rss+xml" title="Jasmine · 花园笔记" href="/index.xml"><link rel="stylesheet" href="/fonts/fonts.css"><link rel="stylesheet" href="/studio.css?v=intro-case-1"></head>
 <body class="studio">${navigation(active)}${body}${footer}</body></html>`
 }
 
@@ -144,7 +144,7 @@ export const pages = {
       </div>
       <div id="human-view">
       <h1>学习，创造，设计，进化</h1>
-      <div class="hero-description"><p lang="en"><span>AN AI BUILDER &amp; CURIOUS GENERALIST</span><span>Here I share my prototypes, design notes and half-baked ideas.</span><span>Building thoughtful little tools for myself and others as I learned.</span></p></div>
+      <div class="hero-description"><p lang="en"><span>An AI builder &amp; curious generalist</span><span>Here I share my prototypes, design notes and half-baked ideas.</span><span>Building thoughtful little tools for myself and others as I learned.</span></p></div>
       <div class="actions"><a class="primary" href="/work/">浏览作品 <span aria-hidden="true">↗</span></a><a class="text-link" href="/garden/">进入数字花园 <span aria-hidden="true">↗</span></a></div>
       </div>
       <div id="agent-view">

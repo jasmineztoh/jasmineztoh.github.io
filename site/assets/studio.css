@@ -499,7 +499,6 @@ html:has(.light){overflow-x:clip}
   text-wrap:pretty;
 }
 #human-view .hero-description span{display:block}
-#human-view .hero-description span:first-child{margin-bottom:.5em}
 @media(max-width:650px){
   #human-view .hero-description span+span{margin-top:.35em}
 }
