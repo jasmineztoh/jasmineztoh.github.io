@@ -45,7 +45,6 @@
     "@clack/prompts": "^1.8.0",
     "@floating-ui/dom": "^1.7.4",
     "@fontsource-variable/noto-serif-sc": "^5.3.2",
-    "@fontsource/instrument-serif": "^5.3.1",
     "@fontsource/lato": "^5.3.1",
     "@free-fonts/lxgw-wenkai": "1.0.1",
     "@ibm/plex-sans-sc": "1.1.0",

@@ -64,7 +64,6 @@ const songCss = await readFile(new URL("index.css",song), "utf8")
 await writeFile(outputPath("fonts/song/index.css"), songCss.replaceAll("font-display: swap", "font-display: optional"))
 const latinFonts = [
   ["lato", ["lato-latin-400-normal.woff2", "lato-latin-700-normal.woff2"]],
-  ["instrument-serif", ["instrument-serif-latin-400-italic.woff2"]],
 ]
 for (const [family, files] of latinFonts) {
   const source = new URL("../node_modules/@fontsource/" + family + "/", import.meta.url)

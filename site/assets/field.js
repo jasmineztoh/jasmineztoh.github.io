@@ -20,19 +20,36 @@ function hill(centerX, centerY, radius, count, hue, phase, time) {
       else ctx.lineTo(x, y)
     }
     ctx.closePath()
-    const main = line === count - 1 || line === count - 5
-    const opacity = main ? (line === count - 1 ? .74 : .42) : .12 + .15 * Math.sin(Math.PI * (line + 8) / (count + 12))
+    const opacity = 0.16 + 0.44 * Math.sin(Math.PI * (line + 8) / (count + 12))
     ctx.strokeStyle = `hsla(${hue} / ${opacity})`
-    ctx.lineWidth = main ? 2 : .88
+    ctx.lineWidth = line % 8 === 0 ? 1.3 : 0.78
     ctx.stroke()
   }
 }
 
+const dust = Array.from({ length: 1400 }, (_, i) => {
+  const x = (Math.sin(i * 171.43) * 50981.51) % 1
+  const y = (Math.sin(i * 48.11) * 8819.83) % 1
+  return [Math.abs(x) * width, Math.abs(y) * height, i % 6 === 0 ? 1 : 0.6]
+})
+
 function draw(time = 0) {
   ctx.clearRect(0, 0, width, height)
-  hill(358, 258, 216, 35, "116 15% 38%", 0.9, time)
-  hill(260, 311, 113, 17, "109 14% 46%", 2.7, -time * 1.2)
-  hill(400, 220, 90, 14, "127 13% 49%", 2, time * 1.3)
+  const ambient = ctx.createRadialGradient(332, 263, 28, 332, 263, 286)
+  ambient.addColorStop(0, "rgba(189,145,99,.37)")
+  ambient.addColorStop(.45, "rgba(190,181,137,.28)")
+  ambient.addColorStop(1, "rgba(208,203,148,0)")
+  ctx.fillStyle = ambient
+  ctx.fillRect(0, 0, width, height)
+  for (const [x, y, size] of dust) {
+    const distance = Math.hypot((x - 330) * 1.04, (y - 263) * 1.18)
+    const opacity = Math.max(0, 0.19 * (1 - distance / 295))
+    ctx.fillStyle = `rgba(65,60,42,${opacity})`
+    ctx.fillRect(x, y, size, size)
+  }
+  hill(358, 258, 216, 65, "63 23% 35%", 0.9, time)
+  hill(260, 311, 113, 34, "44 30% 40%", 2.7, -time * 1.2)
+  hill(400, 220, 90, 25, "16 58% 48%", 2, time * 1.3)
   const nodes = [[220,303],[337,166],[419,236],[471,323],[304,362]]
   ctx.beginPath()
   ctx.setLineDash([2, 6])
@@ -41,14 +58,14 @@ function draw(time = 0) {
     else ctx.lineTo(x, y)
   }
   ctx.closePath()
-  ctx.strokeStyle = "rgba(83,111,88,.46)"
+  ctx.strokeStyle = "rgba(129,67,44,.48)"
   ctx.lineWidth = 1
   ctx.stroke()
   ctx.setLineDash([])
   for (const [x, y] of nodes) {
     ctx.beginPath()
     ctx.arc(x, y, 4, 0, 2 * Math.PI)
-    ctx.fillStyle = "#67836c"
+    ctx.fillStyle = "#a34730"
     ctx.fill()
     ctx.strokeStyle = "#f7f5ee"
     ctx.lineWidth = 1.2
