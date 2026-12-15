@@ -1,0 +1,9 @@
+{
+  "minAppVersion": "1.7.0",
+  "description": "将标记公开的文章发布到 Jasmine 的网站。",
+  "isDesktopOnly": true,
+  "id": "jasmine-site-publisher",
+  "author": "Jasmine",
+  "name": "网站发布",
+  "version": "1.1.0"
+}

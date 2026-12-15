@@ -503,3 +503,37 @@ html:has(.light){overflow-x:clip}
 @media(max-width:650px){
   #human-view .hero-description span+span{margin-top:.35em}
 }
+
+@font-face{
+  font-family:Lato;font-weight:400;font-display:optional;
+  src:url("/fonts/lato/lato-latin-400-normal.woff2") format("woff2")
+}
+@font-face{
+  font-family:Lato;font-weight:700;font-display:optional;
+  src:url("/fonts/lato/lato-latin-700-normal.woff2") format("woff2")
+}
+@font-face{
+  font-family:"Instrument Serif";font-style:italic;font-weight:400;font-display:optional;
+  src:url("/fonts/instrument-serif/instrument-serif-latin-400-italic.woff2") format("woff2")
+}
+body.studio{--sans:Lato,"IBM Plex Sans SC",sans-serif}
+body.studio .garden-home h2{font-family:"Instrument Serif",Georgia,serif;font-size:clamp(36px,4.5vw,56px)}
+body.studio .plots h3{font:400 clamp(23px,2.15vw,28px)/1.4 var(--serif)}
+body.studio .plots section>a.sprout{font-family:var(--serif)}
+#human-view .hero-description{max-width:38em;font-size:clamp(17px,1.8vw,22px)}
+#human-view .hero-description p[lang="en"]{font-family:Lato,"Segoe UI",Arial,sans-serif;line-height:1.55}
+#human-view .hero-description span:first-child{
+  font-size:clamp(17px,2vw,24px);font-weight:700;letter-spacing:.035em;margin-bottom:.5em
+}
+.library{grid-template-columns:repeat(4,minmax(0,1fr));gap:32px clamp(12px,3vw,40px)}
+.library strong{font-size:clamp(16px,1.5vw,18px)}
+@media(max-width:560px){.library{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.site-footer{margin-top:clamp(74px,11vw,156px)}
+.site-footer .footer-inner{padding-block:clamp(46px,7.5vw,108px)}
+@media(prefers-reduced-motion:no-preference){
+  .plots section>a:is(.sprout,.topic)>svg,
+  .plots section>a.topic small svg{transition:transform .24s ease;color:#415e46}
+  .plots section>a.sprout:is(:hover,:focus-visible)>svg,
+  .plots section>a.topic:is(:hover,:focus-visible) small svg{transform:translateY(-2px) rotate(-12deg) scale(1.12)}
+  .plots section>a.topic:is(:hover,:focus-visible)>svg{transform:rotate(18deg) scale(1.1)}
+}

@@ -62,6 +62,17 @@ for (const part of ["files","LICENSE"]) {
 }
 const songCss = await readFile(new URL("index.css",song), "utf8")
 await writeFile(outputPath("fonts/song/index.css"), songCss.replaceAll("font-display: swap", "font-display: optional"))
+const latinFonts = [
+  ["lato", ["lato-latin-400-normal.woff2", "lato-latin-700-normal.woff2"]],
+  ["instrument-serif", ["instrument-serif-latin-400-italic.woff2"]],
+]
+for (const [family, files] of latinFonts) {
+  const source = new URL("../node_modules/@fontsource/" + family + "/", import.meta.url)
+  const folder = "fonts/" + family + "/"
+  await mkdir(outputPath(folder), {recursive:true})
+  await cp(new URL("LICENSE", source), outputPath(folder + "LICENSE.txt"))
+  for (const file of files) await cp(new URL("files/" + file, source), outputPath(folder + file))
+}
 await writeFile(outputPath("release.json"), JSON.stringify({ revision: process.env.GITHUB_SHA || "local" }) + "\n")
 import { willow } from "./willow.mjs"
 for (const seed of [13, 61]) await writeFile(outputPath(`willow-${seed}.svg`), willow(seed))

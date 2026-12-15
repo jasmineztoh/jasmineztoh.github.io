@@ -1,0 +1,6 @@
+.jasmine-writing-board section{margin-block:1.3rem}
+.jasmine-board-toolbar,.jasmine-board-row{display:flex;align-items:center;gap:.55rem;flex-wrap:wrap}
+.jasmine-board-toolbar h2{margin:0 auto 0 0}
+.jasmine-board-row{padding:.55rem 0;border-bottom:1px solid var(--background-modifier-border)}
+.jasmine-board-title{flex:1 1 14rem;justify-content:flex-start;white-space:normal;text-align:left;height:auto}
+.jasmine-board-state{font-size:var(--font-ui-smaller);color:var(--text-muted)}

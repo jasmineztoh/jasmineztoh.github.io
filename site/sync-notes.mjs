@@ -72,6 +72,7 @@ export async function syncNotes(source) {
   const selected = new Set()
   let noteCount = 0
   for (const file of files.filter(name => extname(name).toLowerCase() === ".md")) {
+    if (file === "写作板.md") continue
     const { data, body } = metadata(await readFile(resolve(root, file), "utf8"), file)
     if (data?.publish !== true) continue
     if (file.toLowerCase() === "index.md") throw new Error("请给文章起一个专有文件名，index.md 留给目录页。")
