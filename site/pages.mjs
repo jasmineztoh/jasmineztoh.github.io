@@ -1,23 +1,23 @@
 import { writing, articles } from "./writing.mjs"
 import { bookGrid } from "./library.mjs"
 const gardenLinks = [
-  ["长文","essays","从一件亲手做过的小事，追问下去。",
+  ["长文","essays","围绕感兴趣主题撰写的带有强烈个人观点的文章",
     '<path fill="currentColor" stroke="none" d="M12 1Q6 8 12 14Q18 8 12 1M1 10Q3 18 11 19Q10 11 1 10M23 10Q21 18 13 19Q14 11 23 10M0 23Q6 16 12 22Q18 16 24 23Z"/>'],
-  ["随手记","notes","路上想到的、书里碰到的、做东西时卡住的。",
+  ["随手记","notes","一些我还未完全理解的事情的零散笔记，包括部分日记",
     '<path fill="currentColor" stroke="none" d="M0 6Q3 16 12 17Q10 7 0 6M24 6Q21 16 12 17Q14 7 24 6"/>'],
-  ["知识主题沉淀","ideas","我想花更长时间观察的问题。",
+  ["知识沉淀","ideas","我从阅读、日常观察和实践得到的知识总结",
     '<circle cx="12" cy="12" r="10"/><path d="M12 2Q13 10 22 12Q13 14 12 22Q10 13 2 12Q11 10 12 2Z"/>'],
-  ["主题索引","inspiration","沿着一个关键词继续读",
+  ["灵感收集","inspiration","看到的有趣链接、文章、研究资料和一闪而过的念头",
     '<path d="M20 11 11 20C5 26-2 18 4 12L14 2C18-2 24 4 20 8L10 18C8 20 5 17 7 15L16 6"/>'],
-  ["读过的书","read","读过，偶尔还会想起来。",
+  ["已读书架","read","我读过的，影响深刻的和想推荐的书",
     '<path d="M2 4Q7 2 12 6Q17 2 22 4V20Q17 18 12 22Q7 18 2 20ZM12 6V22"/>'],
-  ["想再读的书","wishlist","一本想回去做练习，一本想看看今天的自己能读到什么。",
+  ["想读书单","wishlist","还未读过，但非常吸引我的书",
     '<path stroke-dasharray="3 4" d="M12 1 22 6.5V17.5L12 23 2 17.5V6.5ZM2 6.5 12 12 22 6.5M12 12V23"/>'],
 ]
 const homeLinks = [
   gardenLinks[0], gardenLinks[1],
-  gardenLinks[2],
-  ["图书馆","books","有些读完了，有些还在读。"]
+  ["知识主题沉淀","ideas","源于我的观察与研究"],
+  ["图书馆","books","我读过的和我想读的书"]
 ]
 function menuItem(name,href,description,icon) {
   const tag = href ? "a" : "div"
@@ -123,7 +123,7 @@ const collections = {
   books: booksIntro + bookGrid(),
   inspiration: '<div class="idea-tags"><!--published-tags--></div>',
   read: bookGrid(id=>id!=="habit"),
-  wishlist: bookGrid(id=>["parachute","siddhartha"].includes(id)),
+  wishlist: '<h3>想再读的书</h3>' + bookGrid(id=>["parachute","siddhartha"].includes(id)),
 }
 const topicBlocks = homeLinks.map(([name,id,description])=>`
   <section id="${id}">
