@@ -1,3 +1,4 @@
+import { stillWillow } from "./willow.mjs"
 import { writing } from "./writing.mjs"
 import { cp, mkdir, readFile, readdir, writeFile } from "node:fs/promises"
 import { dirname, join } from "node:path"
@@ -56,6 +57,10 @@ for (const [name, html] of Object.entries(pages)) {
   await writeFile(path, html.replace("<!--published-tags-->", () => tags || "暂无公开标签"))
 }
 await cp(new URL("./assets/", import.meta.url), output, { recursive: true })
+await cp(new URL("./willow.mjs", import.meta.url), outputPath("willow.js"))
+for (const seed of [13, 61]) {
+  await writeFile(outputPath(`willow-still-${seed}.svg`), stillWillow(seed))
+}
 await writeFile(outputPath("skill.md"), guide)
 await buildFonts(output)
 const song = new URL("../node_modules/@fontsource-variable/noto-serif-sc/",import.meta.url)
@@ -75,8 +80,6 @@ for (const [family, files] of latinFonts) {
   for (const file of files) await cp(new URL("files/" + file, source), outputPath(folder + file))
 }
 await writeFile(outputPath("release.json"), JSON.stringify({ revision: process.env.GITHUB_SHA || "local" }) + "\n")
-import { willow } from "./willow.mjs"
-for (const seed of [13, 61]) await writeFile(outputPath(`willow-${seed}.svg`), willow(seed))
 
 // Keep tag pages and generated folders out of the subscription feed.
 const feed = writing.slice(0, 30).map(n => {

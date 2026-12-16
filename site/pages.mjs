@@ -108,7 +108,7 @@ function document(title, active, body, description) {
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <title>${title === "首页" ? "Jasmine zhang.com" : title+" · Jasmine"}</title>
-<meta name="description" content="${description}"><link rel="alternate" type="text/markdown" href="/skill.md" title="Jasmine Zhang · Agent 阅读指南"><link rel="alternate" type="application/rss+xml" title="Jasmine · 花园笔记" href="/index.xml"><link rel="stylesheet" href="/fonts/fonts.css"><link rel="stylesheet" href="/studio.css?v=combined-nav-1"></head>
+<meta name="description" content="${description}"><link rel="alternate" type="text/markdown" href="/skill.md" title="Jasmine Zhang · Agent 阅读指南"><link rel="alternate" type="application/rss+xml" title="Jasmine · 花园笔记" href="/index.xml"><link rel="stylesheet" href="/fonts/fonts.css"><link rel="stylesheet" href="/studio.css?v=willow-motion-1"></head>
 <body class="studio">${navigation(active)}${body}${footer}</body></html>`
 }
 
@@ -147,7 +147,7 @@ const topicBlocks = homeLinks.map(([name,id,description])=>`
 export const pages = {
   "index.html": document("首页", "/", `<main class="shell">
     <section class="hero">
-      <div class="light" aria-hidden="true"><i></i><i></i><i></i></div>
+      <div class="light" aria-hidden="true"><i class="willow-shadow"></i><i class="willow-shadow"></i><i class="willow-shadow"></i></div>
       <div class="hero-copy">
       <div id="human-view">
       <h1>学习，创造，设计，进化</h1>
@@ -169,6 +169,7 @@ export const pages = {
       <h2><a href="/garden/" aria-label="The Garden">The <img class="floral-g" src="/garden-g.svg" alt="G">arden</a></h2><p class="garden-lead">数字花园是一个由不完美的笔记、文章和想法组成的集合，随着时间的推移慢慢生长。 <a href="/garden/">了解更多 →</a></p>
       <div class="plots">${topicBlocks}</div>
     </section>
+    <script type="module" src="/willow.js?v=motion-1"></script>
     <script type="module" src="/field.js?v=restore-hero-1"></script>
   </main>`, "Jasmine 的个人作品与数字花园"),
   "work/index.html": document("作品", "/work/", `<main class="shell inner-page"><section class="intro"><h1>作品<span>。</span></h1><p>从每天读广告资讯，到写完一篇英语作文。我和 AI 一起做了两个自己用的工具。</p></section>${projectGrid()}</main>`, "案例目录与作品介绍"),
