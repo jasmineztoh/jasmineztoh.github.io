@@ -552,14 +552,23 @@ body.studio .plots section>a.sprout{font-family:var(--serif)}
 .library{grid-template-columns:repeat(4,minmax(0,1fr));gap:32px clamp(12px,3vw,40px)}
 .library strong{font-size:clamp(16px,1.5vw,18px)}
 @media(min-width:881px){.collection .library{column-gap:22px}}
+.library-page{
+  --cover-width:208px;
+  --column-gap:clamp(24px,4vw,52px);
+  max-width:calc(4 * var(--cover-width) + 3 * var(--column-gap));
+}
 .collection #books .library{
-  grid-template-columns:repeat(4,minmax(0,208px));
-  gap:38px clamp(24px,4vw,52px);
+  grid-template-columns:repeat(4,minmax(0,var(--cover-width)));
+  gap:38px var(--column-gap);
 }
 @media(max-width:560px){
+  .library-page{
+    --cover-width:146px;
+    --column-gap:24px;
+    max-width:calc(2 * var(--cover-width) + var(--column-gap));
+  }
   .collection #books .library{
-    grid-template-columns:repeat(2,minmax(0,146px));
-    column-gap:24px;
+    grid-template-columns:repeat(2,minmax(0,var(--cover-width)));
   }
 }
 @media(max-width:560px){.library{grid-template-columns:repeat(2,minmax(0,1fr))}}

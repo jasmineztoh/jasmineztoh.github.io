@@ -108,7 +108,7 @@ function document(title, active, body, description) {
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <title>${title === "首页" ? "Jasmine zhang.com" : title+" · Jasmine"}</title>
-<meta name="description" content="${description}"><link rel="alternate" type="text/markdown" href="/skill.md" title="Jasmine Zhang · Agent 阅读指南"><link rel="alternate" type="application/rss+xml" title="Jasmine · 花园笔记" href="/index.xml"><link rel="stylesheet" href="/fonts/fonts.css"><link rel="stylesheet" href="/studio.css?v=library-spacing-1"></head>
+<meta name="description" content="${description}"><link rel="alternate" type="text/markdown" href="/skill.md" title="Jasmine Zhang · Agent 阅读指南"><link rel="alternate" type="application/rss+xml" title="Jasmine · 花园笔记" href="/index.xml"><link rel="stylesheet" href="/fonts/fonts.css"><link rel="stylesheet" href="/studio.css?v=library-center-1"></head>
 <body class="studio">${navigation(active)}${body}${footer}</body></html>`
 }
 
@@ -189,7 +189,7 @@ for (const [path, key, fallback] of [
 
 for (const [name,id,description] of [...gardenLinks, homeLinks.find(([,key])=>key==="books")]) {
   const anchor = homeLinks.some(([,key])=>key===id) ? id : id==="inspiration" ? "garden" : "books"
-  pages[`${id}/index.html`] = document(name,"/garden/",`<main class="shell collection">
+  pages[`${id}/index.html`] = document(name,"/garden/",`<main class="shell collection${id === "books" ? " library-page" : ""}">
     <a class="back-link" href="/#${anchor}">← The Garden</a>
     <h1>${name}</h1><p>${description}</p>
     ${["read","wishlist"].includes(id) ? `<p><a href="/books/">查看全部图书 →</a></p>` : ""}<div class="plots"><section id="${id}">${collections[id]}</section></div>
