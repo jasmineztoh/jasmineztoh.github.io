@@ -319,6 +319,14 @@ body:has(.light){overflow-x:clip}
   transition:transform .32s var(--book-ease),opacity .19s ease
 }
 .library .jacket img{width:100%;height:auto;display:block;border-radius:2px}
+/* Keep the title baseline of a standard 250 × 360 jacket without stretching other editions. */
+.library .jacket-fit,.library .jacket-freedom{position:relative;aspect-ratio:250/360}
+.library .jacket-fit img{position:absolute;inset:0;height:100%;object-fit:contain;object-position:center bottom}
+/* The photographed cover of 财富自由之路 has white margins around the spine. */
+.library .jacket-freedom img{
+  position:absolute;bottom:-1.4%;left:-19.25%;width:138.5%;max-width:none;
+  clip-path:polygon(14.1% 3.3%,17.2% 1.3%,86.1% 6.25%,86.1% 94.8%,18.7% 98.5%,14.1% 97.3%)
+}
 /* The photo of 新世界 includes a white backdrop. Follow the spine and page edges. */
 .library .jacket-photo{width:88%;aspect-ratio:355/580;position:relative}
 .library .jacket-photo img{

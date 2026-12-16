@@ -1,5 +1,5 @@
 import { writing, articles } from "./writing.mjs"
-import { bookGrid } from "./library.mjs"
+import { bookGrid, featuredBooks } from "./library.mjs"
 const gardenLinks = [
   ["长文","essays","围绕感兴趣主题撰写的带有强烈个人观点的文章",
     '<path fill="currentColor" stroke="none" d="M12 1Q6 8 12 14Q18 8 12 1M1 10Q3 18 11 19Q10 11 1 10M23 10Q21 18 13 19Q14 11 23 10M0 23Q6 16 12 22Q18 16 24 23Z"/>'],
@@ -135,13 +135,13 @@ const collections = {
   </a>`).join(""),
   books: bookGrid(),
   inspiration: '<div class="idea-tags"><!--published-tags--></div>',
-  read: bookGrid(id=>id!=="habit"),
-  wishlist: '<h3>想再读的书</h3>' + bookGrid(id=>["parachute","siddhartha"].includes(id)),
+  read: bookGrid(),
+  wishlist: '<h3>想再读的书</h3>' + bookGrid(["parachute"]),
 }
 const topicBlocks = homeLinks.map(([name,id,description])=>`
   <section id="${id}">
     <h3><a href="/${id}/">${name} <span aria-hidden="true">→</span></a></h3>
-    <p class="plot-description">${description}</p>${collections[id]}
+    <p class="plot-description">${description}</p>${id === "books" ? featuredBooks : collections[id]}
   </section>`).join("")
 
 export const pages = {
