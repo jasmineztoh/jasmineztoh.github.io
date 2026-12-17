@@ -5,7 +5,7 @@ html:has(.portfolio-page),
 
 .portfolio.shell {
   --portfolio-font: "Segoe UI", "Microsoft YaHei", "PingFang SC", "IBM Plex Sans SC", sans-serif;
-  width: min(1320px, calc(100% - clamp(36px, 9vw, 152px)));
+  width: min(1176px, calc(100% - clamp(36px, 9vw, 152px)));
   padding-block: clamp(40px, 6vw, 88px) clamp(25px, 5vw, 65px);
   color: #242a29;
   font-family: var(--portfolio-font);
@@ -28,9 +28,8 @@ html:has(.portfolio-page),
   --tools-width: clamp(88px, 8.4vw, 116px);
   --column-gap: clamp(18px, 2vw, 30px);
   display: grid;
-  grid-template-columns: var(--tools-width) minmax(0, .88fr) minmax(0, 1.5fr);
-  grid-template-rows: auto auto 1fr;
-  grid-template-areas: "category category category" ". title media" "tools copy media";
+  grid-template-columns: var(--tools-width) minmax(0, 1fr);
+  grid-template-areas: "category category" ". title" "tools copy" ". media";
   column-gap: var(--column-gap);
   row-gap: clamp(20px, 2.3vw, 32px);
   align-items: start;
@@ -124,10 +123,12 @@ html:has(.portfolio-page),
 
 .portfolio-media {
   grid-area: media;
+  margin-top: clamp(8px, 1.2vw, 18px);
   position: relative;
   overflow: hidden;
   width: 100%;
-  margin: 0;
+  margin-inline: 0;
+  margin-bottom: 0;
   aspect-ratio: 16 / 9;
   border: 1px solid #e1e6e1;
   border-radius: 10px;
@@ -163,11 +164,10 @@ html:has(.portfolio-page),
 
 .portfolio-play:focus-visible { outline: 2px solid #233930; outline-offset: 2px; }
 
-@media (max-width: 900px) {
+@media (max-width: 680px) {
   .portfolio-project {
     grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: auto;
-    grid-template-areas: "category" "title" "media" "tools" "copy";
+    grid-template-areas: "category" "title" "tools" "copy" "media";
     row-gap: 18px;
   }
   .portfolio-tools {
