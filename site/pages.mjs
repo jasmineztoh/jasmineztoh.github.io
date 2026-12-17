@@ -1,3 +1,4 @@
+import { portfolio } from "./portfolio.mjs"
 import { writing, articles } from "./writing.mjs"
 import { bookGrid, featuredBooks } from "./library.mjs"
 const gardenLinks = [
@@ -71,7 +72,7 @@ export const footer = `<footer class="site-footer" id="contact"><div class="shel
     <div><a href="/essays/">长文</a><a href="/notes/">随手记</a><a href="/ideas/">知识主题沉淀</a><a href="/books/">图书馆</a></div></nav>
 </div></footer>`
 
-const projects = articles("work")
+
 
 const stages = {
   seedling: ["幼苗","初步想法",2],
@@ -91,25 +92,13 @@ export function readingLabel(path) {
   return `<div class="reading-label"><a href="/${group}/">← ${section}</a>${progress}</div>`
 }
 
-function art(kind) {
-  return kind === "report"
-    ? `<div class="project-art report" aria-hidden="true"><div class="mock report-sheet"><div class="mock-top"><i></i><i></i><i></i></div><div class="mock-body"><div class="mock-text"><i></i><i></i><i></i></div><div class="mock-chart">${[26,48,35,67,55,79,62,92,76].map(v=>`<b style="--bar:${v}%"></b>`).join("")}</div><div class="mock-legend"><i></i><i></i></div></div></div></div>`
-    : `<div class="project-art desk" aria-hidden="true"><div class="mock desk-sheet"><div class="mock-top"><i></i><i></i><i></i></div><div class="desk-body"><div class="desk-sidebar"><i></i><i></i><i></i><i></i></div><div class="desk-board">${Array.from({length:3},(_,i)=>`<div><span></span><b class="card-${i}"><i></i><i></i></b><b><i></i><i></i></b></div>`).join("")}</div></div></div></div>`
-}
-
-function projectGrid() {
-  return `<div class="project-grid">${projects.map(p => `<a class="project" href="${p.href}">
-    ${art(p.key === "ads" ? "report" : "desk")}<div class="project-info"><p class="metadata">${p.key==="ads" ? "行业资讯 · 开源二次开发" : "学习工具 · 个人项目"}</p>
-    <h3>${p.title}<span aria-hidden="true">↗</span></h3><p>${p.summary}</p></div></a>`).join("")}</div>`
-}
-
 function document(title, active, body, description) {
   return `<!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <title>${title === "首页" ? "Jasmine zhang.com" : title+" · Jasmine"}</title>
-<meta name="description" content="${description}"><link rel="alternate" type="text/markdown" href="/skill.md" title="Jasmine Zhang · Agent 阅读指南"><link rel="alternate" type="application/rss+xml" title="Jasmine · 花园笔记" href="/index.xml"><link rel="stylesheet" href="/fonts/fonts.css"><link rel="stylesheet" href="/studio.css?v=library-center-1"></head>
-<body class="studio">${navigation(active)}${body}${footer}</body></html>`
+<meta name="description" content="${description}"><link rel="alternate" type="text/markdown" href="/skill.md" title="Jasmine Zhang · Agent 阅读指南"><link rel="alternate" type="application/rss+xml" title="Jasmine · 花园笔记" href="/index.xml"><link rel="stylesheet" href="/fonts/fonts.css"><link rel="stylesheet" href="/studio.css?v=library-center-1">${active === "/work/" ? '<link rel="stylesheet" href="/portfolio.css"><script type="module" src="/portfolio.js"></script>' : ""}</head>
+<body class="studio${active === "/work/" ? " portfolio-page" : ""}">${navigation(active)}${body}${footer}</body></html>`
 }
 
 const collections = {
@@ -171,7 +160,7 @@ export const pages = {
     <script type="module" src="/willow.js?v=motion-1"></script>
     <script type="module" src="/field.js?v=restore-hero-1"></script>
   </main>`, "Jasmine 的个人作品与数字花园"),
-  "work/index.html": document("作品", "/work/", `<main class="shell inner-page"><section class="intro"><h1>作品<span>。</span></h1><p>从每天读广告资讯，到写完一篇英语作文。我和 AI 一起做了两个自己用的工具。</p></section>${projectGrid()}</main>`, "案例目录与作品介绍"),
+  "work/index.html": document("作品", "/work/", portfolio(), "Jasmine 的项目与演示"),
   "about/index.html": document("关于", "/about/", `<main class="shell inner-page"><section class="intro about"><h1>你好，我是 Jasmine<span>。</span></h1><p>做亚马逊广告时，我给自己搭了一个资讯站。备考雅思时，我又做了一个练习本。我喜欢观察人做一件事时在哪一步停下来，再试试能不能把那一步改得顺手一点。</p><p>最近我在想，如果找工作的人和招人的团队都用上 AI，我们会更容易遇见彼此吗？</p><div class="actions"><a href="/work/" class="primary">浏览作品 <span aria-hidden="true">↗</span></a><a href="/garden/" class="text-link">进入数字花园 <span aria-hidden="true">↗</span></a></div></section></main>`, "关于 Jasmine 的个人站"),
 }
 
