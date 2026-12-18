@@ -22,7 +22,7 @@ async function decorateQuartz(directory, prefix = "") {
         .replace(/<link rel="icon"[^>]*>/g, "").replace("</head>", '<link rel="icon" type="image/svg+xml" href="/favicon.svg"></head>')
         .replace(/<aside class="left sidebar"[^>]*>/, tag => tag + back)
         .replaceAll('<sup class="footnote-ref">', '&#8288;<sup class="footnote-ref">')
-        .replace("</head>", '<link rel="stylesheet" href="/fonts/fonts.css"><link rel="stylesheet" href="/fonts/song/index.css"><link rel="stylesheet" href="/studio.css?v=combined-nav-1"><script type="module" src="/sidenotes.js"></script></head>')
+        .replace("</head>", '<link rel="stylesheet" href="/fonts/fonts.css?v=type-1"><link rel="stylesheet" href="/fonts/song/index.css?v=type-1"><link rel="stylesheet" href="/studio.css?v=type-1"><script type="module" src="/sidenotes.js"></script></head>')
         .replace(/<body[^>]*>/, tag => `${tag}${navigation("/garden/")}`)
         .replace("</head>", `${feedDiscovery}</head>`)
         .replace("</body>", `${footer}</body>`)
@@ -49,9 +49,7 @@ pages["index.html"] = pages["index.html"].replace("<!--reader-guide-->", () =>
   guide.replaceAll("&","&amp;").replaceAll("<","&lt;"))
 // The homepage embeds only the glyphs used by its heading, intro and navigation.
 const heroFonts = await readFile(new URL("./hero-fonts.css", import.meta.url), "utf8")
-// Inline the fixed garden labels so their glyphs render together on cold loads.
-const gardenHeadingFonts = await readFile(new URL("./garden-heading-fonts.css", import.meta.url), "utf8")
-pages["index.html"] = pages["index.html"].replace("</head>", () => "<style>"+heroFonts+"\n"+gardenHeadingFonts+"</style></head>")
+pages["index.html"] = pages["index.html"].replace("</head>", () => "<style>"+heroFonts+"</style></head>")
 for (const [name, html] of Object.entries(pages)) {
   const path = outputPath(name)
   await mkdir(dirname(fileURLToPath(path)), { recursive: true })
@@ -64,22 +62,13 @@ for (const seed of [13, 61]) {
 }
 await writeFile(outputPath("skill.md"), guide)
 await buildFonts(output)
+await cp(new URL("../node_modules/@free-fonts/lxgw-wenkai/LICENSE", import.meta.url), outputPath("fonts/LXGW-WenKai-LICENSE.txt"))
 const song = new URL("../node_modules/@fontsource-variable/noto-serif-sc/",import.meta.url)
 for (const part of ["files","LICENSE"]) {
   await cp(new URL(part,song),outputPath("fonts/song/"+part),{recursive:true})
 }
 const songCss = await readFile(new URL("index.css",song), "utf8")
-await writeFile(outputPath("fonts/song/index.css"), songCss.replaceAll("font-display: swap", "font-display: optional"))
-const latinFonts = [
-  ["lato", ["lato-latin-400-normal.woff2", "lato-latin-700-normal.woff2"]],
-]
-for (const [family, files] of latinFonts) {
-  const source = new URL("../node_modules/@fontsource/" + family + "/", import.meta.url)
-  const folder = "fonts/" + family + "/"
-  await mkdir(outputPath(folder), {recursive:true})
-  await cp(new URL("LICENSE", source), outputPath(folder + "LICENSE.txt"))
-  for (const file of files) await cp(new URL("files/" + file, source), outputPath(folder + file))
-}
+await writeFile(outputPath("fonts/song/index.css"), songCss)
 await writeFile(outputPath("release.json"), JSON.stringify({ revision: process.env.GITHUB_SHA || "local" }) + "\n")
 
 // Keep tag pages and generated folders out of the subscription feed.

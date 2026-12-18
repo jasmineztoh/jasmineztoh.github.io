@@ -4,17 +4,16 @@ html:has(.portfolio-page),
 }
 
 .portfolio.shell {
-  --portfolio-font: "Segoe UI", "Microsoft YaHei", "PingFang SC", "IBM Plex Sans SC", sans-serif;
   width: min(1176px, calc(100% - clamp(36px, 9vw, 152px)));
   padding-block: clamp(40px, 6vw, 88px) clamp(25px, 5vw, 65px);
   color: #242a29;
-  font-family: var(--portfolio-font);
+  font-family: var(--sans);
 }
 
 .portfolio :is(h1, h2) {
   margin: 0;
-  font-family: var(--portfolio-font);
-  font-weight: 800;
+  font-family: var(--sans);
+  font-weight: 600;
   letter-spacing: -.035em;
   line-height: 1.12;
 }
@@ -92,7 +91,7 @@ html:has(.portfolio-page),
   background: #eaf0eb;
   color: #2f4e3e;
   font-size: 11px;
-  font-weight: 650;
+  font-weight: 600;
   white-space: nowrap;
 }
 
@@ -115,7 +114,7 @@ html:has(.portfolio-page),
   background: #345a46;
   color: #fff;
   font-size: 14px;
-  font-weight: 650;
+  font-weight: 600;
   border-radius: 4px;
 }
 
@@ -158,7 +157,7 @@ html:has(.portfolio-page),
   border-radius: 50%;
   background: #233930;
   color: #fff;
-  font: 13px/1 var(--portfolio-font);
+  font: 13px/1 var(--sans);
   cursor: pointer;
 }
 

@@ -10,8 +10,8 @@ configuration:
   theme:
     fontOrigin: local
     typography:
-      header: "Microsoft YaHei"
-      body: "Microsoft YaHei"
+      header: "IBM Plex Sans SC"
+      body: "IBM Plex Sans SC"
       code: "Consolas"
     colors:
       lightMode:
