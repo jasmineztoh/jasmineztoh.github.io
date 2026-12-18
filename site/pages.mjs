@@ -97,7 +97,7 @@ function document(title, active, body, description) {
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <title>${title === "首页" ? "Jasmine zhang.com" : title+" · Jasmine"}</title>
-<meta name="description" content="${description}"><link rel="alternate" type="text/markdown" href="/skill.md" title="Jasmine Zhang · Agent 阅读指南"><link rel="alternate" type="application/rss+xml" title="Jasmine · 花园笔记" href="/index.xml"><link rel="stylesheet" href="/fonts/fonts.css"><link rel="stylesheet" href="/studio.css?v=library-center-1">${active === "/work/" ? '<link rel="stylesheet" href="/portfolio.css"><script type="module" src="/portfolio.js"></script>' : ""}</head>
+<meta name="description" content="${description}"><link rel="alternate" type="text/markdown" href="/skill.md" title="Jasmine Zhang · Agent 阅读指南"><link rel="alternate" type="application/rss+xml" title="Jasmine · 花园笔记" href="/index.xml"><link rel="stylesheet" href="/fonts/fonts.css"><link rel="stylesheet" href="/studio.css?v=home-intro-approved-1">${active === "/work/" ? '<link rel="stylesheet" href="/portfolio.css"><script type="module" src="/portfolio.js"></script>' : ""}</head>
 <body class="studio${active === "/work/" ? " portfolio-page" : ""}">${navigation(active)}${body}${footer}</body></html>`
 }
 
@@ -139,7 +139,7 @@ export const pages = {
       <div class="hero-copy">
       <div id="human-view">
       <h1>学习，创造，设计，进化</h1>
-      <div class="hero-description"><p lang="en"><span>An AI builder &amp; curious generalist</span><span>Here I share my prototypes, design notes and half-baked ideas.</span><span>Building thoughtful little tools for myself and others as I learned.</span></p></div>
+      <div class="hero-description"><p><span>你好，我是 <strong class="intro-name">砚华</strong>，</span><span>我用AI做小工具，探索新的人机交互体验方式，</span><span>在这里，我分享我的原型、设计笔记和一些不成熟的想法。</span></p></div>
       <div class="actions"><a class="primary" href="/work/">浏览作品 <span aria-hidden="true">↗</span></a><a class="text-link" href="/garden/">进入数字花园 <span aria-hidden="true">↗</span></a></div>
       </div>
       <div id="agent-view">

@@ -526,11 +526,6 @@ html:has(.light){overflow-x:clip}
   .plots section>a:is(.sprout,.topic)::before{transition:opacity .16s ease}
 }
 
-#human-view .hero-description p[lang="en"]{
-  font-family:"Segoe UI",Arial,sans-serif;
-  line-height:1.7;
-  text-wrap:pretty;
-}
 #human-view .hero-description span{display:block}
 @media(max-width:650px){
   #human-view .hero-description span+span{margin-top:.35em}
@@ -547,8 +542,18 @@ html:has(.light){overflow-x:clip}
 body.studio{--sans:Lato,"IBM Plex Sans SC",sans-serif}
 .garden-home .plots h3{font-family:"Garden WenKai",var(--serif);font-synthesis:none}
 body.studio .plots section>a.sprout{font-family:var(--serif)}
-#human-view .hero-description{max-width:38em;font-size:clamp(17px,1.8vw,22px)}
-#human-view .hero-description p[lang="en"]{font-family:Lato,"Segoe UI",Arial,sans-serif;line-height:1.55}
+#human-view .hero-description{max-width:38em;font-size:clamp(17px,1.8vw,22px);margin-top:30px}
+#human-view .hero-description p{line-height:1.55}
+#human-view .intro-name{
+  color:var(--rust);font-size:1.42em;font-weight:700;
+  display:inline-block;transform:skewX(-11deg);line-height:1;
+}
+#human-view .actions{margin-top:43px}
+#garden :is(.garden-lead,.plot-description){font-size:18px}
+@media(max-width:650px){
+  #human-view .actions{margin-top:31px}
+  #garden .garden-lead{font-size:17px}
+}
 .library{grid-template-columns:repeat(4,minmax(0,1fr));gap:32px clamp(12px,3vw,40px)}
 .library strong{font-size:clamp(16px,1.5vw,18px)}
 @media(min-width:881px){.collection .library{column-gap:22px}}
