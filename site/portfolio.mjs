@@ -14,7 +14,7 @@ const projects = [
   },
   {
     id: "lodestone",
-    href: "https://github.com/jasmineztoh/lodestone",
+    href: "/demos/lodestone/#/analysis/1",
     title: "磁石 Lodestone",
     category: "写作工具",
     tools: ["React", "React Flow", "DeepSeek API"],

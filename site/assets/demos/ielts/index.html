@@ -1,53 +1,857 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
-<title>雅思备考本 · 演示</title>
-<link rel="stylesheet" href="../demo.css">
-<script type="module" src="demo.js"></script>
-</head>
-<body>
-<header>
-  <a href="/work/#ielts">← 作品展示</a>
-  <h1>雅思备考本</h1>
-  <p class="muted">写作体验。示例题目与反馈为演示材料，输入内容只留在本页。</p>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TELTS Learning · Study Journal</title>
+<style>
+:root{--ink:#273d36;--muted:#637267;--paper:#fffef8;--green:#325b49;--line:#d5dacd;--bg:#f5f5ee;--serif:Georgia,"Noto Serif CJK SC","Songti SC","SimSun",serif}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 system-ui,"Microsoft YaHei",sans-serif}
+button,select,input,textarea{font:inherit;color:inherit}button,select,.storage summary{border:1px solid var(--line);background:var(--paper);border-radius:7px;padding:6px 12px;cursor:pointer}button:hover,summary:hover{background:#eaf0e4}button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid #638168;outline-offset:2px}input:not([type=checkbox]):not([type=file]),textarea{border:1px solid #cfd6c8;border-radius:7px;background:#fffefa;padding:9px 12px}input[type=checkbox]{accent-color:var(--green);cursor:pointer;width:16px;height:16px;flex:none}input[type=file]{max-width:100%;font-size:13px}textarea{width:100%;min-height:94px;resize:vertical}input:focus,textarea:focus,[contenteditable]:focus{outline:2px solid #8ba18a;outline-offset:1px}button.primary,.on{background:var(--green);color:#fff;border-color:var(--green)}small,.muted,.sub,.hint{color:var(--muted);font-size:12px}a{color:#2e6550;text-underline-offset:3px}
+h1,h2,h3,p{margin:0}h1{font:600 40px/1.25 var(--serif);letter-spacing:.035em}h2{font:600 24px/1.4 var(--serif)}h3{font-size:16px}.eyebrow{font:600 10px/1.3 system-ui;letter-spacing:.17em;color:#617665}.topbar{background:var(--paper);border-bottom:1px solid var(--line)}.mast,.folio{max-width:1280px;margin:auto;padding:0 36px}.mast{display:flex;justify-content:space-between;align-items:center;min-height:55px}.wordmark{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:.05em;border:0;background:none;padding:0}.wordmark span{color:#94a494}.tools,.folio-actions,.line,.tabrow,.buttons{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.tools .storage{position:relative}.storage summary{list-style:none;font-size:13px}.storage[open]>div{position:absolute;right:0;top:40px;width:150px;padding:8px;background:var(--paper);border:1px solid var(--line);border-radius:10px;z-index:5;box-shadow:0 8px 20px #273d3612}.storage button{width:100%;border:0;text-align:left}.folio-title{display:flex;align-items:flex-end;justify-content:space-between;margin:26px 0 22px}.folio-title .eyebrow{display:block;margin-bottom:8px}.folio-actions{font-size:13px}.folio-actions button{padding:3px 10px}
+.desk{display:grid;grid-template-columns:285px minmax(0,1fr);gap:20px;align-items:start}.desk.focus{display:block}.focus #planner{display:none}.railpart,.panel,.card,.subject,.workspace{border:1px solid var(--line);background:var(--paper);border-radius:14px;padding:18px 21px}.railpart+.railpart{margin-top:12px}.line{justify-content:space-between}.line h3{margin:4px 0}.month-head{display:flex;align-items:center;justify-content:space-between;margin:6px 0 9px}.month-head button{border:0;padding:2px 8px}.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;text-align:center}.cal small{font-size:11px}.cal button{height:30px;position:relative;padding:0;border:0;background:transparent;font-size:13px}.cal button:hover{background:#e3ebdc}.cal .sel{background:var(--green);color:white}.cal i{position:absolute;bottom:2px;left:calc(50% - 2px);width:4px;height:4px;border-radius:50%;background:#a5854f}.cal .sel i{background:#f4deb6}.bar{height:5px;border-radius:9px;overflow:hidden;background:#e3e8df}.bar i{display:block;height:100%;background:#507360;border-radius:9px}.bar.tall{height:7px;margin:5px 0 15px}.sp-item{font-size:12px;margin:9px 0}.row{display:flex;align-items:center;justify-content:space-between}.st{display:flex;align-items:center;gap:5px;border-bottom:1px solid #e6e8df;padding:5px 0}.st button{background:transparent;border:none;text-align:left;flex:1;padding:0 2px;font-size:13px;overflow-wrap:anywhere}.st small,.pill{border-radius:4px;background:#eef1e5;font-size:11px;padding:1px 6px;white-space:nowrap}.st:has(:checked) button,.check:has(:checked) span{text-decoration:line-through;color:#869085}#quick{display:grid;grid-template-columns:auto 1fr auto;gap:4px;margin-top:10px}#quick input,#quick select,#quick button{width:100%;min-width:0;font-size:12px;padding:6px 4px}
+#main{min-width:0;padding-bottom:32px}.board-head{padding:3px 2px 14px}.board-head h2{margin:3px 0}.board-head .linkbtn,.back{background:none;border:0;padding:3px;color:var(--green);font-size:13px}.subjects{display:grid;grid-template-columns:1fr 1fr;gap:14px}.subject{display:flex;min-width:0;flex-direction:column;padding:18px 20px}.subject.writing{background:#f2f1e3;border-color:#d7d5bf}.subject h2{font-size:26px;margin:3px 0 5px}.subhead{display:flex;justify-content:space-between;align-items:start}.icon{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50%;background:#eaf0e3;color:#557358}.icon svg{width:20px;height:20px}.writing .icon{background:#e4e4ca;color:#7d7441}.check{display:flex;gap:7px;align-items:baseline;font-size:14px}.check input{align-self:flex-start;margin:5px 0}.check span{overflow-wrap:anywhere}.note{width:100%;min-height:48px;height:48px;resize:vertical;font-size:13px;margin-top:9px}.subfoot{display:flex;justify-content:space-between;align-items:center;gap:8px;border-top:1px solid var(--line);margin-top:auto;padding-top:9px}.subbody{padding-bottom:12px}.subfoot button{font-weight:600;padding:3px 9px}.subbody p{margin-top:6px;font-size:13px;color:var(--muted)}.archive,details.fold{margin-top:14px}.archive summary,details.fold>summary{cursor:pointer;font-weight:600}.archive .buttons{margin:7px 0}.lead{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 13px}.lead h2{font-size:30px}.detailgrid{display:grid;grid-template-columns:minmax(0,2fr) minmax(245px,1fr);gap:16px;align-items:start}.card,.workspace,.panel{margin-bottom:12px}.card h2,.panel h2,.workspace h2{font-size:20px;margin-bottom:9px}.card p,.workspace p{margin:6px 0}.card small,.field{display:block}.field{margin:10px 0;font-size:14px}.field textarea,.field input,.card>textarea{display:block;width:100%;margin-top:5px}.card details{padding:7px 0;border-bottom:1px solid var(--line)}.add-row{display:flex;gap:5px;flex-wrap:wrap;margin-top:8px}.add-row input{min-width:90px;width:120px;flex:1}.add-row .add-tag{max-width:115px}.task{display:flex;align-items:center;gap:7px;padding:5px 0}.t-main{flex:1}.chip{font-size:11px}.del{font-size:12px;border:0}.task.done .t-text{text-decoration:line-through;color:var(--muted)}.empty{font-size:13px;color:var(--muted)}.two,.writinggrid,.compare{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.writinggrid{grid-template-columns:minmax(240px,0.76fr) minmax(350px,1.24fr)}.prompt textarea{min-height:190px}.sheet,.cmp-body,.cmp-source{font:var(--esize,18px)/32px var(--essay,Georgia),serif;color:#22352f;white-space:pre-wrap;overflow-wrap:anywhere;min-height:336px;border:1px solid var(--line);border-radius:6px;padding:16px 19px;background:#fffef9}.sheet{background:repeating-linear-gradient(#fffef9 0 31px,#dce1d4 31px 32px);background-position:0 16px}.cmp-source{background:#f5f5eb}.toolbar,.settings{display:flex;align-items:center;gap:5px;flex-wrap:wrap;margin:8px 0}.toolbar button,.settings select,.tabrow button{font-size:13px}.toolbar .tb-label{margin-left:auto;color:var(--muted);font-size:11px}.wc{font:13px system-ui}.tabs{border-bottom:1px solid var(--line);margin-bottom:15px;padding:8px 0}.diff{white-space:pre-wrap;line-height:1.8;margin-top:8px}.d-del{color:#9c4438;text-decoration:line-through;background:#f7e5dd}.d-ins{color:#235239;background:#e0edda}img{max-width:100%}dialog{color:var(--ink);border:1px solid var(--line);border-radius:13px;background:var(--paper);max-width:570px;padding:23px}dialog p{margin:8px 0}dialog label{display:block}dialog input{display:block;width:100%;margin:4px 0}dialog::backdrop{background:#1d352c55}@media(max-width:950px){.mast,.folio{padding-left:16px;padding-right:16px}.desk{grid-template-columns:250px 1fr;gap:12px}.railpart,.subject{padding:15px}}@media(max-width:740px){.desk,.detailgrid,.writinggrid,.compare{display:block}.subjects{grid-template-columns:1fr}.folio-title{align-items:start;gap:10px;flex-direction:column}.topbar .hint{display:none}}
+
+
+/* Writing studio and cumulative review */
+.write-stack{display:grid;gap:14px}.write-prep{display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,0.88fr);gap:14px}.type-tabs{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}.type-tabs button{font-size:12px;padding:4px 8px}.type-note{background:#f3f4e9;border-left:3px solid #829568;padding:9px 12px;font-size:13px;margin:8px 0}.rubric{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-top:10px}.rubric div{background:#f5f6ee;border:1px solid #e4e8dc;padding:9px;border-radius:7px;font-size:12px}.rubric b{display:block;color:var(--green);font-size:13px}.outline{min-height:210px!important;font-size:14px;line-height:1.65}.wide-sheet{min-height:465px}.timerbox{display:flex;align-items:center;gap:7px;flex-wrap:wrap}.timerbox strong{font:600 24px/1.2 Georgia,serif;min-width:70px}.timerbox button{font-size:12px}.note-grid,.vocab-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:9px;margin:12px 0}.memo,.vcard{border:1px solid var(--line);background:#fffef9;border-radius:9px;padding:12px}.memo textarea,.vcard input{width:100%;min-height:0}.memo textarea{height:75px}.memo-head,.vhead{display:flex;justify-content:space-between;gap:8px;align-items:center}.memo small,.vcard small{display:block}.vcard.due{border-color:#9c8550;background:#fbf8e8}.vcard summary{cursor:pointer}.review-strip{background:#f1f2e7;border-radius:8px;padding:10px 12px;margin:10px 0}.graph-cluster{border-left:2px solid #98aa86;padding:7px 10px;margin:7px 0}.graph-cluster span{display:inline-block;border:1px solid var(--line);border-radius:20px;background:#fff;padding:2px 9px;margin:3px;font-size:12px}.sample-editor{min-height:240px}.chart-drop{border:1px dashed #95a894;border-radius:8px;padding:10px;background:#f9faf4;font-size:13px;margin:9px 0}.chart-drop:focus{outline:2px solid #8ba18a}.ai-hint{background:#f2f5ee;padding:10px;border-radius:8px;font-size:13px}@media(max-width:850px){.write-prep,.rubric{grid-template-columns:1fr}}
+.attachment-item{margin:10px 0;padding:10px;border:1px solid #d9ded3;border-radius:9px;background:#fafbf7;max-width:100%;box-sizing:border-box}
+.attachment-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.attachment-name{min-width:0;max-width:260px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:13px;color:#425a4d}
+.attachment-preview{display:block;max-width:100%;max-height:260px;object-fit:contain;object-position:left top;margin-top:10px;border-radius:5px;cursor:zoom-in}
+.chart-drop:focus-visible{outline:2px solid #35644f;outline-offset:2px}
+#essay-outline{min-height:360px!important;resize:vertical;overflow:hidden;box-sizing:border-box;font-size:15px;line-height:1.8}
+@media(min-width:851px){.write-prep{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+#folioTitle{font:500 clamp(34px,4vw,48px)/1.1 Georgia,serif;letter-spacing:-.035em;color:#274a3c}.folio-title{padding-bottom:18px;border-bottom:1px solid #d5dacd}.folio-title .eyebrow{letter-spacing:.22em;margin-bottom:12px}.annotation-complete{border-top:1px solid var(--line);padding-top:12px;margin-top:14px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.shortcut-guide{font-size:12px;color:var(--muted);margin:8px 0 14px}.shortcut-guide summary{cursor:pointer}.shortcut-guide kbd{display:inline-block;padding:1px 5px;border:1px solid #d5dacd;border-bottom-width:2px;border-radius:4px;background:#fffef8;font:11px ui-monospace,monospace;margin:3px}.memory-library{padding:24px!important;background:#f8f8f0}.memory-section{margin-top:26px}.memory-section-head{display:flex;justify-content:space-between;align-items:end;padding-bottom:12px;border-bottom:1px solid #d5dacd;gap:10px}.memory-section h3{font:600 21px Georgia,'SimSun',serif;margin-top:4px}.memory-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(310px,100%),1fr));gap:18px;padding-top:16px}.study-card{position:relative;min-width:0;display:flex;flex-direction:column;min-height:350px;border:1px solid #d9dfd2;border-top:4px solid #6e8b68;background:#fffef8;padding:17px;border-radius:5px 5px 15px 15px;box-shadow:0 5px 0 #e8ecdf}.study-card.word{border-top-color:#b29252;background:#fffdf3;box-shadow:0 5px 0 #eee6cf}.study-card.idea{border-top-color:#8596ae;background:#fafdff;box-shadow:0 5px 0 #e3eaf0}.study-card .memo-head select{font-size:12px;padding:3px 7px;background:transparent}.study-card .memo-head small{font-size:10px}.study-card .toolbar{gap:3px;margin:13px 0 8px}.study-card .toolbar button{font-size:11px;padding:3px 6px}.study-card .tb-label{display:none}.memo-editor{font:20px/1.65 Georgia,'SimSun',serif;min-height:120px;white-space:pre-wrap;overflow-wrap:anywhere;padding:9px 3px}.word .memo-editor{font-size:25px;font-weight:500;min-height:100px}.recall-surface{position:relative}.recall-cover{display:none;position:absolute;inset:0;align-items:center;justify-content:center;flex-direction:column;text-align:center;background:#f0f2e6;border-radius:9px;color:#677a5c;font:italic 20px/1.7 Georgia,serif;padding:10px}.recall-cover small{font:12px/1.6 system-ui}.recall-hidden .memo-editor{visibility:hidden}.recall-hidden .recall-cover{display:flex}.memory-cue{border-top:1px dashed #d5dacd;margin-top:14px;padding-top:10px;color:var(--muted);font-size:11px}.study-card textarea{display:block;width:100%;background:transparent;min-height:52px;font-size:13px;line-height:1.6;margin-top:5px;resize:vertical}.memory-example{font-size:12px;margin:10px 0}.memory-example summary{cursor:pointer}.memory-review{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:auto;padding-top:12px}.memory-review button{font-size:12px;padding:5px 8px}.memory-review small{font-size:10px}.memory-footer{display:flex;justify-content:space-between;border-top:1px solid #e4e7db;margin-top:12px;padding-top:8px}.memory-footer button{border:0;background:none;padding:1px;font-size:11px;color:#718172}.memory-empty{padding:16px!important;color:#7c8975;font-size:13px}.archive-rich{font:18px/1.85 Georgia,'SimSun',serif;white-space:pre-wrap;overflow-wrap:anywhere;background:#fffef9;padding:20px;border:1px solid var(--line);border-radius:8px;margin:12px 0}.review-note-editor{min-height:120px;border:1px solid var(--line);border-radius:7px;padding:14px;white-space:pre-wrap;line-height:1.8;background:#fffefa}.review-notes{margin:12px 0}.editor-utilities{display:flex;align-items:center;justify-content:space-between;margin:12px 0;gap:10px;flex-wrap:wrap}
+
+</style>
+</head><body>
+<header class="topbar">
+ <div class="mast"><button class="wordmark" data-open="dashboard" aria-label="返回练习簿首页"><svg width="24" height="25" viewBox="0 0 24 25" fill="none" aria-hidden="true"><path d="M3 4h7l2 2 2-2h7v16h-7l-2 2-2-2H3zM12 6v16" stroke="currentColor" stroke-width="1.7"/></svg> IELTS <span>/</span> 雅思练习簿</button>
+ <div class="tools"><span class="hint" role="status">公开体验 · 本机保存，AI 批改与云同步未开放</span><details class="storage"><summary>存档与备份</summary><div><button onclick="cloudDialog()">本机存档说明</button><button onclick="manualSave()">立即保存</button><button onclick="showHistory()">历史版本</button><button id="btn-export">备份数据</button><button id="btn-import">恢复数据</button><input type="file" id="file-import" accept="application/json" hidden></div></details></div></div>
 </header>
-<main>
-  <div class="grid">
-    <section class="panel">
-      <h2>Task 2 · 写作题</h2>
-      <p lang="en">Some people believe that public libraries should focus on lending books. Others think libraries should offer more community services. Discuss both views and give your own opinion.</p>
-    </section>
-    <section class="panel">
-      <h2>写前提纲</h2>
-      <ol>
-        <li>说明借书为何仍是图书馆的核心用途。</li>
-        <li>举例说明免费数字培训或自习空间的价值。</li>
-        <li>给出自己的立场，并说明如何平衡两类服务。</li>
-      </ol>
-    </section>
-  </div>
-  <section class="panel section-gap">
-    <h2><label for="essay">我的答卷</label></h2>
-    <textarea id="essay" lang="en" placeholder="Write your response here…"></textarea>
-    <p class="muted" id="word-count">0 词 · Task 2 目标 250 词</p>
-    <div class="actions">
-      <button type="button" id="sample">载入示例答卷</button>
-      <button type="button" class="primary" id="show-feedback" aria-controls="sample-feedback" aria-expanded="false">查看示例四维反馈</button>
-    </div>
-  </section>
-  <section class="panel" id="sample-feedback" tabindex="-1" hidden>
-    <h2>示例四维反馈</h2>
-    <p class="muted">以下反馈针对示例答卷，供查看评分版式和改写建议。</p>
-    <div class="grid">
-      <div class="panel"><h3>任务回应</h3><p>立场清楚，也提到两方理由。可以补一个例子，说明新服务如何与借阅共用空间。</p></div>
-      <div class="panel"><h3>连贯与衔接</h3><p>两个观点各占一段，结构清晰。结尾可以明确回应应优先保障哪类服务。</p></div>
-      <div class="panel"><h3>词汇资源</h3><p>可以用 <span lang="en">digital literacy workshops</span> 具体替代 <span lang="en">computer classes</span>。</p></div>
-      <div class="panel"><h3>语法多样性与准确性</h3><p>可用让步从句把借阅与社区服务的关系写得更紧密。</p></div>
-    </div>
-  </section>
-</main>
+<div class="folio">
+ <div class="folio-title"><div><span class="eyebrow" id="issue"></span><h1 id="folioTitle"></h1></div><div class="folio-actions"><button id="prev-day" aria-label="前一天">‹</button><span id="date-label"></span><button id="next-day" aria-label="后一天">›</button><button id="today-btn">今天</button></div></div>
+ <div class="desk">
+  <aside id="planner">
+   <section class="railpart"><div class="eyebrow">MONTHLY PLANNER</div><div id="miniCal"></div></section>
+   <section class="railpart" id="sideTasks"></section>
+   <section class="railpart"><div class="eyebrow">MONTH TO DATE</div><div class="line"><h3>本月计划进度</h3><b id="sp-total-pct"></b></div><div class="bar tall"><i id="sp-total-bar"></i></div><div id="sp-items"></div><small>四科各占 25% · 按本月计划计算</small></section>
+  </aside>
+  <main id="main"></main>
+ </div>
+</div>
+<script>
+/* =========================================================
+   常量与状态
+   ========================================================= */
+const STORE = 'ielts-public-notebook-v1';
+
+const MODULES = {
+  listening: { name: '听力', color: '#688177' },
+  speaking:  { name: '口语', color: '#84946e' },
+  reading:   { name: '阅读', color: '#65775b' },
+  writing:   { name: '写作', color: '#a59156' }
+};
+const MODULE_KEYS = Object.keys(MODULES);
+const WEEKDAYS = ['周日','周一','周二','周三','周四','周五','周六'];
+
+function pad(n){ return String(n).padStart(2, '0'); }
+function fmtDate(d){ return d.getFullYear() + '-' + pad(d.getMonth()+1) + '-' + pad(d.getDate()); }
+function parseKey(k){ const [y,m,d] = k.split('-').map(Number); return new Date(y, m-1, d); }
+
+let selectedDate = fmtDate(new Date());
+let currentView = 'dashboard';
+let calMonth = (() => { const d = parseKey(selectedDate); return new Date(d.getFullYear(), d.getMonth(), 1); })();
+
+let compareTask = 't2';
+let activeEditor = null;
+
+/* =========================================================
+   数据层
+   ========================================================= */
+function blankDay(){
+  return {
+    speaking: { part: '', topic: '', reflection: '' },
+    reading:  { reflection: '' },
+    writing:  { title: '', t1q: '', t1: '', t2q: '', t2: '', r1: '', r2: '' }
+  };
+}
+
+function loadState(){
+  let s = null;
+  try { s = JSON.parse(localStorage.getItem(STORE)); } catch (e) { s = null; }
+  if (!s || typeof s !== 'object') s = { tasks: [], days: {} };
+  if (!Array.isArray(s.tasks)) s.tasks = [];
+  if (!s.days || typeof s.days !== 'object') s.days = {};
+  return s;
+}
+
+let state = loadState();
+
+function save(){return persistLocal()}
+
+function getDay(key){
+  if (!state.days[key]) state.days[key] = blankDay();
+  const d = state.days[key];
+  const b = blankDay();
+  d.speaking = Object.assign(b.speaking, d.speaking || {});
+  d.reading  = Object.assign(b.reading,  d.reading  || {});
+  d.writing  = Object.assign(b.writing,  d.writing  || {});
+  return d;
+}
+
+function uid(){ return Date.now().toString(36) + Math.random().toString(36).slice(2, 7); }
+
+/* =========================================================
+   进度计算：四板块等权，各占 25%
+   ========================================================= */
+function moduleStats(m){
+  const ts = state.tasks.filter(t => t.module === m && t.date.startsWith(selectedDate.slice(0,7)));
+  const done = ts.filter(t => t.done).length;
+  return { total: ts.length, done, ratio: ts.length ? done / ts.length : 0 };
+}
+
+function totalRatio(){
+  return MODULE_KEYS.reduce((s, m) => s + moduleStats(m).ratio, 0) / 4;
+}
+
+/* =========================================================
+   工具
+   ========================================================= */
+function esc(s){
+  return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+function htmlToText(html){
+  const div = document.createElement('div');
+  div.innerHTML = String(html)
+    .replace(/<br\s*\/?>/gi, '\n')
+    .replace(/<\/(p|div|li|h[1-6])>/gi, '\n');
+  return (div.textContent || '').replace(/\u00a0/g, ' ');
+}
+
+function countWords(html){
+  const text = htmlToText(html);
+  const cjk = (text.match(/[\u4e00-\u9fa5]/g) || []).length;
+  const rest = text.replace(/[\u4e00-\u9fa5]/g, ' ');
+  const latin = (rest.match(/[A-Za-z0-9''-]+/g) || []).length;
+  return cjk + latin;
+}
+
+function download(name, text, type){
+  const blob = new Blob([text], { type: type || 'text/plain;charset=utf-8' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = name;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+}
+
+function toast(msg){
+  const el = document.createElement('div');
+  el.textContent = msg;
+  el.style.cssText = 'position:fixed;left:50%;bottom:34px;transform:translateX(-50%);' +
+    'background:#1e2433;color:#fff;padding:9px 16px;border-radius:9px;font-size:12.5px;' +
+    'z-index:999;opacity:0;transition:opacity .2s;box-shadow:0 8px 24px rgba(0,0,0,.18)';
+  document.body.appendChild(el);
+  requestAnimationFrame(() => el.style.opacity = '1');
+  setTimeout(() => { el.style.opacity = '0'; setTimeout(() => el.remove(), 250); }, 1600);
+}
+
+/* =========================================================
+   文本差异（词级 LCS）
+   ========================================================= */
+function tokenize(s){
+  return s.match(/\s+|[\u4e00-\u9fa5]|[A-Za-z0-9''-]+|[^\s]/g) || [];
+}
+
+function diffTokens(a, b){
+  const n = a.length, m = b.length;
+  const dp = [];
+  for (let i = 0; i <= n; i++) dp.push(new Uint16Array(m + 1));
+  for (let i = n - 1; i >= 0; i--){
+    for (let j = m - 1; j >= 0; j--){
+      dp[i][j] = a[i] === b[j]
+        ? dp[i+1][j+1] + 1
+        : Math.max(dp[i+1][j], dp[i][j+1]);
+    }
+  }
+  const ops = [];
+  let i = 0, j = 0;
+  while (i < n && j < m){
+    if (a[i] === b[j]) { ops.push({ t:'eq', v:a[i] }); i++; j++; }
+    else if (dp[i+1][j] >= dp[i][j+1]) { ops.push({ t:'del', v:a[i] }); i++; }
+    else { ops.push({ t:'ins', v:b[j] }); j++; }
+  }
+  while (i < n) ops.push({ t:'del', v:a[i++] });
+  while (j < m) ops.push({ t:'ins', v:b[j++] });
+  return ops;
+}
+
+function renderDiff(origText, revText){
+  if (!origText.trim() && !revText.trim()){
+    return '<span class="muted">两侧都还没有内容。</span>';
+  }
+  const A = tokenize(origText), B = tokenize(revText);
+  if (A.length > 4000 || B.length > 4000){
+    return '<span class="muted">文本较长，已跳过逐词对比。可直接左右对照阅读。</span>';
+  }
+  const merged = [];
+  for (const op of diffTokens(A, B)){
+    const last = merged[merged.length - 1];
+    if (last && last.t === op.t) last.v += op.v;
+    else merged.push({ t: op.t, v: op.v });
+  }
+  return merged.map(op => {
+    if (op.t === 'eq') return '<span class="d-eq">' + esc(op.v) + '</span>';
+    if (op.t === 'del') return '<span class="d-del">' + esc(op.v) + '</span>';
+    return '<span class="d-ins">' + esc(op.v) + '</span>';
+  }).join('');
+}
+
+/* =========================================================
+   通用组件
+   ========================================================= */
+function barHTML(ratio, color, tall){
+  const pct = Math.round(ratio * 100);
+  return '<div class="bar' + (tall ? ' tall' : '') + '"><i style="width:' + pct + '%;background:' + color + '"></i></div>';
+}
+
+function taskListHTML(tasks, opts){
+  opts = opts || {};
+  if (!tasks.length) return '<div class="empty">今天这个板块还没有任务，添加一条开始吧。</div>';
+  return tasks.map(t => {
+    const mod = MODULES[t.module] || { name: '未分类', color: '#9aa1b2' };
+    const chips = [];
+    if (opts.showModule) {
+      chips.push('<span class="chip mod" >' + mod.name + '</span>');
+    }
+    if (t.tag) chips.push('<span class="chip tag">' + esc(t.tag) + '</span>');
+    if (opts.showDate) chips.push('<span class="chip">' + esc(t.date.slice(5)) + '</span>');
+    return '<div class="task' + (t.done ? ' done' : '') + '">' +
+      '<input type="checkbox" class="task-check" data-id="' + esc(t.id) + '"' + (t.done ? ' checked' : '') + '>' +
+      '<div class="t-main">' +
+        '<div class="t-text">' + esc(t.text) + '</div>' +
+        (chips.length ? '<div class="t-meta">' + chips.join('') + '</div>' : '') +
+      '</div>' +
+      '<button class="del" data-del="' + esc(t.id) + '" title="删除">×</button>' +
+    '</div>';
+  }).join('');
+}
+
+function addRowHTML(module, withSelect){
+  const sel = withSelect
+    ? '<select class="add-module">' + MODULE_KEYS.map(k =>
+        '<option value="' + k + '">' + MODULES[k].name + '</option>'
+      ).join('') + '</select>'
+    : '';
+  return '<div class="add-row" data-module="' + module + '">' +
+    sel +
+    '<input type="text" class="add-input" placeholder="添加任务，回车即可">' +
+    '<input type="text" class="add-tag" placeholder="标签（可选）">' +
+    '<button class="btn primary sm add-btn">添加</button>' +
+  '</div>';
+}
+
+/* =========================================================
+   视图：总览
+   ========================================================= */
+function toolbarHTML(target){
+  return '<div class="toolbar" data-for="' + h(target) + '">' +
+    '<button data-cmd="bold" title="加粗 · Ctrl+B"><b>B</b></button>' +
+    '<button data-cmd="italic" title="斜体 · Ctrl+I"><i>I</i></button>' +
+    '<button data-cmd="underline" title="下划线 · Ctrl+U"><u>U</u></button>' +
+    '<span class="sep"></span>' +
+    '<button data-cmd="hiliteColor" data-val="#fff3a3" title="高亮 · Ctrl+Alt+H">高亮</button>' +
+    '<button data-cmd="foreColor" data-val="#dc2626" title="红字 · Ctrl+Alt+R"><span style="color:#dc2626">A</span></button>' +
+    '<button data-cmd="foreColor" data-val="#2563eb" title="蓝字 · Ctrl+Alt+B"><span style="color:#2563eb">A</span></button>' +
+    '<span class="sep"></span>' +
+    '<button data-cmd="removeFormat" title="清除格式 · Ctrl+Alt+0">清除格式</button>' +
+    '<span class="tb-label">选中文字后使用</span>' +
+  '</div>';
+}
+
+function wordBadge(t, target){
+  const n = countWords(getDay(selectedDate).writing[t]);
+  const need = target;
+  const cls = n >= need ? 'ok' : 'low';
+  return '<span class="wc"><b id="' + t + 'c" class="' + cls + '">' + n + '</b> / ' + need + ' 词</span>';
+}
+
+const main = document.getElementById('main');
+const chapters = {
+  listening:{en:'LISTENING',title:'听写练习',action:'进入听写',icon:'<path d="M3 14v-3a9 9 0 0 1 18 0v3"/><rect x="3" y="12" width="4" height="8" rx="2"/><rect x="17" y="12" width="4" height="8" rx="2"/>'},
+  speaking:{en:'SPEAKING',title:'口语手记',action:'打开话题',icon:'<rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 11a7 7 0 0 0 14 0m-7 7v4m-4 0h8"/>'},
+  reading:{en:'READING',title:'阅读札记',action:'进入阅读',icon:'<path d="M2 4q6-2 10 2 4-4 10-2v15q-6-2-10 2-4-4-10-2zM12 6v15"/>'},
+  writing:{en:'WRITING',title:'写作答题卡',action:'打开答题卡',icon:'<path d="m4 16-1 5 5-1L21 7l-4-4zM14 6l4 4M4 16l4 4"/>'}
+};
+let paperMode='answer';
+const monthNames=['一','二','三','四','五','六','七','八','九','十','十一','十二'];
+function todayTasks(m){return state.tasks.filter(t=>t.date===selectedDate && (!m||t.module===m))}
+function dayHeading(){const d=parseKey(selectedDate);return (d.getMonth()+1)+'月'+d.getDate()+'日 · '+WEEKDAYS[d.getDay()]}
+function sectionName(m){return '0'+(MODULE_KEYS.indexOf(m)+1)+' / '+chapters[m].en}
+function miniCalendar(){
+  const year=calMonth.getFullYear(), month=calMonth.getMonth();
+  const leading=(new Date(year,month,1).getDay()+6)%7, last=new Date(year,month+1,0).getDate();
+  const planned=new Set(state.tasks.map(t=>t.date));
+  let cells='<span></span>'.repeat(leading);
+  for(let day=1;day<=last;day++){
+    const key=fmtDate(new Date(year,month,day));
+    cells+='<button type="button" data-date="'+key+'" aria-label="'+key+'" aria-pressed="'+(key===selectedDate)+'" class="'+(key===selectedDate?'sel':'')+'">'+day+(planned.has(key)?'<i></i>':'')+'</button>';
+  }
+  document.querySelector('#miniCal').innerHTML='<div class="month-head"><h3>'+year+' 年 '+(month+1)+' 月</h3><div><button data-month="-1" aria-label="上个月">‹</button><button data-month="1" aria-label="下个月">›</button></div></div><div class="cal">'+Array.from('一二三四五六日',x=>'<small>'+x+'</small>').join('')+cells+'</div>';
+}
+function changeDate(key){
+  selectedDate=key;const d=parseKey(key);calMonth=new Date(d.getFullYear(),d.getMonth(),1);render();
+}
+function visit(m){
+  if(!chapters[m]&&m!=='dashboard')return;
+  if(m==='writing'){paperMode='answer';const w=getDay(selectedDate).writing;
+    compareTask=/Task\s*1/i.test(w.title)||(!w.t2&&w.t1)?'t1':'t2'}
+  currentView=m;render();window.scrollTo(0,0);
+}
+function checks(tasks){
+  return tasks.length?tasks.map(t=>'<label class="check"><input type="checkbox" class="task-check" data-id="'+h(t.id)+'" '+(t.done?'checked':'')+'><span>'+h(t.text)+'</span></label>').join(''):'<small>这天还没有安排任务。</small>';
+}
+function homeCard(m){
+  const ts=todayTasks(m),c=chapters[m],d=getDay(selectedDate);
+  let note='';
+  if(m==='speaking'||m==='reading'){
+    const id=m==='speaking'?'sp-reflect':'rd-reflect';
+    note='<textarea class="note" id="'+id+'" aria-label="'+MODULES[m].name+'速记" placeholder="'+(m==='speaking'?'练完记一句，今天哪里卡住了？':'记下今天的定位线索或易错点…')+'">'+h(d[m].reflection)+'</textarea>';
+  }
+  if(m==='listening')note='<p>'+(state.links?.listening?link(state.links.listening,'打开我的听力语料库'):'听写、核对原文、重听错句')+'</p>';
+  if(m==='writing')note='<p>'+h(d.writing.title&&!ts.some(t=>t.text===d.writing.title)?d.writing.title:'Task 1 图表描述　/　Task 2 议论文')+'</p>';
+  const topic=[d.speaking.part,d.speaking.topic].filter(Boolean).join(' · ');
+  if(m==='speaking'&&topic&&!ts.some(t=>t.text.includes(topic)))note='<p>'+h(topic)+'</p>'+note;
+  return '<article class="subject '+m+'"><div class="subhead"><div><span class="eyebrow">'+sectionName(m)+'</span><h2>'+MODULES[m].name+'</h2></div><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+c.icon+'</svg></span></div><div class="subbody">'+checks(ts)+note+'</div><div class="subfoot"><small>'+ts.filter(t=>t.done).length+' / '+ts.length+' 已完成</small><button data-open="'+m+'">'+c.action+' ↗</button></div></article>';
+}
+function archives(){
+  const records=Object.entries(state.days).filter(([k,d])=>k.startsWith(selectedDate.slice(0,7))&&(Object.values(d.extra||{}).some(v=>Array.isArray(v)?v.length:!!v)||d.reading?.reflection||d.speaking?.reflection||['t1','t2','r1','r2','t1q','t2q'].some(x=>d.writing?.[x]))).sort((a,b)=>b[0].localeCompare(a[0]));
+  const html=records.map(([date,d])=>'<div class="buttons"><b>'+h(date.slice(5))+'</b>'+MODULE_KEYS.map(m=>'<button data-history="'+h(date)+'" data-m="'+m+'">'+MODULES[m].name+'</button>').join('')+'<small>'+(d.extra?.errors?.length||0)+' 个错题 · '+(d.extra?.words?.length||0)+' 张词卡</small></div>').join('');
+  const pending=state.tasks.filter(t=>!t.done&&t.date.startsWith(selectedDate.slice(0,7))).sort((a,b)=>a.date.localeCompare(b.date));
+  return '<details class="archive panel" id="archive"><summary>本月复盘索引　<small>'+records.length+' 天有记录</small></summary>'+(html||'<small>写下答案或复盘后，可从这里按日期重看。</small>')+'</details><details class="archive panel"><summary>本月未完成任务　<small>'+pending.length+' 项</small></summary>'+taskListHTML(pending,{showModule:true,showDate:true})+'</details>';
+}
+function renderHome(){
+ const tasks=todayTasks();
+ main.innerHTML='<div class="board-head line"><div><div class="eyebrow">DAILY PLAN</div><h2>'+dayHeading()+'</h2></div><small>当日任务　'+tasks.filter(t=>t.done).length+' / '+tasks.length+'</small></div><section class="subjects" aria-label="四科学习板块">'+MODULE_KEYS.map(homeCard).join('')+'</section>'+archives();
+}
+function taskPanel(m){return '<div class="panel"><div class="eyebrow">CHECKLIST</div><h2>当日任务</h2>'+taskListHTML(todayTasks(m),{})+addRowHTML(m,false)+'</div>'}
+function locationBar(m){return '<div class="lead"><div><span class="eyebrow">'+sectionName(m)+'</span><h2>'+chapters[m].title+'</h2></div><button class="back" data-open="dashboard">← 返回四科首页</button></div>'}
+function resources(m){return '<section class="panel"><div class="eyebrow">RESOURCES</div><h2>练习入口</h2><div class="buttons">'+(state.links?.[m]?link(state.links[m],'进入我的练习'):'')+'<button onclick="setLink()">设置常用网址</button></div><p>'+link(official,'IELTS 官方样题')+'</p></section>'}
+function reflection(m){return '<label class="field">当日复盘<textarea id="'+(m==='reading'?'rd-reflect':'sp-reflect')+'" placeholder="留一句下次练习前想看到的话">'+h(getDay(selectedDate)[m].reflection)+'</textarea></label>'}
+function subjectView(m){
+ let body='', rail='';
+ if(m==='listening'){
+   body=card('听写作答',field('ld','第一遍 · 听到的内容','先独立写下听到的词句…'))+card('核对与重听',field('lt','原文对照')+field('le','错在哪里？重听后能否听出来？','记录漏听的连读、拼写或单复数。'));
+ } else if(m==='speaking'){
+   const s=getDay(selectedDate).speaking;
+   body=card('当日话题','<label class="field">Part <select id="sp-part">'+['Part 1','Part 2','Part 3'].map(p=>'<option '+(s.part===p?'selected':'')+'>'+p+'</option>').join('')+'</select></label><label class="field">Topic<input id="sp-topic" value="'+h(s.topic)+'" placeholder="填写练习话题"></label>')+oral();
+   rail=card('口语速记',reflection(m));
+ } else {
+   body=readingPanel();rail=card('阅读速记',reflection(m));
+ }
+ main.innerHTML=locationBar(m)+'<div class="detailgrid"><div>'+body+'</div><div>'+resources(m)+taskPanel(m)+rail+'</div></div>';
+}
+function switchBtn(value,active,attr,label){return '<button '+attr+'="'+value+'" class="'+(active?'on':'')+'" aria-pressed="'+active+'">'+label+'</button>'}
+function essayView(){
+ const w=getDay(selectedDate).writing,k=compareTask,isOne=k==='t1',n=isOne?1:2,need=isOne?150:250,r=isOne?'r1':'r2';
+ const pick=switchBtn('t1',isOne,'data-paper','Task 1 · 小作文')+switchBtn('t2',!isOne,'data-paper','Task 2 · 大作文');
+ const tabs=switchBtn('answer',paperMode==='answer','data-mode','答题卡')+switchBtn('review',paperMode==='review','data-mode','对照修改');
+ const settings='<div class="settings"><label>字体 <select data-pref="font">'+['Georgia','Arial','Verdana'].map(f=>'<option '+(f===(state.display?.font||'Georgia')?'selected':'')+'>'+f+'</option>').join('')+'</select></label><label>字号 <select data-pref="size">'+['18px','20px','22px'].map(f=>'<option '+(f===(state.display?.size||'18px')?'selected':'')+'>'+f+'</option>').join('')+'</select></label></div>';
+ const hdr='<div class="line tabs"><div class="tabrow">'+pick+'</div><div class="tabrow">'+tabs+'</div></div>';
+ const prompt='<article class="workspace prompt"><div class="eyebrow">QUESTION PAPER　/　0'+n+'</div><h2>作文题目</h2><textarea id="'+k+'q" aria-label="Task '+n+' 题目" placeholder="粘贴题干">'+h(w[k+'q'])+'</textarea>'+(isOne?attach('chart','.png,.jpg,.webp'):'')+'<p><small>'+ (isOne?'概括图表的主要特征，并作适当比较。':'回应题目中的各项要求，用理由和例子展开观点。')+'</small></p></article>';
+ const sheet='<article class="workspace"><div class="eyebrow">ACADEMIC WRITING　/　ANSWER SHEET '+n+'</div><div class="line"><h2>我的答卷</h2>'+wordBadge(k,need)+'</div><small>'+h(selectedDate)+'　·　建议 '+(isOne?20:40)+' 分钟　·　至少 '+need+' 词</small>'+toolbarHTML(k)+'<div class="sheet" id="'+k+'" role="textbox" aria-label="Task '+n+' 我的答卷" contenteditable="true" spellcheck="false">'+richText(w[k])+'</div>'+archiveControls('essay')+'</article>';
+ const compare='<div class="compare"><article class="workspace"><span class="eyebrow">ORIGINAL</span><h2>我的原文</h2><div id="cmp-orig" class="cmp-source">'+(richText(w[k])||'<small>先在答题卡写下原文。</small>')+'</div></article><article class="workspace"><span class="eyebrow">REVISION</span><h2>修改后的范文</h2>'+toolbarHTML('cmp-rev')+'<div contenteditable="true" class="cmp-body" role="textbox" aria-label="修改后的范文" id="cmp-rev">'+richText(w[r])+'</div><div class="annotation-complete"><small>保留颜色与高亮，同步收进高分范文和折叠存档。</small><button id="annotation-complete" class="primary">批注完成 ✓</button></div></article></div>'+card('逐词修改记录','<button id="btn-diff">逐词对比</button>　<small>绿色为新增，红色划线为删改。</small><div class="diff" id="diff-box"></div>')+card('独立重写',field('rewrite','合上范文，重写一个段落'));
+ const sources='<details class="fold panel"><summary>评分标准与参考答题卡</summary><p>Task 1 看任务完成度，Task 2 看任务回应。两篇都考查连贯与衔接、词汇、语法范围与准确性。Task 2 的权重为 Task 1 的两倍。</p>'+link('https://ielts.org/organisations/ielts-for-organisations/understanding-ielts-scoring/resources-for-setting-your-ielts-scores','官方评分表')+'　'+link('https://takeielts.britishcouncil.org/sites/default/files/ielts_writing_answer_sheet_task_1_sample.pdf','官方纸笔答题卡样张')+'</details>';
+ main.innerHTML=locationBar('writing')+hdr+(paperMode==='answer'?'<div class="writinggrid">'+prompt+sheet+'</div>':compare)+'<section class="panel"><div class="line"><div class="buttons"><button id="btn-copy-md" class="primary">复制给 GPT</button><button id="btn-dl-md">导出两篇作文 .md</button></div>'+settings+'</div></section>'+sources+'<div class="two"><section class="panel"><label class="field">今日练习标题<input id="w-title" value="'+h(w.title)+'"></label>'+resources('writing')+'</section>'+taskPanel('writing')+'</div>';
+ if(paperMode==='review')runDiff();
+}
+function richText(source){
+ // Keep editor markup and its text styling when displaying saved or imported answers.
+ const doc=new DOMParser().parseFromString(source||'','text/html'),out=document.createElement('div');
+ function copy(node,parent){
+   if(node.nodeType===3){parent.append(document.createTextNode(node.textContent));return}
+   if(node.nodeType!==1||['SCRIPT','STYLE','OBJECT','IFRAME'].includes(node.tagName))return;
+   const tag=['BR','DIV','P','B','STRONG','I','EM','U','SPAN','FONT','MARK','S','STRIKE','SUB','SUP','LI','OL','UL'].includes(node.tagName)?node.tagName:'SPAN';
+   const el=document.createElement(tag);for(const prop of ['color','backgroundColor','fontWeight','fontStyle','textDecoration'])el.style[prop]=node.style[prop];
+   if(tag==='FONT'&&node.color)el.style.color=node.color;
+   parent.append(el);node.childNodes.forEach(child=>copy(child,el));
+ }
+ doc.body.childNodes.forEach(node=>copy(node,out));return out.innerHTML;
+}
+function render(){
+ syncVocabReviewTasks();
+ const d=parseKey(selectedDate);document.getElementById('issue').textContent='STUDY JOURNAL　/　'+selectedDate.slice(0,7).replace('-','.');
+ document.getElementById('folioTitle').textContent='TELTS Learning';
+ document.getElementById('date-label').textContent=dayHeading();document.querySelector('.desk').classList.toggle('focus',currentView!=='dashboard');
+ document.body.style.setProperty('--essay',state.display?.font||'Georgia');document.body.style.setProperty('--esize',state.display?.size||'18px');
+ if(currentView==='dashboard')renderHome();else if(currentView==='writing')essayView();else subjectView(currentView);
+ miniCalendar();sidebar();refreshProgress();activeEditor=null;
+}
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.open)visit(b.dataset.open);
+ if(b.dataset.date)changeDate(b.dataset.date);
+ if(b.dataset.month){calMonth=new Date(calMonth.getFullYear(),calMonth.getMonth()+Number(b.dataset.month),1);miniCalendar()}
+ if(b.dataset.mode){paperMode=b.dataset.mode;render()}
+ if(b.dataset.paper){compareTask=b.dataset.paper;render()}
+});
+main.addEventListener('change',e=>{if(e.target.dataset.pref){(state.display??={})[e.target.dataset.pref]=e.target.value;save();render()}});
+
+function refreshProgress(){
+  const total = totalRatio();
+  document.getElementById('sp-total-pct').textContent = Math.round(total * 100) + '%';
+  document.getElementById('sp-total-bar').style.width = (total * 100) + '%';
+
+  document.getElementById('sp-items').innerHTML = MODULE_KEYS.map(m => {
+    const st = moduleStats(m);
+    return '<div class="sp-item" style="margin-bottom:9px">' +
+      '<div class="row"><span>' + MODULES[m].name + '</span><span>' + st.done + '/' + st.total + '</span></div>' +
+      barHTML(st.ratio, MODULES[m].color) +
+    '</div>';
+  }).join('');
+}
+
+function shiftDay(n){
+  const d = parseKey(selectedDate);
+  d.setDate(d.getDate() + n);
+  selectedDate = fmtDate(d);
+  calMonth = new Date(d.getFullYear(), d.getMonth(), 1);
+  render();
+}
+
+document.getElementById('prev-day').addEventListener('click', () => shiftDay(-1));
+document.getElementById('next-day').addEventListener('click', () => shiftDay(1));
+document.getElementById('today-btn').addEventListener('click', () => {
+  selectedDate = fmtDate(new Date());
+  calMonth = (() => { const d = parseKey(selectedDate); return new Date(d.getFullYear(), d.getMonth(), 1); })();
+  render();
+});
+
+/* =========================================================
+   事件：main 内统一代理
+   ========================================================= */
+main.addEventListener('focusin', e => {
+  if (e.target && e.target.isContentEditable) activeEditor = e.target;
+});
+
+// 工具栏按钮保持选区
+main.addEventListener('mousedown', e => {
+  const btn = e.target.closest('[data-cmd]');
+  if (btn) e.preventDefault();
+});
+
+main.addEventListener('click', e => {
+  // 富文本命令
+  const cmdBtn = e.target.closest('[data-cmd]');
+  if (cmdBtn){
+    const editor=document.getElementById(cmdBtn.closest('[data-for]').dataset.for);
+    applyEditorFormat(editor,cmdBtn.dataset.cmd,cmdBtn.dataset.val);
+    return;
+  }
+
+  // 删除任务
+  const del = e.target.closest('[data-del]');
+  if (del){
+    state.tasks = state.tasks.filter(t => t.id !== del.dataset.del);
+    save(); render(); return;
+  }
+
+  // 添加任务
+  const addBtn = e.target.closest('.add-btn');
+  if (addBtn){
+    const row = addBtn.closest('.add-row');
+    const input = row.querySelector('.add-input');
+    const tagEl = row.querySelector('.add-tag');
+    const selEl = row.querySelector('.add-module');
+    const text = (input.value || '').trim();
+    if (!text){ input.focus(); return; }
+    const module = selEl ? selEl.value : row.dataset.module;
+    state.tasks.push({
+      id: uid(),
+      module: module,
+      text: text,
+      tag: tagEl ? tagEl.value.trim() : '',
+      date: selectedDate,
+      done: false
+    });
+    save(); render();
+    return;
+  }
+
+  // 导出
+  if (e.target.id === 'btn-copy-md'){ copyMarkdown(); return; }
+  if (e.target.id === 'btn-dl-md'){ downloadMarkdown(); return; }
+
+  // 对比
+  if (e.target.id === 'btn-diff'){ runDiff(); return; }
+});
+
+main.addEventListener('change', e => {
+  if (e.target.matches('.task-check')){
+    const t = state.tasks.find(x => x.id === e.target.dataset.id);
+    if (t){ t.done = e.target.checked; save(); render(); }
+    return;
+  }
+  if (e.target.id === 'cmp-select'){
+    compareTask = e.target.value; render(); return;
+  }
+  if (e.target.id === 'sp-part'){
+    getDay(selectedDate).speaking.part = e.target.value; save(); return;
+  }
+});
+
+main.addEventListener('keydown', e => {
+  if (e.key === 'Enter' && e.target.classList.contains('add-input')){
+    e.preventDefault();
+    const row = e.target.closest('.add-row');
+    if (row) row.querySelector('.add-btn').click();
+  }
+});
+
+main.addEventListener('input', e => {
+  const el = e.target;
+
+  if (el.id === 'w-title'){ getDay(selectedDate).writing.title = el.value; save(); return; }
+
+  if (el.id === 'sp-topic'){ getDay(selectedDate).speaking.topic = el.value; save(); return; }
+  if (el.id === 'sp-reflect'){ getDay(selectedDate).speaking.reflection = el.value; save(); return; }
+  if (el.id === 'rd-reflect'){ getDay(selectedDate).reading.reflection = el.value; save(); return; }
+
+  if (el.classList.contains('qbox-input')) return;
+
+  if (el.id === 't1q' || el.id === 't2q'){
+    const k = el.id.slice(0, 2) + 'q';
+    getDay(selectedDate).writing[k] = el.value;
+    save(); return;
+  }
+
+  if (el.classList.contains('sheet') || el.classList.contains('cmp-body')){
+    persistEditor(el);
+    return;
+  }
+});
+
+function persistEditor(el){
+  if(el.dataset.memoRich){const m=state.writingNotes.find(m=>m.id===el.dataset.memoRich);if(m){m.html=el.innerHTML;m.text=htmlToText(el.innerHTML);save()}return}
+  if(el.dataset.reviewNote){const r=(getDay(selectedDate).writing.aiReviews?.[compareTask]||[]).find(r=>r.id===el.dataset.reviewNote);if(r){r.notesHtml=el.innerHTML;save()}return}
+  if(el.id==='sample-editor'){(getDay(selectedDate).writing.samples??={})[compareTask]=el.innerHTML;save();return}
+
+  if (el.classList.contains('sheet')){
+    const key = el.id; // t1 / t2
+    const day = getDay(selectedDate);
+    day.writing[key] = el.innerHTML;
+    save();
+    const c = document.getElementById(key + 'c');
+    if (c){
+      const n = countWords(el.innerHTML);
+      c.textContent = n;
+      const need = key === 't1' ? 150 : 250;
+      c.className = n >= need ? 'ok' : 'low';
+    }
+    if (key === compareTask) syncCompareOriginal();
+    return;
+  }
+  if (el.classList.contains('cmp-body') && el.id === 'cmp-rev'){
+    const day = getDay(selectedDate);
+    if (compareTask === 't1') day.writing.r1 = el.innerHTML;
+    else day.writing.r2 = el.innerHTML;
+    save();
+  }
+}
+
+function syncCompareOriginal(){
+  const box = document.getElementById('cmp-orig');
+  if (!box) return;
+  const html = getDay(selectedDate).writing[compareTask] || '';
+  box.innerHTML = richText(html) || '<span class="muted">答题卡还没有内容。</span>';
+}
+
+function runDiff(){
+  const box = document.getElementById('diff-box');
+  if (!box) return;
+  const w = getDay(selectedDate).writing;
+  const orig = htmlToText(w[compareTask] || '');
+  const rev = htmlToText(compareTask === 't1' ? w.r1 : w.r2);
+  box.innerHTML = renderDiff(orig, rev);
+}
+
+/* =========================================================
+   导出
+   ========================================================= */
+function buildMarkdown(){
+  const w = getDay(selectedDate).writing;
+  const d = parseKey(selectedDate);
+  let md = '# 雅思写作练习 · ' + selectedDate + '（' + WEEKDAYS[d.getDay()] + '）\n\n';
+  if (w.title) md += '**今日练习**：' + w.title + '\n\n';
+
+  md += '## Task 1（≥150 words）\n\n';
+  md += '**题目**\n\n' + (w.t1q || '（未填写）') + '\n\n';
+  md += '**我的作答**\n\n' + (htmlToText(w.t1).trim() || '（未作答）') + '\n\n';
+
+  md += '## Task 2（≥250 words）\n\n';
+  md += '**题目**\n\n' + (w.t2q || '（未填写）') + '\n\n';
+  md += '**我的作答**\n\n' + (htmlToText(w.t2).trim() || '（未作答）') + '\n\n';
+
+  md += '---\n\n请按雅思四项评分标准（任务回应、连贯与衔接、词汇丰富度、语法多样性）帮我修改，并给出修改后的范文。\n';
+  return md;
+}
+
+async function copyMarkdown(){
+  const md = buildMarkdown();
+  try {
+    await navigator.clipboard.writeText(md);
+    toast('已复制，可直接粘贴给 GPT');
+  } catch (err){
+    const ta = document.createElement('textarea');
+    ta.value = md;
+    document.body.appendChild(ta);
+    ta.select();
+    document.execCommand('copy');
+    ta.remove();
+    toast('已复制');
+  }
+}
+
+function downloadMarkdown(){
+  download('IELTS-writing-' + selectedDate + '.md', buildMarkdown(), 'text/markdown;charset=utf-8');
+  toast('已下载');
+}
+
+/* =========================================================
+   备份 / 恢复
+   ========================================================= */
+document.getElementById('btn-export').addEventListener('click', () => {
+  download('ielts-backup-' + fmtDate(new Date()) + '.json',
+    JSON.stringify(state, null, 2), 'application/json');
+  toast('已导出备份');
+});
+
+document.getElementById('btn-import').addEventListener('click', () => {
+  document.getElementById('file-import').click();
+});
+
+document.getElementById('file-import').addEventListener('change', ev => {
+  const file = ev.target.files && ev.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = async () => {
+    try {
+      const data = JSON.parse(reader.result);
+      if (!data || !Array.isArray(data.tasks)) throw new Error('格式不正确');
+      await importSafely({...data,days:data.days||{}});
+    } catch (err){
+      toast('导入失败：文件格式不正确');
+    }
+    ev.target.value = '';
+  };
+  reader.readAsText(file, 'utf-8');
+});
+
+/* =========================================================
+   启动
+   ========================================================= */
+const $=s=>document.querySelector(s), vals=id=>document.getElementById(id).value, h=v=>esc(v??'');
+const official='https://ielts.org/take-a-test/preparation-resources/sample-test-questions/academic-test', speakpdf='https://ielts.org/cdn/Sample-tests/ielts-speaking-sample-tasks-2023.pdf';
+function extra(){return getDay(selectedDate).extra??={}}
+function card(title,content){return '<section class="card"><h2>'+title+'</h2>'+content+'</section>'}
+function field(k,t,ph=''){return '<label class="field">'+t+'<textarea data-field="'+k+'" placeholder="'+h(ph)+'">'+h(extra()[k])+'</textarea></label>'}
+function link(u,t){return /^https?:\/\//i.test(u)?'<a href="'+h(u)+'" target="_blank" rel="noopener noreferrer">'+t+' ↗</a>':''}
+function opts(a){return a.map(x=>'<option>'+h(x)+'</option>').join('')}
+function moduleLinks(){let m=currentView;return card('练习入口',link(state.links?.[m],'打开常用练习')+'　<button onclick="setLink()">设置常用网址</button>　'+link(official,'官方分题型练习'))}
+function setLink(){let m=currentView,v=prompt('输入练习网址。设置一次，每天都能从这里进入。',state.links?.[m]||'');if(!v)return;if(!/^https?:\/\//i.test(v))return toast('请输入完整的网址');(state.links??={})[m]=v;save();render()}
+function sidebar(){let ts=todayTasks();$('#sideTasks').innerHTML='<span class="eyebrow">TO-DO LIST</span><div class="line"><h3>当日总清单</h3><small>'+ts.filter(t=>t.done).length+'/'+ts.length+'</small></div>'+ts.map(t=>'<div class="st"><input type="checkbox" data-side="'+h(t.id)+'" '+(t.done?'checked':'')+'><button data-edit="'+h(t.id)+'">'+h(t.text)+'</button><small>'+MODULES[t.module].name+'</small></div>').join('')+'<form id="quick"><select id="group">'+MODULE_KEYS.map(m=>'<option value="'+m+'">'+MODULES[m].name+'</option>').join('')+'</select><input id="quickTitle" placeholder="任务名称" required><button>＋</button></form>'}
+document.addEventListener('submit',e=>{if(e.target.id!=='quick')return;e.preventDefault();let text=vals('quickTitle').trim();if(!text)return;state.tasks.push({id:uid(),date:selectedDate,module:vals('group'),text,done:false,tag:''});save();render()});
+document.addEventListener('change',e=>{if(e.target.dataset.side){state.tasks.find(t=>t.id===e.target.dataset.side).done=e.target.checked;save();render()}});
+document.addEventListener('click',e=>{if(e.target.dataset.edit){let t=state.tasks.find(t=>t.id===e.target.dataset.edit),v=prompt('修改任务名称',t.text);if(!v?.trim())return;t.text=v.trim();let m=prompt('分派科目：听力、口语、阅读、写作',MODULES[t.module].name);t.module=MODULE_KEYS.find(k=>MODULES[k].name===m)||t.module;save();render()}});
+function attach(k,types){let a=extra()[k]||[];return '<label>上传文件 <input type="file" data-attach="'+k+'" accept="'+types+'"></label>'+a.map((f,i)=>'<div class="attachment-item"><div class="attachment-actions"><span class="attachment-name" title="'+h(f.name)+'">'+h(f.name)+'</span><button type="button" data-download="'+k+'" data-i="'+i+'">下载</button><button type="button" data-remove-attachment="'+k+'" data-i="'+i+'" aria-label="删除 '+h(f.name)+'">删除</button></div>'+((k==='chart'||k.startsWith('outline-'))&&/^data:image\/(png|jpeg|webp);base64,/.test(f.data)?'<img class="attachment-preview" src="'+f.data+'" alt="已保存的截图：'+h(f.name)+'">':'')+'</div>').join('')}
+main.addEventListener('change',async e=>{let el=e.target,k=el.dataset.attach,f=el.files?.[0];if(!k||!f)return;let d=extra();if(f.size>2e6)return toast('单份附件限 2 MB，也可粘贴文档网址');let reader=new FileReader();reader.onload=()=>{(d[k]??=[]).push({name:f.name,data:reader.result});save();render()};reader.readAsDataURL(f)});
+main.addEventListener('click',e=>{let k=e.target.dataset.download;if(k){let f=(extra()[k]||[])[+e.target.dataset.i];if(!f)return;let a=document.createElement('a');a.href=f.data;a.download=f.name;a.click()}});
+main.addEventListener('click',e=>{let button=e.target.closest('[data-remove-attachment]');if(!button)return;let k=button.dataset.removeAttachment,i=Number(button.dataset.i),files=extra()[k];if(!files||!Number.isInteger(i)||!files[i])return;if(!confirm('删除“'+files[i].name+'”？删除后这张图片也会从同步数据中移除。'))return;files.splice(i,1);if(!files.length)delete extra()[k];save();render();toast('已删除附件')});
+main.addEventListener('click',e=>{let zone=e.target.closest('#chart-paste,#outline-paste');if(zone&&!e.target.closest('button,input,label'))zone.focus()});
+main.addEventListener('click',e=>{let img=e.target.closest('img.attachment-preview');if(!img)return;let dialog=document.createElement('dialog');dialog.style.cssText='max-width:90vw;max-height:90vh;padding:14px;border:1px solid #b8c9b9;border-radius:12px;background:#fff';let close=document.createElement('button');close.type='button';close.textContent='关闭';close.style.cssText='display:block;margin:0 0 10px auto';let full=img.cloneNode();full.style.cssText='display:block;max-width:85vw;max-height:78vh;object-fit:contain';dialog.append(close,full);document.body.append(dialog);close.onclick=()=>dialog.close();dialog.addEventListener('close',()=>dialog.remove());dialog.addEventListener('click',ev=>{if(ev.target===dialog)dialog.close()});dialog.showModal()});
+function resizeEssayOutline(){let el=main.querySelector('#essay-outline');if(el)el.style.height=Math.max(360,el.scrollHeight+2,parseFloat(el.style.height)||0)+'px'}
+main.addEventListener('input',e=>{if(e.target.id==='essay-outline')resizeEssayOutline()});
+new MutationObserver(resizeEssayOutline).observe(main,{childList:true,subtree:true});
+main.addEventListener('input',e=>{if(e.target.dataset.field){extra()[e.target.dataset.field]=e.target.value;save()}});
+const themes=['家乡与住所','一件珍视的物品','人们重视的事物'];
+function oral(){let s=getDay(selectedDate).speaking,p=s.part||'Part 1',i=+p.slice(-1)-1;return card('题库 · '+p,link(speakpdf+'#page='+[3,5,6][i],'打开官方样题')+'　<button onclick="assign()">布置本 Part 话题</button><p>'+['回答个人经历与偏好','准备 1 分钟，连续陈述 1–2 分钟','解释观点，用比较和举例展开'][i]+'</p><label>导入个人题库 TXT <input type="file" id="bankFile" accept=".txt"></label><small>每行一题，例如 Part 2 | Describe a place you enjoyed visiting.</small>')+card('再说一次',field('first','第一遍 · 原话或录音时间点')+field('focus','选择一个问题','流利度与连贯性 / 词汇 / 语法 / 发音')+field('retry','第二遍 · 脱稿重说','哪句话比刚才说得更完整？')+attach('speakingFile','.txt,.pdf,.mp3,.m4a,.webm'))}
+function assign(){let s=getDay(selectedDate).speaking,p=s.part||'Part 1',b=(state.bank||[]).filter(x=>x.part===p);s.part=p;s.topic=b.length?b[(b.findIndex(x=>x.topic===s.topic)+1)%b.length].topic:'官方样题 · '+themes[+p.slice(-1)-1];let text=p+' · '+s.topic;if(!state.tasks.some(t=>t.text===text&&t.date===selectedDate))state.tasks.push({id:uid(),date:selectedDate,module:'speaking',text,done:false,tag:p});save();render()}
+main.addEventListener('change',async e=>{if(e.target.id==='sp-part')render();if(e.target.id!=='bankFile')return;let rows=(await e.target.files[0].text()).split(/\r?\n/).map(l=>l.match(/^Part\s*([123])\s*[|｜]\s*(.+)/i)).filter(Boolean);for(let r of rows){let b=state.bank??=[];if(!b.some(x=>x.part==='Part '+r[1]&&x.topic===r[2]))b.push({part:'Part '+r[1],topic:r[2]})}save();render();toast('识别 '+rows.length+' 题')});
+const family={predict:['prediction, predictable, unpredictable','pre- 提前；dict 说'],sustainable:['sustain, sustainability, sustainably','sustain + -able'],significant:['significance, significantly, insignificant','-ant 形容词后缀；-ly 副词后缀'],adapt:['adaptation, adaptable, adaptability','adapt + -able / -ation'],transport:['transportation, transporter','trans- 跨越；port 搬运']};
+main.addEventListener('click',e=>{let k=e.target.dataset.history;if(k){selectedDate=k;currentView=e.target.dataset.m;calMonth=new Date(k.slice(0,7)+'-01T12:00:00');render()}});
+async function wordOrigin(word){
+ let url='https://en.wiktionary.org/w/api.php?action=parse&format=json&prop=text&origin=*&page='+encodeURIComponent(word);
+ let r=await fetch(url,{signal:AbortSignal.timeout(5500)});if(!r.ok)return [];let json=await r.json(),doc=new DOMParser().parseFromString(json.parse?.text?.['*']||'','text/html'),heads=[...doc.querySelectorAll('h2,h3,h4,h5')],start=heads.findIndex(n=>n.textContent.trim()==='English');if(start<0)return [];let english=heads.slice(start+1);let end=english.findIndex(n=>n.tagName==='H2');if(end>=0)english=english.slice(0,end);let nodes=head=>{if(!head)return [];let node=head.closest('.mw-heading')||head,arr=[];while((node=node.nextElementSibling)&&!node.matches('h2,h3,h4,h5,.mw-heading'))arr.push(node);return arr};let ds=nodes(english.find(n=>/^Derived terms/.test(n.textContent))),et=nodes(english.find(n=>/^Etymology/.test(n.textContent))).find(n=>n.matches('p'));return [[...new Set(ds.flatMap(n=>[...n.querySelectorAll('a[lang="en"],span[lang="en"] a')].map(a=>a.textContent)))].slice(0,6).join(', '),et?.textContent?.slice(0,320)||'']}
+function readingPanel(){let x=extra(),errors=x.errors||[],words=x.words||[];return card('文章与作答',attach('article','.pdf,.txt,.docx,.jpg,.png')+field('articleText','篇名 / 原文 / 来源网址')+field('answers','我的答案','1. TRUE　2. NOT GIVEN…'))+card('错题档案','<input id="qn" placeholder="篇名 / 题型 / 题号"><select id="why">'+opts(['定位错误','同义替换','判断逻辑','拼写或字数','时间不足','其他'])+'</select><textarea id="proof" placeholder="我的答案 → 正确答案；原文哪一句能证明？"></textarea><button onclick="addError()">记录错题</button>'+errors.map((v,i)=>'<p><label><input type="checkbox" data-retest="'+i+'" '+(v.ok?'checked':'')+'> 已重做</label>　<b>'+h(v.q)+'</b> · '+h(v.reason)+'<br>'+h(v.proof)+'</p>').join(''))+card('生词卡 · 先回想，再展开','<small>粘贴或上传 TXT，每行一词。查询会把单词发送给 MyMemory、Free Dictionary API 和 Wiktionary。</small><textarea id="wordlist" placeholder="predict&#10;sustainable"></textarea><input type="file" id="wordFile" accept=".txt"><button onclick="lookup(this)">查询并建卡</button>'+words.map((w,i)=>'<details><summary>'+h(w.word)+'</summary>'+['meaning','pos','family','root','example'].map((k,j)=>'<label class="field">'+['中文义','词性','派生词','词源 / 词根词缀','文章原句或造句'][j]+'<input data-word="'+i+'" data-key="'+k+'" value="'+h(w[k])+'"></label>').join('')+link('https://en.wiktionary.org/wiki/'+encodeURIComponent(w.word)+'#English','核对构词与派生词')+'</details>').join(''))}
+function addError(){if(!vals('qn').trim()||!vals('proof').trim())return toast('填入题号和订正依据');(extra().errors??=[]).push({q:vals('qn'),reason:vals('why'),proof:vals('proof')});save();render()}
+main.addEventListener('input',e=>{let el=e.target;if(el.dataset.word!==undefined){extra().words[+el.dataset.word][el.dataset.key]=el.value;save()}if(el.dataset.retest!==undefined){extra().errors[+el.dataset.retest].ok=el.checked;save()}});
+main.addEventListener('change',async e=>{if(e.target.id==='wordFile')$('#wordlist').value=await e.target.files[0].text()});
+async function lookup(btn){let x=extra(),arr=[...new Set(vals('wordlist').toLowerCase().split(/[\n,，;；]+/).map(v=>v.trim()).filter(v=>/^[a-z][a-z '-]{0,60}$/.test(v)))];btn.disabled=true;btn.textContent='查询中…';for(let word of arr){if((x.words??=[]).some(v=>v.word===word))continue;let q=encodeURIComponent(word),read=async url=>{let r=await fetch(url,{signal:AbortSignal.timeout(6000)});if(!r.ok)throw 0;return r.json()},[a,b]=await Promise.allSettled([read('https://api.mymemory.translated.net/get?langpair=en%7Czh-CN&q='+q),read('https://api.dictionaryapi.dev/api/v2/entries/en/'+q)]);let f=family[word]||await wordOrigin(word).catch(()=>[]);x.words.push({word,meaning:+a.value?.responseStatus===200?a.value.responseData.translatedText:'待查',pos:[...new Set((b.value?.[0]?.meanings||[]).map(m=>m.partOfSpeech))].join(', ')||'待查',family:f[0],root:f[1]});save()}render()}
+let cloud=null,timer=null,busy=false,dirty=false,syncPromise=null,baseState=null,localSaved=false,lastCheckpoint=0;
+const bootHadLocal=!!localStorage.getItem(STORE);let bootState=JSON.stringify(state);
+const clone=x=>x===undefined?undefined:JSON.parse(JSON.stringify(x));
+const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+const empty=x=>x===undefined||x===null||x==='';
+let tabId;try{tabId=sessionStorage.getItem('ielts-public-notebook-tab')||crypto.randomUUID();sessionStorage.setItem('ielts-public-notebook-tab',tabId)}catch{tabId=crypto.randomUUID()}
+const dbReady=new Promise((resolve,reject)=>{let req=indexedDB.open('ielts-public-notebook-safety-v1',1);req.onupgradeneeded=()=>req.result.createObjectStore('records');req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error)});
+dbReady.catch(()=>{});
+async function localPut(key,value){const db=await dbReady;return new Promise((resolve,reject)=>{const tx=db.transaction('records','readwrite');tx.objectStore('records').put(value,key);tx.oncomplete=()=>resolve();tx.onerror=()=>reject(tx.error);tx.onabort=()=>reject(tx.error)})}
+async function localGet(key){const db=await dbReady;return new Promise((resolve,reject)=>{const r=db.transaction('records').objectStore('records').get(key);r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error)})}
+async function localRecords(){const db=await dbReady;return new Promise((resolve,reject)=>{let values=[];const r=db.transaction('records').objectStore('records').openCursor();r.onsuccess=()=>{const c=r.result;if(!c)return resolve(values);if(c.key.startsWith('history:')||c.key.startsWith('draft:'))values.push({key:c.key,...c.value});c.continue()};r.onerror=()=>reject(r.error)})}
+function statusLine(t){const el=document.querySelector('.topbar .hint');if(el)el.textContent=t;document.querySelectorAll('[data-save-status]').forEach(e=>e.textContent=t)}
+async function checkpoint(label,data=state){return localPut('history:'+Date.now()+':'+crypto.randomUUID(),{createdAt:new Date().toISOString(),label,state:clone(data)})}
+function cacheState(){let snapshot=clone(state);localSaved=false;try{localStorage.setItem(STORE,JSON.stringify(snapshot));localSaved=true}catch{}const write=localPut('draft:'+tabId,{createdAt:new Date().toISOString(),label:'此窗口最新草稿',state:snapshot}).then(()=>localPut('latest',snapshot)).then(()=>{localSaved=true}).catch(()=>{if(!localSaved)statusLine('本机保存失败 · 请立即下载备份，等待云端确认')});return write}
+function persistLocal(){dirty=true;const writing=cacheState();if(Date.now()-lastCheckpoint>30000){lastCheckpoint=Date.now();checkpoint('自动草稿').catch(()=>{})}statusLine(localSaved?'本机已保存 · 云端待确认':'正在保存 · 请勿关闭页面');queueSave();return writing}
+function queueSave(){dirty=true;clearTimeout(timer);timer=setTimeout(()=>cacheState(),1500)}
+function mergeState(local,remote,base){const conflicts=[];
+ function walk(l,r,b,path){if(same(l,r))return clone(l);if(b!==undefined&&same(l,b))return clone(r);if(b!==undefined&&same(r,b))return clone(l);if(l===undefined&&b===undefined)return clone(r);if(r===undefined&&b===undefined)return clone(l);
+  if(Array.isArray(l)&&Array.isArray(r)){if([...l,...r].every(x=>x&&typeof x==='object'&&x.id)){const lm=new Map(l.map(x=>[x.id,x])),rm=new Map(r.map(x=>[x.id,x])),bm=new Map((Array.isArray(b)?b:[]).map(x=>[x.id,x]));return [...new Set([...lm.keys(),...rm.keys(),...bm.keys()])].map(id=>walk(lm.get(id),rm.get(id),bm.get(id),path+'.'+id)).filter(x=>x!==undefined)}const values=new Map();for(const v of [...l,...r])values.set(JSON.stringify(v),clone(v));return [...values.values()]}
+  if(l&&r&&typeof l==='object'&&typeof r==='object'&&!Array.isArray(l)&&!Array.isArray(r)){const result={};for(const k of new Set([...Object.keys(l),...Object.keys(r),...Object.keys(b||{})])){const v=walk(l[k],r[k],b?.[k],path+'.'+k);if(v!==undefined)result[k]=v}return result}
+  if(b===undefined){if(empty(l))return clone(r);if(empty(r))return clone(l)}
+  conflicts.push({id:crypto.randomUUID(),createdAt:new Date().toISOString(),path,local:clone(l),remote:clone(r)});return clone(l===undefined?r:l)
+ }
+ const merged=walk(local,remote,base,'记录');if(conflicts.length)merged.mergeConflicts=[...(merged.mergeConflicts||[]),...conflicts];return {state:merged,conflicts:conflicts.length}
+}
+
+async function apiNotebook(){return {versions:[],cursor:null}}
+async function syncNow(){return cacheState()}
+async function resumeCloud(){try{const latest=await localGet('latest');if(latest&&!bootHadLocal){state=latest;render()}}catch{}}
+async function saveThroughCloud(){return cacheState()}
+async function manualSave(){await persistLocal();await checkpoint('手动保存').catch(()=>{});toast('已保存到当前浏览器')}
+async function importSafely(data,label='导入备份'){if(!data||!Array.isArray(data.tasks)||!data.days)throw Error('格式不正确');await checkpoint('导入前副本');state=mergeState(state,data,undefined).state;await persistLocal();render();toast(label)}
+function cloudDialog(){alert('公开体验数据仅保存在当前浏览器，可导出备份。跨设备同步和在线 AI 批改仅在个人版运行。')}
+async function publicReview(){return new Response(JSON.stringify({error:'公开体验未开放在线 AI 批改。写作、范文对照与归档可正常使用。'}),{status:503,headers:{'Content-Type':'application/json'}})}
+async function showHistory(){const d=document.createElement('dialog');d.style.cssText='max-width:850px;width:85vw;max-height:85vh';d.innerHTML='<h2>历史与恢复</h2><p>恢复采用合并，先保留当前内容；不同文本进入冲突副本。</p><button data-close>关闭</button><div data-history-list>正在读取…</div>';document.body.append(d);d.showModal();d.onclose=()=>d.remove();d.querySelector('[data-close]').onclick=()=>d.close();const box=d.querySelector('[data-history-list]');let entries=[];try{const local=await localRecords();entries=local.sort((a,b)=>b.createdAt.localeCompare(a.createdAt)).slice(0,50).map(v=>({...v,local:true}));}catch{}let cursor=null;try{const remote=await apiNotebook('?history=1');entries=[...remote.versions.map(v=>({...v,label:decodeURIComponent(v.label||'云端副本')})),...entries];cursor=remote.cursor}catch(e){box.textContent=e.message}
+ function draw(){box.innerHTML=entries.map((v,i)=>'<p><b>'+h(v.local?'本机':'云端')+'</b> '+h(new Date(v.createdAt).toLocaleString())+' · '+h(v.label)+' <button data-recover="'+i+'">合并恢复</button> <button data-history-dl="'+i+'">下载快照</button></p>').join('')+(cursor?'<button data-more>更多云端版本</button>':'')+(state.mergeConflicts?.length?'<h3>冲突副本 · 两份文本均保留</h3>'+state.mergeConflicts.map(c=>'<details><summary>'+h(c.path)+' · '+h(new Date(c.createdAt).toLocaleString())+'</summary><b>本机版本</b><pre style="white-space:pre-wrap">'+h(typeof c.local==='string'?c.local:JSON.stringify(c.local,null,2))+'</pre><b>另一版本</b><pre style="white-space:pre-wrap">'+h(typeof c.remote==='string'?c.remote:JSON.stringify(c.remote,null,2))+'</pre></details>').join(''):'');if(!entries.length&&!state.mergeConflicts?.length)box.textContent='尚无历史版本；本机草稿仍保留。'}draw();
+ box.onclick=async e=>{const b=e.target.closest('button');if(!b)return;b.disabled=true;try{if(b.hasAttribute('data-more')){const r=await apiNotebook('?history=1&cursor='+encodeURIComponent(cursor));entries.push(...r.versions.map(v=>({...v,label:decodeURIComponent(v.label||'云端副本')})));cursor=r.cursor;draw();return}const i=Number(b.dataset.recover??b.dataset.historyDl),v=entries[i],data=v.local?v.state:(await apiNotebook('?version='+encodeURIComponent(v.key))).state;if(b.dataset.historyDl!==undefined)download('学习簿快照_'+v.createdAt.replace(/[:.]/g,'-')+'.json',JSON.stringify(data,null,2),'application/json');else if(confirm('合并恢复这个版本？当前内容会先保留副本。')){await importSafely(data,'历史恢复');d.close()}}catch(err){toast(err.message)}finally{b.disabled=false}}
+}
+window.addEventListener('beforeunload',e=>{if(dirty||busy){e.preventDefault();e.returnValue=''}});
+window.addEventListener('online',()=>syncNow());
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')syncNow();else if(dirty)cacheState()});
+window.addEventListener('storage',e=>{if(e.key===STORE)queueSave()});
+
+
+
+main.addEventListener('paste',e=>{if(e.target.isContentEditable){e.preventDefault();document.execCommand('insertText',false,e.clipboardData.getData('text/plain'))}});
+
+/* Persistent writing plans, excerpts and review cards */
+const WRITING_TYPES={
+ t1:{line:['折线图','先确定时间跨度与单位；总览写总体升降与关键转折。','引言：改写题干。\n总览：总体趋势、最高/最低或明显交叉。\n细节一：相近系列的起点、终点与关键变化。\n细节二：对比另一组，写准确数据与单位。'],bar:['柱状图','区分时间变化和类别对比；按高低分组，避免逐根罗列。','引言：说明对象、时间和单位。\n总览：最高/最低、主要差异或变化。\n细节一：高值组与对比数据。\n细节二：低值组、异常与数据。'],pie:['饼图','看占比总和、最大/最小份额及跨年份变化；用比例而非绝对数。','引言：改写图示内容。\n总览：最大份额与主要变化。\n细节一：占比较大的类别。\n细节二：其余类别及前后对比。'],table:['表格','先找可比较的行列、极值和变化；统一单位，不逐格抄写。','引言：表格展示什么。\n总览：整体排名和最明显差异。\n细节一：按类别归组比较。\n细节二：其余类别与关键数字。'],mixed:['组合图','先核对每张图的指标和单位，再找图与图之间的共同关系。','引言：两幅图各展示什么。\n总览：两图最突出的共同特征。\n细节一：图 A 的重要比较与数字。\n细节二：图 B 的重要比较与数字；点出关联。'],map:['地图题','标明起止年份和方位；概括新增、移除、替换与不变的区域。','引言：地点和两个时间点。\n总览：整体布局与最显著变化。\n细节一：北/东区域的变化与位置。\n细节二：南/西区域的变化；说明保留设施。'],process:['流程图','先判断自然/人工流程、起点终点与循环；按阶段顺序写，不猜原因。','引言：流程的对象。\n总览：阶段数量、起点终点、是否循环。\n细节一：前半段的步骤与转换。\n细节二：后半段的步骤与结果。']},
+ t2:{opinion:['观点题','识别 agree/disagree 的程度；全文立场一致，每段用具体理由和例子支撑。','立场：我同意/不同意/部分同意，因为____。\n理由一：____ → 解释 → 例子。\n理由二：____ → 解释 → 例子。\n让步或限制：____（可选）。\n结论：重申立场，回应题目。'],discussion:['讨论双方观点','两方都要解释；若题目要求 give your opinion，明确你的立场。','问题：双方观点分别是什么？我的立场？\n观点 A：理由 → 例子。\n观点 B：理由 → 例子。\n我的判断：哪一方更有说服力，为什么？\n结论：总结两方并回应立场。'],advantages:['利弊题','区分“讨论利弊”和“利是否大于弊”；后者必须明确权衡结论。','题目问：列举两面，还是权衡大小？\n优势：机制 → 例子。\n劣势：机制 → 例子。\n权衡：哪一面更重要，条件是什么？\n结论：直接回答题目。'],problems:['问题与对策','看清题目问原因、问题、影响还是解决办法；对策要对应前文问题。','题目要求的两个部分：____ / ____。\n问题或原因一：____ → 影响。\n对策一：谁来做 → 怎么做 → 对应解决什么。\n问题或原因二与对策二：____。\n结论：概括对应关系。'],two:['双问题','将题干的两个问句分别写出来，正文各回应一个，不漏答。','问题一：____。我的直接回答：____。\n正文一：理由 → 解释 → 例子。\n问题二：____。我的直接回答：____。\n正文二：理由 → 解释 → 例子。\n结论：分别回应两问。'],positive:['积极/消极发展','判断题目问 positive or negative；给出明确总体评价，并允许有限让步。','我的总体判断：积极/消极，因为____。\n主要影响一：____ → 例子。\n主要影响二：____ → 例子。\n反面因素或条件：____。\n结论：重申评价。']}
+};
+const TYPE_DEFAULT={t1:'line',t2:'opinion'};
+function typeOf(w,k){let t=w[k+'type']||TYPE_DEFAULT[k];return WRITING_TYPES[k][t]?t:TYPE_DEFAULT[k]}
+function planOf(w,k){let t=typeOf(w,k);w.outlines??={};return w.outlines[k+':'+t]??WRITING_TYPES[k][t][2].replaceAll('\n','\n')}
+function ensureCollections(){state.writingNotes??=[];state.vocab??=[];for(let [date,d] of Object.entries(state.days)){for(let w of d.extra?.words||[]){if(!state.vocab.some(v=>v.word===w.word&&v.date===date))state.vocab.push({...w,id:uid(),date,stage:0,due:date})}}}
+ensureCollections();
+function timerId(){return selectedDate+':'+compareTask}
+function timerData(){state.essayTimers??={};let id=timerId();return state.essayTimers[id]??={remaining:compareTask==='t1'?1200:2400,running:false,startedAt:0}}
+function timerRemaining(t){return Math.max(0,t.remaining-(t.running?Math.floor((Date.now()-t.startedAt)/1000):0))}
+function paintTimer(){let b=document.getElementById('essay-timer');if(!b)return;let t=timerData(),n=timerRemaining(t);b.textContent=String(Math.floor(n/60)).padStart(2,'0')+':'+String(n%60).padStart(2,'0');let btn=document.getElementById('timer-toggle');if(btn)btn.textContent=t.running?'暂停':n===0?'重新开始':'开始 / 继续';if(n===0&&t.running){t.running=false;t.remaining=0;save();toast('写作时间到')}}
+let essayTicker=setInterval(paintTimer,1000);
+function timerAction(action){let t=timerData();if(action==='reset'){t.remaining=compareTask==='t1'?1200:2400;t.running=false}else if(t.running){t.remaining=timerRemaining(t);t.running=false}else{if(t.remaining===0)t.remaining=compareTask==='t1'?1200:2400;t.startedAt=Date.now();t.running=true}save();paintTimer()}
+function scoreHTML(k){return '<div class="rubric"><div><b>'+(k==='t1'?'任务完成度 TA':'任务回应 TR')+'</b>'+(k==='t1'?'准确概括主要特征；有清晰总览和恰当数据对比。':'完整回答问题；立场清楚，论点得到充分展开。')+'</div><div><b>连贯与衔接 CC</b>段落顺序清楚；逻辑推进自然，指代和连接恰当。</div><div><b>词汇 LR</b>用词准确、搭配自然，有一定范围；避免刻意堆砌。</div><div><b>语法 GRA</b>句式有变化，语法与标点准确，不影响理解。</div></div>'}
+
+function essayView(){
+ const w=getDay(selectedDate).writing,k=compareTask,isOne=k==='t1',n=isOne?1:2,r=isOne?'r1':'r2',ty=typeOf(w,k),info=WRITING_TYPES[k][ty],need=isOne?150:250;
+ const pick=switchBtn('t1',isOne,'data-paper','Task 1 · 小作文')+switchBtn('t2',!isOne,'data-paper','Task 2 · 大作文');
+ const tabs=switchBtn('answer',paperMode==='answer','data-mode','提纲与答题卡')+switchBtn('review',paperMode==='review','data-mode','对照修改');
+ const settings='<div class="settings"><label>字体 <select data-pref="font">'+['Georgia','Arial','Verdana'].map(f=>'<option '+(f===(state.display?.font||'Georgia')?'selected':'')+'>'+f+'</option>').join('')+'</select></label><label>字号 <select data-pref="size">'+['18px','20px','22px'].map(f=>'<option '+(f===(state.display?.size||'18px')?'selected':'')+'>'+f+'</option>').join('')+'</select></label></div>';
+ const hdr='<div class="line tabs"><div class="tabrow">'+pick+'</div><div class="tabrow">'+tabs+'</div></div>';
+ const types='<label class="field">题型 <select id="essay-type">'+Object.entries(WRITING_TYPES[k]).map(([id,v])=>'<option value="'+id+'" '+(ty===id?'selected':'')+'>'+v[0]+'</option>').join('')+'</select></label>';
+ const prompt='<article class="workspace prompt"><div class="eyebrow">QUESTION PAPER　/　0'+n+'</div><h2>作文题目</h2>'+types+'<textarea id="'+k+'q" aria-label="Task '+n+' 题目" placeholder="粘贴题干'+(isOne?'；也可在这里直接 Ctrl+V 粘贴图表截图':'')+'">'+h(w[k+'q'])+'</textarea>'+(isOne?'<div class="chart-drop" id="chart-paste" tabindex="0" role="button" aria-label="点击后粘贴 Task 1 图表截图">📎 Task 1 图表截图：点击这里，再按 Ctrl+V 粘贴；也可上传图片。'+attach('chart','.png,.jpg,.jpeg,.webp')+'</div>':'')+'<div class="type-note"><b>审题提醒 · '+h(info[0])+'</b><br>'+h(info[1])+'</div><details><summary>四项评分标准 · 本题重点</summary>'+scoreHTML(k)+'<p><small>每项在该 Task 内等权；Task 2 在写作总分中权重约为 Task 1 的两倍。AI 评分只能作练习反馈。</small></p></details></article>';
+ const outline='<article class="workspace"><div class="eyebrow">PLAN BEFORE WRITING　/　可编辑</div><h2>'+h(info[0])+' · 提纲卡</h2><small>每种题型分别保存自己的文字提纲，截图随当天 Task '+n+' 存档。</small><textarea id="essay-outline" class="outline" aria-label="Task '+n+' 提纲" placeholder="写提纲，也可直接在这里按 Ctrl+V 粘贴截图">'+h(planOf(w,k))+'</textarea><div class="chart-drop" id="outline-paste" tabindex="0" role="button" aria-label="点击后粘贴提纲截图">📎 提纲截图：点击这里，再按 Ctrl+V 粘贴；也可上传图片。'+attach('outline-'+k,'.png,.jpg,.jpeg,.webp')+'</div></article>';
+ const t=timerData();const sheet='<article class="workspace"><div class="eyebrow">ACADEMIC WRITING　/　ANSWER SHEET '+n+'</div><div class="line"><h2>我的答卷</h2>'+wordBadge(k,need)+'</div><div class="line"><small>'+h(selectedDate)+' · 至少 '+need+' 词 · 建议 '+(isOne?20:40)+' 分钟</small><div class="timerbox"><strong id="essay-timer"></strong><button id="timer-toggle">'+(t.running?'暂停':'开始 / 继续')+'</button><button id="timer-reset">重置</button></div></div>'+toolbarHTML(k)+'<div class="sheet wide-sheet" id="'+k+'" role="textbox" aria-label="Task '+n+' 我的答卷" contenteditable="true" spellcheck="false">'+richText(w[k])+'</div>'+archiveControls('essay')+'</article>';
+ const compare='<div class="compare"><article class="workspace"><span class="eyebrow">ORIGINAL</span><h2>我的原文</h2><div id="cmp-orig" class="cmp-source">'+(richText(w[k])||'<small>先在答题卡写下原文。</small>')+'</div></article><article class="workspace"><span class="eyebrow">REVISION</span><h2>修改后的范文</h2>'+toolbarHTML('cmp-rev')+'<div contenteditable="true" class="cmp-body" role="textbox" aria-label="修改后的范文" id="cmp-rev">'+richText(w[r])+'</div><div class="annotation-complete"><small>保留颜色与高亮，同步收进高分范文和折叠存档。</small><button id="annotation-complete" class="primary">批注完成 ✓</button></div></article></div>'+card('逐词修改记录','<button id="btn-diff">逐词对比</button>　<small>绿色为新增，红色划线为删改。</small><div class="diff" id="diff-box"></div>')+card('独立重写',field('rewrite','合上范文，重写一个段落'));
+ const samples=w.samples||{},annotations=w.sampleNotes||{};
+ const sample='<section class="panel" id="model-essay-library"><div class="eyebrow">MODEL ESSAY LIBRARY</div><h2>高分范文与批注 · Task '+n+'</h2><p class="muted">粘贴你找到的范文并直接高亮、加粗；PDF 等原文件可附在这一天。</p>'+toolbarHTML('sample-editor')+'<div id="sample-editor" contenteditable="true" class="cmp-body sample-editor" role="textbox" aria-label="高分范文">'+richText(samples[k]||'')+'</div><label class="field">我的批注与可迁移表达<textarea id="sample-annotation" placeholder="这篇范文的结构、好句、自己的改写……">'+h(annotations[k]||'')+'</textarea></label>'+attach('sample-'+k,'.txt,.pdf,.docx,.jpg,.png')+archiveControls('sample')+'</section>';
+ const utilities='<div class="editor-utilities"><button id="btn-dl-md">导出两篇作文 .md</button>'+settings+'</div><details class="shortcut-guide"><summary>批注快捷键 · 选中文字后使用</summary><p><kbd>Ctrl+B</kbd> 加粗　<kbd>Ctrl+I</kbd> 斜体　<kbd>Ctrl+U</kbd> 下划线<br><kbd>Ctrl+Alt+H</kbd> 高亮　<kbd>Ctrl+Alt+R</kbd> 红字　<kbd>Ctrl+Alt+B</kbd> 蓝字　<kbd>Ctrl+Alt+0</kbd> 清除格式</p><small>适用于作文、范文、摘抄卡和评分复盘。Mac 可用 Command 代替 Ctrl。</small></details>';
+
+ main.innerHTML=locationBar('writing')+hdr+(paperMode==='answer'?'<div class="write-stack"><div class="write-prep">'+prompt+outline+'</div>'+sheet+'</div>':compare)+utilities+aiReviewHTML(w,k)+legacyFeedbackHTML(w,k)+writingNotesHTML()+sample+essayArchivesHTML()+'<div class="two"><section class="panel"><label class="field">今日练习标题<input id="w-title" value="'+h(w.title)+'"></label>'+resources('writing')+'</section>'+taskPanel('writing')+'</div>';
+ if(paperMode==='review')runDiff();paintTimer();
+}
+
+/* Direct AI review: snapshots remain attached to their original date and task. */
+const aiPending=new Set(),aiErrors=new Map();
+function aiReviewHTML(w,k){let id=selectedDate+':'+k,records=w.aiReviews?.[k]||[];return '<section class="panel" id="ai-direct"><div class="eyebrow">AI WRITING REVIEW</div><div class="line"><h2>DeepSeek 四维评分 · Task '+(k==='t1'?1:2)+'</h2><button class="primary" id="ai-score-direct" '+(aiPending.has(id)?'disabled':'')+'>'+(aiPending.has(id)?'正在评分…':'评分并生成修改建议')+'</button></div><p class="muted">提交当前题目、题图、提纲和作文给 DeepSeek。反馈为练习估分；每次结果会按日期和 Task 留存，API 按用量计费。</p>'+(aiErrors.has(id)?'<p role="alert" style="color:#9f3c2d">'+h(aiErrors.get(id))+'</p><a href="https://platform.deepseek.com/" target="_blank" rel="noopener noreferrer">打开 DeepSeek 开放平台 ↗</a>':'')+(records.length?records.slice().reverse().map((r,i)=>'<details '+(i===0?'open':'')+'><summary>'+h(new Date(r.createdAt).toLocaleString())+' · 预估 '+h(r.overall)+' 分</summary><div class="rubric">'+['ta','cc','lr','gra'].map((key,j)=>'<div><b>'+[k==='t1'?'任务完成度 TA':'任务回应 TR','连贯与衔接 CC','词汇 LR','语法 GRA'][j]+' · '+h(r[key].score)+'</b>'+h(r[key].reason)+'</div>').join('')+'</div><p>'+h(r.summary)+'</p><h3>下次优先改进</h3><ol>'+r.priorities.map(s=>'<li>'+h(s)+'</li>').join('')+'</ol><h3>具体修改</h3>'+r.corrections.map(c=>'<div class="type-note"><div><del>'+h(c.original)+'</del></div><div><b>'+h(c.replacement)+'</b></div><small>'+h(c.reason)+'</small></div>').join('')+'<details><summary>本次提交的原文与题目</summary><p>'+h(r.question)+'</p><div style="white-space:pre-wrap">'+h(r.essay)+'</div></details><details><summary>参考改写全文</summary><div style="white-space:pre-wrap;font:18px/1.8 Georgia,serif">'+h(r.revisedEssay)+'</div></details><p><button data-ai-use="'+h(r.id)+'">放入对照修改</button></p>'+reviewNoteHTML(r)+'</details>').join(''):'<small>评分完成后，这里会显示四项分数、具体修改建议和参考改写。</small>')+'</section>'}
+async function scoreCurrentEssay(){const date=selectedDate,k=compareTask,id=date+':'+k;if(aiPending.has(id))return;const w=getDay(date).writing,payload={task:k,type:WRITING_TYPES[k][typeOf(w,k)][0],question:w[k+'q']||'',outline:planOf(w,k),essay:htmlToText(w[k]||''),images:k==='t1'?(getDay(date).extra?.chart||[]).filter(f=>/^data:image\/(png|jpeg|webp);base64,/.test(f.data)).map(f=>f.data):[]};
+ if(payload.essay.trim().length<50){aiErrors.set(id,'请先在答题卡中写下作文（至少 50 个字符）。');render();return}
+ if(!payload.question.trim()&&!payload.images.length){aiErrors.set(id,'请先填写题目，或为 Task 1 粘贴题图。');render();return}
+ aiPending.add(id);aiErrors.delete(id);render();
+ try{const res=await publicReview('/api/review',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload),signal:AbortSignal.timeout(90000)});let body;try{body=await res.json()}catch{throw Error('暂时无法读取评分服务，请刷新登录后重试。')};if(!res.ok)throw Error(body.error||'评分暂时失败，请稍后重试。');const review=body.review;if(!review||!['ta','cc','lr','gra'].every(key=>typeof review[key]?.score==='number')||!Array.isArray(review.priorities)||!Array.isArray(review.corrections)||typeof review.revisedEssay!=='string')throw Error('评分结果不完整，请重试。');const target=getDay(date).writing;((target.aiReviews??={})[k]??=[]).push({...review,id:uid(),question:payload.question,essay:payload.essay,outline:payload.outline,type:payload.type});(target.aiScores??={})[k]=['ta','cc','lr','gra'].map(key=>review[key].score);save();toast('评分已保存到 '+date+' · Task '+(k==='t1'?1:2));
+ }catch(e){aiErrors.set(id,e.name==='TimeoutError'?'评分超时，原文已保留，请稍后重试。':e.message)}finally{aiPending.delete(id);render()}
+}
+main.addEventListener('click',e=>{if(e.target.id==='ai-score-direct'){scoreCurrentEssay();return}const btn=e.target.closest('[data-ai-use]');if(!btn)return;const w=getDay(selectedDate).writing,k=compareTask,r=(w.aiReviews?.[k]||[]).find(x=>x.id===btn.dataset.aiUse);if(!r)return;const key=k==='t1'?'r1':'r2';if(w[key]&&!confirm('替换对照修改区现有的范文？历次 AI 评分记录仍会保留。'))return;checkpoint('放入新改写前的批注副本').catch(()=>{});w[key]=h(r.revisedEssay).replace(/\n/g,'<br>');save();paperMode='review';render();window.scrollTo(0,0)});
+
+function buildMarkdown(){let w=getDay(selectedDate).writing,md='# 雅思写作练习 · '+selectedDate+'\n\n';if(w.title)md+='**今日练习**：'+w.title+'\n\n';for(let k of ['t1','t2'])md+='## Task '+(k==='t1'?'1':'2')+' · '+WRITING_TYPES[k][typeOf(w,k)][0]+'\n\n**题目**\n\n'+(w[k+'q']||'（未填写）')+'\n\n**提纲**\n\n'+planOf(w,k)+'\n\n**我的作答**\n\n'+(htmlToText(w[k]||'').trim()||'（未作答）')+'\n\n';return md+'---\n请按雅思四项标准提供具体反馈与修改建议。';}
+
+/* Cumulative vocabulary cards and spaced retrieval */
+function ensureCollections(){state.writingNotes??=[];state.vocab??=[];let changed=false;for(let [date,d] of Object.entries(state.days)){for(let w of d.extra?.words||[]){if(!state.vocab.some(v=>v.word===w.word&&v.date===date)){state.vocab.push({...w,id:uid(),date,stage:0,due:date});changed=true}}}return changed}
+function cardDue(v){return (v.due||v.date||selectedDate)<=selectedDate}
+function reviewVocab(id,remembered){let v=state.vocab.find(x=>x.id===id);if(!v)return;v.stage=remembered?Math.min((v.stage||0)+1,5):0;let days=[1,1,3,7,14,30][v.stage],d=parseKey(selectedDate);d.setDate(d.getDate()+days);v.due=fmtDate(d);v.lastReviewed=selectedDate;for(let t of state.tasks.filter(t=>t.vocabId===id&&!t.done))t.done=true;state.tasks.push({id:uid(),date:v.due,module:'reading',text:'复习生词卡 · '+v.word,tag:'循环记忆',done:false,vocabId:id});save();render()}
+function wordCard(v,index){let due=cardDue(v);return '<article class="vcard '+(due?'due':'')+'" id="vocab-'+h(v.id)+'"><div class="vhead"><b>生词卡 '+index+' · '+h(v.word)+'</b><small>'+h(v.date||'')+'</small></div><small>'+(due?'今天可复习':'下次 '+h(v.due||v.date))+' · 第 '+(v.stage||0)+' 轮</small><details><summary>先想词义，再展开核对</summary>'+['meaning','pos','family','root','example','linkKey'].map((key,i)=>'<label class="field">'+['中文义','词性','常用派生词','词根词缀 / 构词','原文句或造句','联想标签（相同标签串记）'][i]+'<input data-vocab="'+h(v.id)+'" data-vkey="'+key+'" value="'+h(v[key]||'')+'"></label>').join('')+link('https://en.wiktionary.org/wiki/'+encodeURIComponent(v.word)+'#English','核对词源')+'</details><div class="buttons"><button data-review="'+h(v.id)+'" data-remember="0">还没记住</button><button data-review="'+h(v.id)+'" data-remember="1" class="primary">记住了</button></div></article>'}
+function vocabGraph(){let groups={};for(let v of state.vocab||[]){let key=(v.linkKey||'').trim().toLowerCase();if(!key){let f=(v.family||'').split(',')[0]?.trim().toLowerCase();if(f&&f!==v.word&&f.slice(0,4)===v.word.slice(0,4))key=v.word.slice(0,4)}if(key)(groups[key]??=[]).push(v)}return Object.entries(groups).filter(([,a])=>a.length>1).map(([k,a])=>'<div class="graph-cluster"><b>'+h(k)+'</b> '+a.map(v=>'<span>'+h(v.word)+'</span>').join('')+'</div>').join('')||'<small>给两张词卡填写相同的“联想标签”（如 port / trans-），这里会把它们连成一组。</small>'}
+function readingPanel(){if(ensureCollections())save();let x=extra(),errors=x.errors||[],words=state.vocab||[],due=words.filter(cardDue);return card('文章与作答',attach('article','.pdf,.txt,.docx,.jpg,.png')+field('articleText','篇名 / 原文 / 来源网址')+field('answers','我的答案','1. TRUE　2. NOT GIVEN…'))+card('错题档案','<input id="qn" placeholder="篇名 / 题型 / 题号"><select id="why">'+opts(['定位错误','同义替换','判断逻辑','拼写或字数','时间不足','其他'])+'</select><textarea id="proof" placeholder="我的答案 → 正确答案；原文哪一句能证明？"></textarea><button onclick="addError()">记录错题</button>'+errors.map((v,i)=>'<p><label><input type="checkbox" data-retest="'+i+'" '+(v.ok?'checked':'')+'> 已重做</label>　<b>'+h(v.q)+'</b> · '+h(v.reason)+'<br>'+h(v.proof)+'</p>').join(''))+card('循环记忆 · 今日待复习','<div class="review-strip">'+(due.length?due.length+' 张到期：先遮住释义回想，再点击“记住了”安排下一轮。':'今天没有到期词卡。')+'</div>'+due.slice(0,8).map(v=>'<span class="pill">'+h(v.word)+'</span> ').join(''))+card('生词卡 · 跨日期累积','<small>粘贴或上传 TXT，每行一词。查询会把单词发送给 MyMemory、Free Dictionary API 和 Wiktionary；释义、词性与词根请结合原文核对。</small><textarea id="wordlist" placeholder="predict&#10;sustainable"></textarea><input type="file" id="wordFile" accept=".txt"><button onclick="lookup(this)">查询并建卡</button><div class="vocab-grid">'+words.slice().reverse().map((v,i)=>wordCard(v,words.length-i)).join('')+'</div>')+card('联想记忆 · 词根词缀关系',vocabGraph())}
+async function lookup(btn){let arr=[...new Set(vals('wordlist').toLowerCase().split(/[\n,，;；]+/).map(v=>v.trim()).filter(v=>/^[a-z][a-z '-]{0,60}$/.test(v)))];btn.disabled=true;btn.textContent='查询中…';let added=0;for(let word of arr){if(state.vocab.some(v=>v.word===word))continue;let q=encodeURIComponent(word),read=async url=>{let r=await fetch(url,{signal:AbortSignal.timeout(6000)});if(!r.ok)throw 0;return r.json()},[a,b]=await Promise.allSettled([read('https://api.mymemory.translated.net/get?langpair=en%7Czh-CN&q='+q),read('https://api.dictionaryapi.dev/api/v2/entries/en/'+q)]);let f=family[word]||await wordOrigin(word).catch(()=>[]),id=uid(),due=selectedDate;state.vocab.push({id,word,date:selectedDate,due,stage:0,meaning:+a.value?.responseStatus===200?a.value.responseData.translatedText:'待查',pos:[...new Set((b.value?.[0]?.meanings||[]).map(m=>m.partOfSpeech))].join(', ')||'待查',family:f[0]||'',root:f[1]||'',example:'',linkKey:''});state.tasks.push({id:uid(),date:selectedDate,module:'reading',text:'复习生词卡 · '+word,tag:'循环记忆',done:false,vocabId:id});added++;save()}render();toast('已加入 '+added+' 张生词卡')}
+
+main.addEventListener('change',e=>{if(e.target.id==='essay-type'){let w=getDay(selectedDate).writing;w[compareTask+'type']=e.target.value;save();render()}});
+main.addEventListener('input',e=>{let el=e.target,w=getDay(selectedDate).writing;
+ if(el.id==='essay-outline'){(w.outlines??={})[compareTask+':'+typeOf(w,compareTask)]=el.value;save()}
+ if(el.id==='sample-editor'){(w.samples??={})[compareTask]=el.innerHTML;save()}
+ if(el.id==='sample-annotation'){(w.sampleNotes??={})[compareTask]=el.value;save()}
+ if(el.id==='ai-feedback'){(w.aiFeedback??={})[compareTask]=el.value;save()}
+ if(el.dataset.score!==undefined){((w.aiScores??={})[compareTask]??=['','','',''])[+el.dataset.score]=el.value;save()}
+ if(el.dataset.memo){let m=state.writingNotes.find(v=>v.id===el.dataset.memo);if(m){m.text=el.value;save()}}
+ if(el.dataset.vocab){let v=state.vocab.find(x=>x.id===el.dataset.vocab);if(v){v[el.dataset.vkey]=el.value;save()}}
+ if(el.id==='memo-search'){let q=el.value.trim().toLowerCase();document.querySelectorAll('[data-memo-card]').forEach(c=>{let m=state.writingNotes.find(v=>v.id===c.dataset.memoCard);c.hidden=!!q&&!((m.text+' '+(m.cue||'')+' '+(m.example||'')+' '+m.kind+' '+m.date).toLowerCase().includes(q))})}
+});
+main.addEventListener('click',async e=>{let id=e.target.id;
+ if(id==='timer-toggle'||id==='timer-reset'){timerAction(id==='timer-reset'?'reset':'toggle');return}
+ if(id==='memo-add'){let text=document.getElementById('memo-text')?.value.trim();if(!text)return toast('先写下要摘录的内容');state.writingNotes.push({id:uid(),date:selectedDate,task:compareTask,kind:vals('memo-kind'),text});save();render();document.getElementById('writing-notes')?.scrollIntoView();return}
+ if(e.target.dataset.memoDelete){if(!confirm('删除这张摘抄卡？删除前会保留恢复副本。'))return;checkpoint('删除摘抄卡前').catch(()=>{});state.writingNotes=state.writingNotes.filter(x=>x.id!==e.target.dataset.memoDelete);save();render();return}
+ if(e.target.dataset.memoGo){selectedDate=e.target.dataset.memoGo;compareTask=e.target.dataset.task;paperMode='answer';currentView='writing';render();window.scrollTo(0,0);return}
+ if(e.target.dataset.review){reviewVocab(e.target.dataset.review,e.target.dataset.remember==='1');return}
+});
+main.addEventListener('paste',async e=>{let target=e.target.id,isOutline=target==='outline-paste'||target==='essay-outline';if(!isOutline&&target!=='chart-paste'&&target!=='t1q')return;let item=[...e.clipboardData.items].find(i=>i.type.startsWith('image/'));if(!item)return;e.preventDefault();let f=item.getAsFile(),date=selectedDate,key=isOutline?'outline-'+compareTask:'chart';if(!f)return;try{let bitmap=await createImageBitmap(f),canvas=document.createElement('canvas'),scale=Math.min(1,1800/Math.max(bitmap.width,bitmap.height));canvas.width=Math.round(bitmap.width*scale);canvas.height=Math.round(bitmap.height*scale);canvas.getContext('2d').drawImage(bitmap,0,0,canvas.width,canvas.height);bitmap.close();let data=canvas.toDataURL('image/jpeg',.82);if(data.length>1400000)data=canvas.toDataURL('image/jpeg',.62);if(data.length>2000000)return toast('截图太大，请裁剪后重试');let day=getDay(date);(day.extra??={})[key]??=[];day.extra[key].push({name:(isOutline?'提纲截图-':'题图截图-')+Date.now()+'.jpg',data});if(JSON.stringify(state).length>4300000){day.extra[key].pop();return toast('存储接近上限，请先同步或备份并减少大附件')}save();render();toast('截图已保存到'+(isOutline?'提纲卡':'Task 1 题目'))}catch(err){toast('无法读取截图，请改用图片上传')}});
+
+function syncVocabReviewTasks(){if(selectedDate!==fmtDate(new Date())||!state.vocab?.length)return;let changed=false;for(let v of state.vocab){if(!cardDue(v)||state.tasks.some(t=>t.vocabId===v.id&&t.done&&t.date===selectedDate))continue;let pending=state.tasks.find(t=>t.vocabId===v.id&&!t.done);if(pending){if(pending.date!==selectedDate){pending.date=selectedDate;changed=true}}else{state.tasks.push({id:uid(),date:selectedDate,module:'reading',text:'复习生词卡 · '+v.word,tag:'循环记忆',done:false,vocabId:v.id});changed=true}}if(changed)save()}
+function archives(){let records=Object.entries(state.days).filter(([date,d])=>date.startsWith(selectedDate.slice(0,7))&&(Object.values(d.extra||{}).some(v=>Array.isArray(v)?v.length:!!v)||d.reading?.reflection||d.speaking?.reflection||['t1','t2','r1','r2','t1q','t2q'].some(k=>d.writing?.[k])||['samples','sampleNotes','aiFeedback','outlines'].some(k=>Object.values(d.writing?.[k]||{}).some(Boolean))||(state.writingNotes||[]).some(m=>m.date===date)||(state.vocab||[]).some(v=>v.date===date))).sort((a,b)=>b[0].localeCompare(a[0]));let html=records.map(([date,d])=>'<div class="buttons"><b>'+h(date.slice(5))+'</b>'+MODULE_KEYS.map(m=>'<button data-history="'+h(date)+'" data-m="'+m+'">'+MODULES[m].name+'</button>').join('')+'<small>'+(d.extra?.errors?.length||0)+' 个错题 · '+(state.vocab||[]).filter(v=>v.date===date).length+' 张词卡</small></div>').join('');let pending=state.tasks.filter(t=>!t.done&&t.date.startsWith(selectedDate.slice(0,7))).sort((a,b)=>a.date.localeCompare(b.date));return '<details class="archive panel"><summary>本月复盘索引　<small>'+records.length+' 天有记录</small></summary>'+(html||'<small>写下答案或复盘后，可从这里按日期重看。</small>')+'</details><details class="archive panel"><summary>本月未完成任务　<small>'+pending.length+' 项</small></summary>'+taskListHTML(pending,{showModule:true,showDate:true})+'</details>'}
+
+function archiveControls(kind){const w=getDay(selectedDate).writing,k=compareTask;return '<div class="archive-controls"><label class="field">'+(kind==='essay'?'作文':'范文')+'存档主题<input data-archive-title="'+kind+'" value="'+h(w.archiveTitles?.[k+kind]||'')+'" placeholder="例如：广告是否影响购物决策（可编辑）"></label><div class="buttons"><button data-save-now>随时保存</button><button class="primary" data-complete="'+kind+'">'+(kind==='essay'?'完成并存档':'范文存档')+'（MD）</button><small data-save-status>编辑内容自动保存；保存在当前浏览器。</small></div></div>'}
+function archiveHTML(a){return richText(a.html??(a.kind==='sample'?a.source?.samples?.[a.task]:a.source?.[a.task])??'')}
+function essayArchivesHTML(){return ['essay','sample'].map(kind=>{const entries=(state.essayArchives||[]).filter(a=>a.kind===kind).slice().reverse();return '<details class="panel archive" data-archive-kind="'+kind+'"><summary>'+(kind==='essay'?'作文完成存档':'高分范文存档')+' · '+entries.length+' 篇 · 跨日期保留</summary><p class="muted">独立保存每个版本。颜色、高亮、加粗均保留；下载 HTML 可离线查看原格式，MD 用于文字复习。</p>'+entries.map(a=>'<details class="memo" data-archive-record="'+h(a.id)+'"><summary>'+h(a.title)+' · '+h(a.date)+' · Task '+(a.task==='t1'?1:2)+'</summary><small>'+h(a.filename)+'</small><div class="buttons"><button data-archive-download="'+h(a.id)+'">下载 MD</button><button data-archive-html="'+h(a.id)+'">下载原格式 HTML</button><button data-archive-restore="'+h(a.id)+'">复制回编辑区</button></div>'+ (archiveHTML(a)?'<div class="archive-rich">'+archiveHTML(a)+'</div>':'')+((a.annotations||a.source?.sampleNotes?.[a.task])?'<p style="white-space:pre-wrap"><b>我的批注</b><br>'+h(a.annotations||a.source.sampleNotes[a.task])+'</p>':'')+'<details><summary>Markdown 文字版</summary><pre style="white-space:pre-wrap;overflow-wrap:anywhere">'+h(a.markdown)+'</pre></details></details>').join('')+(!entries.length?'<small>完成写作或批注后，存档会一直保留在这里。</small>':'')+'</details>'}).join('')}
+function captureWriting(){const w=getDay(selectedDate).writing,k=compareTask,e=document.getElementById(k),s=document.getElementById('sample-editor'),notes=document.getElementById('sample-annotation'),revision=document.getElementById('cmp-rev');if(e)w[k]=e.innerHTML;if(s)(w.samples??={})[k]=s.innerHTML;if(notes)(w.sampleNotes??={})[k]=notes.value;if(revision)w[k==='t1'?'r1':'r2']=revision.innerHTML;return w}
+function makeArchive(kind,w,k,date,attachments={}){const html=richText(kind==='essay'?w[k]:w.samples?.[k]),body=htmlToText(html);if(!body.trim())return null;const title=(w.archiveTitles?.[k+kind]||w[k+'q']||w.title||'未命名主题').trim().slice(0,80),id=crypto.randomUUID(),stamp=new Date(),safe=title.replace(/[\\/:*?"<>|\r\n]/g,'_').replace(/[. ]+$/,'')||'作文',label=kind==='essay'?'作文':'范文',filename=safe+'_'+date+'_Task'+(k==='t1'?1:2)+'_'+label+'_'+stamp.toLocaleTimeString('en-GB',{hour12:false}).replace(/:/g,'')+'_'+id.slice(0,6)+'.md',annotations=kind==='sample'?w.sampleNotes?.[k]||'':'';
+const markdown='# '+title+'\n\n- 练习日期：'+date+'\n- 类型：Task '+(k==='t1'?1:2)+' · '+label+'\n- 存档时间：'+stamp.toISOString()+'\n\n## 题目\n\n'+(w[k+'q']||'未填写文字题目')+'\n\n'+(kind==='essay'?'## 提纲\n\n'+planOf(w,k)+'\n\n':'')+'## 正文\n\n'+body+'\n\n'+(kind==='sample'?'## 我的批注\n\n'+annotations+'\n':'')+'\n> 本文件为文字版；颜色、高亮和加粗保留在站内存档及可下载的 HTML 原格式版中。\n';return {id,date,task:k,kind,title,filename,markdown,html,annotations,createdAt:stamp.toISOString(),source:clone(w),attachments:clone(attachments)}}
+async function finishArchive(record,label){(state.essayArchives??=[]).push(record);await persistLocal();await checkpoint(label).catch(()=>{});download(record.filename,record.markdown,'text/markdown;charset=utf-8');render();const ok=await saveThroughCloud(label);toast(ok?'已在当前浏览器保留原格式，MD 副本已下载':'存档保存在当前浏览器，请下载备份')}
+async function completeEssay(kind){const w=captureWriting(),record=makeArchive(kind,w,compareTask,selectedDate,getDay(selectedDate).extra||{});if(!record)return toast('先写入正文，再完成存档。');await finishArchive(record,'完成存档：'+record.title)}
+async function completeAnnotations(){const date=selectedDate,k=compareTask,w=captureWriting(),revision=richText(w[k==='t1'?'r1':'r2']||'');if(!htmlToText(revision).trim())return toast('先在修改后的范文中写入内容。');checkpoint('批注完成前的范文').catch(()=>{});const previous=makeArchive('sample',w,k,date,getDay(date).extra||{});if(previous&&previous.html!==revision&&!(state.essayArchives||[]).some(a=>a.date===date&&a.task===k&&a.kind==='sample'&&archiveHTML(a)===previous.html&&(a.annotations||'')===previous.annotations))(state.essayArchives??=[]).push(previous);(w.samples??={})[k]=revision;const record=makeArchive('sample',w,k,date,getDay(date).extra||{});record.completedAnnotation=true;await finishArchive(record,'批注完成：'+record.title);if(selectedDate===date&&compareTask===k)document.getElementById('model-essay-library')?.scrollIntoView({behavior:'smooth',block:'start'})}
+function archiveDocument(a){return '<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>'+h(a.title)+'</title><style>body{max-width:850px;margin:48px auto;padding:24px;background:#fffef8;color:#273d36;font:18px/1.85 Georgia,serif}article{white-space:pre-wrap;overflow-wrap:anywhere}small{font:13px system-ui;color:#637267}</style><h1>'+h(a.title)+'</h1><small>'+h(a.date)+' · Task '+(a.task==='t1'?1:2)+'</small><h2>题目</h2><p>'+h(a.source?.[a.task+'q']||'')+'</p><article>'+archiveHTML(a)+'</article><h2>我的批注</h2><article>'+h(a.annotations||a.source?.sampleNotes?.[a.task]||'')+'</article></html>'}
+main.addEventListener('input',e=>{if(e.target.dataset.archiveTitle){const w=getDay(selectedDate).writing;(w.archiveTitles??={})[compareTask+e.target.dataset.archiveTitle]=e.target.value;save()}});
+main.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;try{if(b.hasAttribute('data-save-now')){b.disabled=true;captureWriting();await manualSave()}if(b.id==='annotation-complete'){b.disabled=true;await completeAnnotations();return}if(b.dataset.complete){b.disabled=true;await completeEssay(b.dataset.complete)}const id=b.dataset.archiveDownload||b.dataset.archiveRestore||b.dataset.archiveHtml;if(!id)return;const a=(state.essayArchives||[]).find(a=>a.id===id);if(!a)return;if(b.dataset.archiveDownload)download(a.filename,a.markdown,'text/markdown;charset=utf-8');else if(b.dataset.archiveHtml)download(a.filename.replace(/\.md$/i,'.html'),archiveDocument(a),'text/html;charset=utf-8');else{if(!confirm('将存档复制到 '+a.date+' 的编辑区？现有内容会先另存恢复快照，原存档不变。'))return;await checkpoint('复制存档前的编辑区');selectedDate=a.date;compareTask=a.task;currentView='writing';paperMode='answer';const w=getDay(selectedDate).writing,k=a.task;if(a.kind==='essay'){w[k]=a.source[k];w[k+'q']=a.source[k+'q']||w[k+'q'];w.outlines={...(w.outlines||{}),...(a.source.outlines||{})}}else{const current=makeArchive('sample',w,k,selectedDate,getDay(selectedDate).extra||{});if(current&&current.html!==archiveHTML(a))(state.essayArchives??=[]).push(current);(w.samples??={})[k]=archiveHTML(a);(w.sampleNotes??={})[k]=a.annotations??a.source?.sampleNotes?.[k]??''}await persistLocal();render();await saveThroughCloud('复制存档')}}catch(err){toast('操作未完成：'+err.message)}finally{b.disabled=false}});
+
+const memoGroup=m=>m.kind==='好句'?'sentence':m.kind==='论证思路'?'idea':'word';
+const memoContent=m=>richText(m.html!==undefined?m.html:h(m.text||'').replace(/\n/g,'<br>'));
+function writingNotesHTML(){const notes=state.writingNotes||[],groups=[['sentence','01 / SENTENCES','好句卡','记住表达，再用自己的话写一次。'],['word','02 / WORDS & PHRASES','词汇卡','把重点搭配标出来，放回句子里记。'],['idea','03 / IDEAS','思路卡','记录论证路径，下次写作再调用。']];return '<section class="panel memory-library" id="writing-notes"><div class="line"><div><div class="eyebrow">COMMONPLACE BOOK</div><h2>写作摘抄与复习</h2></div><span class="pill">跨日期累积 · '+notes.length+' 张卡片</span></div><p class="muted">选中精华词句，用高亮或颜色留下记忆线索；遮住原文，尝试主动回想。</p><div class="add-row"><select id="memo-kind" aria-label="卡片类型"><option>好句</option><option>词汇</option><option>论证思路</option></select><input id="memo-text" placeholder="摘录一个表达、一句话，或一个观点"><button id="memo-add" class="primary">＋ 收进卡片</button></div><label class="field">搜索卡片<input id="memo-search" placeholder="词句、记忆提示、日期…"></label><div id="memo-list">'+groups.map(([id,en,title,subtitle])=>{const a=notes.filter(m=>memoGroup(m)===id);return '<section class="memory-section" data-memo-section="'+id+'"><div class="memory-section-head"><div><div class="eyebrow">'+en+'</div><h3>'+title+' <span class="pill">'+a.length+'</span></h3></div><small>'+subtitle+'</small></div><div class="memory-grid">'+a.slice().reverse().map(m=>memoHTML(m)).join('')+'</div>'+(!a.length?'<p class="memory-empty">你的下一张'+title.slice(0,-1)+'，从上方摘录开始。</p>':'')+'</section>'}).join('')+'</div></section>'}
+function memoHTML(m){const group=memoGroup(m),id='memo-editor-'+m.id;return '<article class="study-card '+group+'" data-memo-card="'+h(m.id)+'"><div class="memo-head"><select data-memo-kind="'+h(m.id)+'" aria-label="调整卡片分类">'+['好句','词汇','论证思路'].map(k=>'<option '+((k==='词汇'?group==='word':k===m.kind)?'selected':'')+'>'+k+'</option>').join('')+'</select><small>'+h(m.date)+' · T'+(m.task==='t1'?1:2)+'</small></div>'+toolbarHTML(id)+'<div class="recall-surface"><div id="'+h(id)+'" class="memo-editor" contenteditable="true" role="textbox" aria-label="摘抄内容" data-memo-rich="'+h(m.id)+'">'+memoContent(m)+'</div><div class="recall-cover" aria-hidden="true">先回想，再揭晓<br><small>根据下面的提示，说出原句或词语</small></div></div><label class="memory-cue">记忆提示 / 中文意思<textarea data-memo-field="cue" data-memo-id="'+h(m.id)+'" placeholder="用一条短提示，唤起这个表达">'+h(m.cue||'')+'</textarea></label><details class="memory-example"><summary>我的造句 / 迁移练习</summary><textarea data-memo-field="example" data-memo-id="'+h(m.id)+'" placeholder="换一个情境，用这个表达写一句…">'+h(m.example||'')+'</textarea></details><div class="memory-review"><button data-memo-recall="'+h(m.id)+'" aria-pressed="false">遮住回想</button><button data-memo-remember="'+h(m.id)+'">记住了 ✓</button><small data-review-count>已复习 '+(m.reviewCount||0)+' 次</small></div><div class="memory-footer"><button data-memo-go="'+h(m.date)+'" data-task="'+h(m.task)+'">回到原练习 ↗</button><button data-memo-delete="'+h(m.id)+'" aria-label="删除这张卡片">删除</button></div></article>'}
+function editorRoot(node){return (node?.nodeType===3?node.parentElement:node)?.closest?.('[contenteditable="true"]')}
+function applyEditorFormat(editor,command,value){const sel=window.getSelection();if(!editor?.isConnected||!sel?.rangeCount||editorRoot(sel.anchorNode)!==editor||editorRoot(sel.focusNode)!==editor){toast('请先在这张卡片或文章中选中文字');return}if(['hiliteColor','foreColor','removeFormat'].includes(command)&&sel.isCollapsed){toast('请先选中要标注的文字');return}editor.focus();document.execCommand('styleWithCSS',false,true);document.execCommand(command,false,value||null);persistEditor(editor)}
+main.addEventListener('keydown',e=>{const editor=editorRoot(e.target);if(!editor||e.isComposing||!(e.ctrlKey||e.metaKey))return;const key=e.key.toLowerCase();let action;if(e.altKey&&!e.shiftKey)action={h:['hiliteColor','#fff3a3'],r:['foreColor','#dc2626'],b:['foreColor','#2563eb'],'0':['removeFormat']}[key];else if(!e.altKey&&!e.shiftKey)action={b:['bold'],i:['italic'],u:['underline']}[key];if(action){e.preventDefault();applyEditorFormat(editor,...action)}});
+main.addEventListener('input',e=>{const el=e.target;if(el.matches('[data-memo-rich],[data-review-note]'))persistEditor(el);if(el.dataset.memoField){const m=state.writingNotes.find(m=>m.id===el.dataset.memoId);if(m){m[el.dataset.memoField]=el.value;save()}}});
+main.addEventListener('change',e=>{if(e.target.dataset.memoKind){const m=state.writingNotes.find(m=>m.id===e.target.dataset.memoKind);if(m){m.kind=e.target.value;save();render();document.getElementById('writing-notes')?.scrollIntoView()}}});
+main.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const id=b.dataset.memoRecall||b.dataset.memoRemember;if(!id)return;const card=b.closest('[data-memo-card]'),m=state.writingNotes.find(m=>m.id===id);if(!m)return;if(b.dataset.memoRecall){const hidden=card.classList.toggle('recall-hidden');card.querySelector('.memo-editor').inert=hidden;b.textContent=hidden?'揭晓原文':'遮住回想';b.setAttribute('aria-pressed',String(hidden));card.querySelector('.recall-cover').setAttribute('aria-hidden',String(!hidden))}else{m.reviewCount=(m.reviewCount||0)+1;m.lastReviewed=new Date().toISOString();save();card.querySelector('[data-review-count]').textContent='已复习 '+m.reviewCount+' 次';toast('这次复习已记录')}});
+function reviewNoteHTML(r){const id='review-note-'+r.id;return '<details class="review-notes"><summary>我的评分复盘与批注</summary>'+toolbarHTML(id)+'<div class="review-note-editor" id="'+h(id)+'" contenteditable="true" role="textbox" aria-label="评分复盘笔记" data-review-note="'+h(r.id)+'">'+richText(r.notesHtml||'')+'</div><small>随本次 DeepSeek 评分保存；下一次评分会新增记录。</small></details>'}
+function legacyFeedbackHTML(w,k){return w.aiFeedback?.[k]?'<details class="panel"><summary>以前保存的反馈笔记</summary><div style="white-space:pre-wrap">'+h(w.aiFeedback[k])+'</div></details>':''}
+
+bootState=JSON.stringify(state);
+render();
+bootState=JSON.stringify(state);
+resumeCloud();
+</script>
 </body>
 </html>

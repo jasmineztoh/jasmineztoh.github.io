@@ -2,42 +2,143 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
-<title>求职工作台 · 演示</title>
-<link rel="stylesheet" href="../demo.css">
-<script type="module" src="demo.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="求职工作台">
+<title>求职工作台</title>
+<link rel="stylesheet" href="./style.css">
+<script src="./application-view.js" defer></script>
+<script src="./role-prototype.js" defer></script>
+<script src="./inspiration.js" defer></script>
+<script src="./skill-graph.js" defer></script>
+<link rel="stylesheet" href="./landscape.css">
+<script src="./landscape.js" defer></script>
+<script src="./app.js" defer></script>
 </head>
-<body>
-<header>
-  <a href="/work/#career-workbench">← 作品展示</a>
-  <h1>求职工作台</h1>
-  <p class="muted">演示数据。可以试着切换岗位、查看技能和更新进度，刷新后恢复示例。</p>
+<body><p style="margin:0;padding:7px 16px;background:#edf3ed;color:#284638;font:14px system-ui">公开体验 · 数据只保存在当前浏览器；本机 Agent 和企业研究数据库仅在正式工作台可用。</p>
+<div class="workbench-frame">
+<header class="workbench-header">
+  <a href="#research" class="brand"><img class="brand-mark" src="./icons/workbench.svg" alt="">求职工作台</a>
+  <div class="header-actions">
+    <button type="button" id="open-inspiration" class="inspiration-launch" aria-haspopup="dialog">inspiration</button>
+    <button type="button" id="open-todo" class="todo-launch" aria-haspopup="dialog">to do list</button>
+  </div>
 </header>
-<main>
-  <div id="metrics" class="grid" aria-label="求职进度"></div>
-  <section class="section-gap">
-    <nav class="tabs" aria-label="工作台栏目">
-      <button type="button" aria-pressed="true" data-view="roles">岗位倾向</button>
-      <button type="button" aria-pressed="false" data-view="tracking">跟踪复盘</button>
-      <button type="button" aria-pressed="false" data-view="skills">技能图谱</button>
-    </nav>
-    <section id="roles" aria-label="岗位倾向">
-      <div id="role-cards" class="grid"></div>
-      <div class="panel section-gap" id="role-detail" aria-live="polite"></div>
-    </section>
-    <section id="tracking" aria-label="跟踪复盘" hidden>
-      <div id="job-list"></div>
-    </section>
-    <section id="skills" aria-label="技能图谱" hidden>
-      <div class="panel">
-        <h2>技能与岗位</h2>
-        <p class="muted">点选技能，查看它关联的岗位和常一起出现的技能。</p>
-        <div class="skill-map" id="skill-buttons" role="group" aria-label="技能关系图"><canvas aria-hidden="true"></canvas></div>
-        <div class="section-gap" id="skill-detail" aria-live="polite"></div>
+<aside class="sidebar">
+  <nav id="stage-links" aria-label="工作区"></nav>
+  <button type="button" id="open-data" class="sidebar-data" aria-haspopup="dialog">数据导出</button>
+</aside>
+<div class="workspace">
+  <header class="topbar">
+    <h1 id="page-title">信息搜集区</h1>
+    <button class="button" data-action="settings">编辑 KPI</button>
+  </header>
+  <main>
+    <section id="landscape" aria-label="深圳科技企业" hidden></section>
+    <section id="skill-graph" aria-label="技能图谱" hidden>
+      <header class="skill-graph-tools">
+        <input type="search" aria-label="搜索技能" placeholder="搜索技能">
+        <output aria-live="polite"></output>
+        <div class="skill-graph-controls">
+          <button type="button" class="button" data-graph="out" aria-label="缩小">−</button>
+          <button type="button" class="button" data-graph="in" aria-label="放大">+</button>
+          <button type="button" class="button" data-graph="fit">适应画面</button>
+        </div>
+      </header>
+      <div class="skill-graph-view" tabindex="0" aria-label="技能关系画布">
+        <canvas aria-hidden="true"></canvas>
+        <div class="skill-graph-nodes"></div>
+        <p class="skill-graph-empty" hidden></p>
+        <aside class="skill-graph-detail" aria-label="技能详情" hidden></aside>
       </div>
     </section>
-  </section>
-</main>
+    <section class="overview" aria-label="KPI"><div class="metric-grid" id="kpis"></div></section>
+    <section id="role-prototypes" class="role-prototypes" aria-labelledby="role-prototypes-title" hidden>
+      <h2 id="role-prototypes-title">岗位原型设计</h2>
+      <div class="prototype-cards" id="prototype-cards"></div>
+    </section>
+    <section id="salary" class="salary" aria-label="Offer 薪资" hidden></section>
+    <section id="offers-board" class="offers-board" aria-label="Offer 对比" hidden></section>
+    <section id="tracking-home" hidden aria-label="跟踪复盘总览">
+      <div id="tracking-cards" class="tracking-cards"></div>
+      <div class="board-heading tracking-heading"><h2>进度总览</h2><button class="button" data-action="refresh-tracking">刷新</button></div>
+      <div class="progress-chart-scroll"><div id="progress-chart" class="progress-chart" aria-label="公司阶段进度"></div></div>
+    </section>
+    <section id="tracking-detail" class="tracking-detail" hidden>
+      <header class="board-heading"><a class="button" href="#tracking">跟踪复盘区</a><h2 id="tracking-detail-title"></h2><div id="application-actions" hidden></div></header>
+      <div id="tracking-detail-content" class="tracking-detail-content"></div>
+    </section>
+    <section class="records" id="role-overview" aria-labelledby="board-title">
+      <header class="board-heading">
+        <h2 id="board-title">岗位倾向</h2>
+        <div class="board-actions">
+          <div class="pager" id="pager" aria-label="岗位卡片翻页">
+            <output id="card-range"></output>
+          </div>
+          <button class="button" data-action="new-role">添加岗位</button>
+        </div>
+      </header>
+      <details class="entry-guide">
+        <summary>填写示例</summary>
+        <p>添加岗位后，点进岗位卡，再点「添加公司」。</p>
+        <p>公司名称：公司名称　·　招聘岗位：岗位名称　·　状态：待投递</p>
+      </details>
+      <div class="role-carousel" id="role-carousel">
+        <button class="icon-button role-page" id="previous" data-action="previous" aria-label="上一组岗位卡片" aria-controls="cards"><span aria-hidden="true">&lt;</span></button>
+        <div class="cards" id="cards"></div>
+        <button class="icon-button role-page" id="next" data-action="next" aria-label="下一组岗位卡片" aria-controls="cards"><span aria-hidden="true">&gt;</span></button>
+      </div>
+    </section>
+    <section class="company-board" id="company-board" aria-labelledby="companies-title" hidden>
+      <header class="board-heading">
+        <div class="company-heading"><button class="button" data-action="close-companies">岗位倾向</button><h2 id="companies-title"></h2></div>
+        <div class="board-actions">
+          <button class="button primary" data-action="add-main" id="add-company">添加公司</button>
+        </div>
+      </header>
+      <div id="company-content" class="company-content"></div>
+    </section>
+  </main>
+</div>
+</div>
+<dialog id="dialog" aria-labelledby="dialog-title"><form id="editor"></form></dialog>
+<dialog id="date-dialog" aria-labelledby="calendar-title"><div id="calendar"></div></dialog>
+<dialog id="application-dialog" aria-labelledby="application-detail-title">
+  <header class="dialog-head"><h2 id="application-detail-title">填写详情</h2><button type="button" class="button" data-action="close-application-details">关闭</button></header>
+  <div id="application-details"></div>
+</dialog>
+<dialog id="todo-dialog" aria-labelledby="todo-title"><div id="todo-note"></div><p id="todo-feedback" role="status"></p></dialog>
+<dialog id="inspiration-dialog" aria-labelledby="inspiration-title">
+  <header class="dialog-head">
+    <h2 id="inspiration-title">inspiration</h2>
+    <button type="button" class="icon-button" id="close-inspiration" aria-label="关闭草稿纸" data-icon="close"></button>
+  </header>
+  <div class="inspiration-toolbar">
+    <input type="date" id="inspiration-date" aria-label="草稿日期">
+    <select id="inspiration-history" aria-label="历史记录"></select>
+    <button type="button" class="button" id="inspiration-preview-toggle" aria-pressed="false">预览</button>
+    <button type="button" class="button" id="save-inspiration">保存</button>
+    <span id="inspiration-feedback" role="status"></span>
+    <button type="button" class="button" id="discard-inspiration" hidden>放弃未保存内容</button>
+  </div>
+  <div class="inspiration-content">
+    <textarea id="inspiration-source" aria-label="草稿内容" maxlength="200000" spellcheck="false" placeholder="写点什么… 支持 Markdown，可直接粘贴图片"></textarea>
+    <section id="inspiration-preview" class="markdown-preview" aria-label="草稿预览" hidden></section>
+  </div>
+</dialog>
+<dialog id="data-dialog" aria-labelledby="data-title">
+  <div class="data-panel">
+    <header class="dialog-head"><h2 id="data-title">工作台数据</h2><button type="button" class="button" id="close-data">关闭</button></header>
+    <p id="data-mode"></p>
+    <div class="header-actions data-actions">
+      <button type="button" class="button" id="export-data">导出当前数据</button>
+      <button type="button" class="button" id="export-legacy" hidden>导出此地址的旧记录</button>
+      <button type="button" class="button" id="import-data" hidden>导入备份</button>
+      <a class="button" id="open-shared" href="#research" target="_blank" rel="noopener" hidden>打开同步版</a>
+      <input type="file" id="import-file" accept=".json,application/json" hidden>
+    </div>
+    <p id="data-feedback" role="status"></p>
+  </div>
+</dialog>
+<div id="notice" role="status" aria-live="polite"></div>
 </body>
 </html>
