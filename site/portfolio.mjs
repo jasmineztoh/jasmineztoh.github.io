@@ -1,11 +1,9 @@
-import { articles } from "./writing.mjs"
-
 const projects = [
   {
     id: "amazon-ads-hot",
     title: "Amazon Ads Hot",
     category: "行业资讯",
-    caseKey: "ads",
+    href: "https://amazon-marketing-digest.jasmineztoh.chatgpt.site/",
     tools: ["AIHOT", "DeepSeek API", "MCP"],
     paragraphs: [
       '这是个亚马逊广告资讯网站，既能追踪平台功能变化，也能收集各地专家的教程，还能教你怎么把AI用到实际亚马逊广告投放工作中。设计初衷是想让它能每天帮我找些优秀行业案例或者热点讯息让我学习一下，做着做着发现这个讯息可以覆盖的更广',
@@ -15,7 +13,7 @@ const projects = [
     ],
   },
   {
-    id: "lodestone",
+    id: "lodestone", href: "https://github.com/jasmineztoh/lodestone",
     title: "磁石 Lodestone",
     category: "写作工具",
     tools: ["React", "React Flow", "DeepSeek API"],
@@ -26,7 +24,7 @@ const projects = [
     ],
   },
   {
-    id: "keyword-research",
+    id: "keyword-research", href: "https://github.com/jasmineztoh/amazon-keyword-research-v2",
     title: "关键词调研 skill",
     category: "广告工作流",
     tools: ["Agent Skills", "Python", "openpyxl"],
@@ -39,7 +37,6 @@ const projects = [
     id: "ielts",
     title: "雅思备考本",
     category: "学习工具",
-    caseKey: "ielts",
     tools: ["DeepSeek API", "JSON Schema", "Markdown"],
     paragraphs: [
       '备考雅思时，我想要一个简单方便的电子备考笔记本，但是又不能只有笔记本的功能，还要帮我下载听力材料，出口语练习题，批改作文，还要能跨设备同步，随时跟踪我的学习进度，安排我的日计划...（yaoqiuzhenduo)',
@@ -47,7 +44,7 @@ const projects = [
     ],
   },
   {
-    id: "career-workbench",
+    id: "career-workbench", media: "career-workbench-demo",
     title: "求职工作台",
     category: "求职工具",
     tools: ["Node.js", "SQLite", "MCP"],
@@ -60,12 +57,10 @@ const projects = [
 ]
 
 export function portfolio() {
-  const cases = articles("work")
   return `<main class="shell portfolio">
     <h1>项目</h1>
-    ${projects.map(({ id, title, category, caseKey, tools, paragraphs }, index) => {
-      const video = `/works/${id}.mp4`
-      const detail = caseKey && cases.find(entry => entry.key === caseKey)
+    ${projects.map(({ id, title, category, href, media = id, tools, paragraphs }, index) => {
+      const video = `/works/${media}.mp4`
       return `<article class="portfolio-project" id="${id}" aria-labelledby="${id}-title">
         <p class="portfolio-category">${category}</p>
         <h2 id="${id}-title">${title}</h2>
@@ -75,10 +70,10 @@ export function portfolio() {
         </div>
         <div class="portfolio-copy">
           ${paragraphs.map(paragraph => `<p>${paragraph}</p>`).join("")}
-          <a class="portfolio-link" href="${detail ? detail.href : video}">${detail ? "查看项目" : "查看演示"} <span aria-hidden="true">↗</span></a>
+          ${href ? `<a class="portfolio-link" href="${href}">点击查看 <span aria-hidden="true">↗</span></a>` : ""}
         </div>
         <figure class="portfolio-media">
-          <img src="/works/${id}.webp" width="960" height="540" alt="" ${index === 0 ? "" : 'loading="lazy"'} decoding="async">
+          <img src="/works/${media}.webp" width="960" height="540" alt="" ${index === 0 ? "" : 'loading="lazy"'} decoding="async">
           <video data-src="${video}" width="1920" height="1080" muted loop playsinline preload="none" aria-label="${title}演示"></video>
           <button type="button" class="portfolio-play" aria-label="播放${title}演示" data-title="${title}" hidden><span aria-hidden="true">▶</span></button>
         </figure>
