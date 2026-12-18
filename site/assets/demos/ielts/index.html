@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<title>雅思备考本 · 演示</title>
+<link rel="stylesheet" href="../demo.css">
+<script type="module" src="demo.js"></script>
+</head>
+<body>
+<header>
+  <a href="/work/#ielts">← 作品展示</a>
+  <h1>雅思备考本</h1>
+  <p class="muted">写作体验。示例题目与反馈为演示材料，输入内容只留在本页。</p>
+</header>
+<main>
+  <div class="grid">
+    <section class="panel">
+      <h2>Task 2 · 写作题</h2>
+      <p lang="en">Some people believe that public libraries should focus on lending books. Others think libraries should offer more community services. Discuss both views and give your own opinion.</p>
+    </section>
+    <section class="panel">
+      <h2>写前提纲</h2>
+      <ol>
+        <li>说明借书为何仍是图书馆的核心用途。</li>
+        <li>举例说明免费数字培训或自习空间的价值。</li>
+        <li>给出自己的立场，并说明如何平衡两类服务。</li>
+      </ol>
+    </section>
+  </div>
+  <section class="panel section-gap">
+    <h2><label for="essay">我的答卷</label></h2>
+    <textarea id="essay" lang="en" placeholder="Write your response here…"></textarea>
+    <p class="muted" id="word-count">0 词 · Task 2 目标 250 词</p>
+    <div class="actions">
+      <button type="button" id="sample">载入示例答卷</button>
+      <button type="button" class="primary" id="show-feedback" aria-controls="sample-feedback" aria-expanded="false">查看示例四维反馈</button>
+    </div>
+  </section>
+  <section class="panel" id="sample-feedback" tabindex="-1" hidden>
+    <h2>示例四维反馈</h2>
+    <p class="muted">以下反馈针对示例答卷，供查看评分版式和改写建议。</p>
+    <div class="grid">
+      <div class="panel"><h3>任务回应</h3><p>立场清楚，也提到两方理由。可以补一个例子，说明新服务如何与借阅共用空间。</p></div>
+      <div class="panel"><h3>连贯与衔接</h3><p>两个观点各占一段，结构清晰。结尾可以明确回应应优先保障哪类服务。</p></div>
+      <div class="panel"><h3>词汇资源</h3><p>可以用 <span lang="en">digital literacy workshops</span> 具体替代 <span lang="en">computer classes</span>。</p></div>
+      <div class="panel"><h3>语法多样性与准确性</h3><p>可用让步从句把借阅与社区服务的关系写得更紧密。</p></div>
+    </div>
+  </section>
+</main>
+</body>
+</html>

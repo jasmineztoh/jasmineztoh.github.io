@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<title>求职工作台 · 演示</title>
+<link rel="stylesheet" href="../demo.css">
+<script type="module" src="demo.js"></script>
+</head>
+<body>
+<header>
+  <a href="/work/#career-workbench">← 作品展示</a>
+  <h1>求职工作台</h1>
+  <p class="muted">演示数据。可以试着切换岗位、查看技能和更新进度，刷新后恢复示例。</p>
+</header>
+<main>
+  <div id="metrics" class="grid" aria-label="求职进度"></div>
+  <section class="section-gap">
+    <nav class="tabs" aria-label="工作台栏目">
+      <button type="button" aria-pressed="true" data-view="roles">岗位倾向</button>
+      <button type="button" aria-pressed="false" data-view="tracking">跟踪复盘</button>
+      <button type="button" aria-pressed="false" data-view="skills">技能图谱</button>
+    </nav>
+    <section id="roles" aria-label="岗位倾向">
+      <div id="role-cards" class="grid"></div>
+      <div class="panel section-gap" id="role-detail" aria-live="polite"></div>
+    </section>
+    <section id="tracking" aria-label="跟踪复盘" hidden>
+      <div id="job-list"></div>
+    </section>
+    <section id="skills" aria-label="技能图谱" hidden>
+      <div class="panel">
+        <h2>技能与岗位</h2>
+        <p class="muted">点选技能，查看它关联的岗位和常一起出现的技能。</p>
+        <div class="skill-map" id="skill-buttons" role="group" aria-label="技能关系图"><canvas aria-hidden="true"></canvas></div>
+        <div class="section-gap" id="skill-detail" aria-live="polite"></div>
+      </div>
+    </section>
+  </section>
+</main>
+</body>
+</html>

@@ -13,7 +13,8 @@ const projects = [
     ],
   },
   {
-    id: "lodestone", href: "https://github.com/jasmineztoh/lodestone",
+    id: "lodestone",
+    href: "https://github.com/jasmineztoh/lodestone",
     title: "磁石 Lodestone",
     category: "写作工具",
     tools: ["React", "React Flow", "DeepSeek API"],
@@ -24,7 +25,8 @@ const projects = [
     ],
   },
   {
-    id: "keyword-research", href: "https://github.com/jasmineztoh/amazon-keyword-research-v2",
+    id: "keyword-research",
+    href: "https://github.com/jasmineztoh/amazon-keyword-research-v2",
     title: "关键词调研 skill",
     category: "广告工作流",
     tools: ["Agent Skills", "Python", "openpyxl"],
@@ -35,6 +37,7 @@ const projects = [
   },
   {
     id: "ielts",
+    href: "/demos/ielts/",
     title: "雅思备考本",
     category: "学习工具",
     tools: ["DeepSeek API", "JSON Schema", "Markdown"],
@@ -44,7 +47,9 @@ const projects = [
     ],
   },
   {
-    id: "career-workbench", media: "career-workbench-demo",
+    id: "career-workbench",
+    href: "/demos/career-workbench/",
+    media: "career-workbench-demo",
     title: "求职工作台",
     category: "求职工具",
     tools: ["Node.js", "SQLite", "MCP"],
