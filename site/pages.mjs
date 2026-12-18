@@ -1,6 +1,8 @@
 import { portfolio } from "./portfolio.mjs"
 import { writing, articles } from "./writing.mjs"
 import { bookGrid, featuredBooks } from "./library.mjs"
+export const feedUrl = "https://jasmineztoh.github.io/index.xml"
+export const feedDiscovery = '<link rel="alternate" type="application/rss+xml" title="Jasmine · 数字花园" href="/index.xml">'
 const gardenLinks = [
   ["长文","essays","围绕感兴趣主题撰写的带有强烈个人观点的文章",
     '<path fill="currentColor" stroke="none" d="M12 1Q6 8 12 14Q18 8 12 1M1 10Q3 18 11 19Q10 11 1 10M23 10Q21 18 13 19Q14 11 23 10M0 23Q6 16 12 22Q18 16 24 23Z"/>'],
@@ -64,7 +66,7 @@ const social = [
 export const footer = `<footer class="site-footer" id="contact"><div class="shell footer-inner">
   <div class="footer-intro">
     <p>想了解最新动态吗？</p>
-    <a class="footer-feed" href="/index.xml" type="application/rss+xml"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="3" cy="13" r=".8"/><path d="M2 7a7 7 0 0 1 7 7M2 2a12 12 0 0 1 12 12"/></svg>通过 RSS 订阅</a>
+    <a class="footer-feed" href="/subscribe/"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="3" cy="13" r=".8"/><path d="M2 7a7 7 0 0 1 7 7M2 2a12 12 0 0 1 12 12"/></svg>通过 RSS 订阅</a>
     <div class="social">${social}</div>
     <small>© ${new Date().getFullYear()} Jasmine</small>
   </div>
@@ -97,7 +99,7 @@ function document(title, active, body, description) {
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <title>${title === "首页" ? "Jasmine zhang.com" : title+" · Jasmine"}</title>
-<meta name="description" content="${description}"><link rel="alternate" type="text/markdown" href="/skill.md" title="Jasmine Zhang · Agent 阅读指南"><link rel="alternate" type="application/rss+xml" title="Jasmine · 花园笔记" href="/index.xml"><link rel="stylesheet" href="/fonts/fonts.css"><link rel="stylesheet" href="/studio.css?v=home-intro-approved-1">${active === "/work/" ? '<link rel="stylesheet" href="/portfolio.css"><script type="module" src="/portfolio.js"></script>' : ""}</head>
+<meta name="description" content="${description}"><link rel="alternate" type="text/markdown" href="/skill.md" title="Jasmine Zhang · Agent 阅读指南">${feedDiscovery}<link rel="stylesheet" href="/fonts/fonts.css"><link rel="stylesheet" href="/studio.css?v=rss-subscribe-1">${active === "/work/" ? '<link rel="stylesheet" href="/portfolio.css"><script type="module" src="/portfolio.js"></script>' : ""}</head>
 <body class="studio${active === "/work/" ? " portfolio-page" : ""}">${navigation(active)}${body}${footer}</body></html>`
 }
 
@@ -133,6 +135,23 @@ const topicBlocks = homeLinks.map(([name,id,description])=>`
   </section>`).join("")
 
 export const pages = {
+  "subscribe/index.html": document("RSS 订阅", "", `<main class="shell inner-page subscribe-page">
+    <a class="back-link" href="/#garden">← 数字花园</a>
+    <h1>RSS 订阅</h1>
+    <p>用 RSS 阅读器接收数字花园的新文章和笔记。</p>
+    <ol>
+      <li>复制下方的订阅地址。</li>
+      <li>在阅读器里选择「添加订阅」，粘贴地址并确认。</li>
+    </ol>
+    <label for="feed-url">订阅地址</label>
+    <div class="subscribe-controls">
+      <input id="feed-url" type="url" readonly value="${feedUrl}" spellcheck="false">
+      <button type="button" id="copy-feed-url" hidden>复制地址</button>
+    </div>
+    <p id="feed-copy-status" class="subscribe-status" role="status"></p>
+    <a class="text-link" href="/index.xml" type="application/rss+xml">查看订阅源 <span aria-hidden="true">↗</span></a>
+    <script type="module" src="/subscribe.js"></script>
+  </main>`, "通过 RSS 订阅 Jasmine 的数字花园"),
   "index.html": document("首页", "/", `<main class="shell">
     <section class="hero">
       <div class="light" aria-hidden="true"><i class="willow-shadow"></i><i class="willow-shadow"></i><i class="willow-shadow"></i></div>

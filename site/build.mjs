@@ -3,7 +3,7 @@ import { writing } from "./writing.mjs"
 import { cp, mkdir, readFile, readdir, writeFile } from "node:fs/promises"
 import { dirname, join } from "node:path"
 import { buildFonts } from "./fonts.mjs"
-import { footer, navigation, pages, readingLabel } from "./pages.mjs"
+import { feedDiscovery, feedUrl, footer, navigation, pages, readingLabel } from "./pages.mjs"
 
 const output = new URL("../public/", import.meta.url)
 const outputPath = path => new URL(path, output)
@@ -24,6 +24,7 @@ async function decorateQuartz(directory, prefix = "") {
         .replaceAll('<sup class="footnote-ref">', '&#8288;<sup class="footnote-ref">')
         .replace("</head>", '<link rel="stylesheet" href="/fonts/fonts.css"><link rel="stylesheet" href="/fonts/song/index.css"><link rel="stylesheet" href="/studio.css?v=combined-nav-1"><script type="module" src="/sidenotes.js"></script></head>')
         .replace(/<body[^>]*>/, tag => `${tag}${navigation("/garden/")}`)
+        .replace("</head>", `${feedDiscovery}</head>`)
         .replace("</body>", `${footer}</body>`)
       if (decorated === markup) throw new Error(`Could not apply the site layout to ${relative}`)
       await writeFile(path, decorated)
@@ -83,13 +84,14 @@ await writeFile(outputPath("release.json"), JSON.stringify({ revision: process.e
 
 // Keep tag pages and generated folders out of the subscription feed.
 const feed = writing.slice(0, 30).map(n => {
-  const url = "https://jasmineztoh.github.io" + n.href
+  const url = new URL(n.href, feedUrl).href
   const date = Date.parse(n.date)
   return `<item><title>${n.title}</title><link>${url}</link><guid>${url}</guid>
     <description>${n.summary}</description>${Number.isFinite(date) ? "<pubDate>" + new Date(date).toUTCString() + "</pubDate>" : ""}</item>`
 })
 await writeFile(outputPath("index.xml"), `<?xml version="1.0" encoding="UTF-8"?>
-<rss version="2.0"><channel><title>Jasmine · 数字花园</title>
-<link>https://jasmineztoh.github.io/</link><description>最新文章与作品</description>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Jasmine · 数字花园</title>
+<link>${new URL("/", feedUrl).href}</link><description>最新文章与笔记</description>
+<language>zh-CN</language><atom:link href="${feedUrl}" rel="self" type="application/rss+xml"/>
 ${feed.join("\n")}
 </channel></rss>\n`)

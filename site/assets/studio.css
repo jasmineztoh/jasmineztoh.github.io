@@ -637,3 +637,21 @@ body.studio .plots section>a.sprout{font-family:var(--serif)}
   }
   .essays a:active{transform:none;transition-duration:.09s}
 }
+
+.subscribe-page{max-width:680px}
+.subscribe-page h1{font:clamp(32px,5vw,46px)/1.25 var(--serif);margin:24px 0 12px}
+.subscribe-page p,.subscribe-page ol{color:var(--muted)}
+.subscribe-page ol{padding-inline-start:1.5em;margin:20px 0 26px}
+.subscribe-page label{display:block;font-weight:600;margin-bottom:6px}
+.subscribe-controls{display:flex;flex-wrap:wrap;gap:10px}
+.subscribe-controls input,.subscribe-controls button{
+  min-height:44px;border-radius:6px;padding:8px 12px;font:inherit
+}
+.subscribe-controls input{
+  flex:1 1 270px;min-width:0;max-width:100%;
+  border:1px solid var(--line);background:var(--paper);color:var(--ink)
+}
+.subscribe-controls button{border:0;background:var(--ink);color:var(--paper);cursor:pointer}
+.subscribe-controls button:hover{background:var(--rust)}
+.subscribe-controls :is(input,button):focus-visible{outline:2px solid var(--rust);outline-offset:3px}
+.subscribe-page .subscribe-status{font-size:.875em;min-height:1.7em;margin:6px 0 12px}
