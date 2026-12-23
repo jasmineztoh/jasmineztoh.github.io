@@ -20,6 +20,8 @@ for (const {slug, filePath} of Object.values(content)) {
   writing.push({
     key: meta.key, section, group: sections[section], slug, href: "/" + slug.split("/").map(encodeURIComponent).join("/"),
     title: escape(meta.title), summary: escape(meta.description), order: Number(meta.order) || 100,
+    tags: (Array.isArray(meta.tags) ? meta.tags : [meta.tags])
+      .filter(tag => typeof tag === "string").map(tag => tag.trim()).filter(Boolean),
     stage: ["seedling","budding","evergreen"].includes(meta.stage) ? meta.stage : "seedling",
     date: /^\d{4}-\d\d-\d\d$/.test(meta.date) ? meta.date : "",
   })

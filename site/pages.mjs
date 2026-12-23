@@ -1,3 +1,4 @@
+import { gardenIndex } from "./garden.mjs"
 import { portfolio } from "./portfolio.mjs"
 import { writing, articles } from "./writing.mjs"
 import { bookGrid, featuredBooks } from "./library.mjs"
@@ -99,7 +100,7 @@ function document(title, active, body, description) {
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <title>${title === "首页" ? "Jasmine zhang.com" : title+" · Jasmine"}</title>
-<meta name="description" content="${description}"><link rel="alternate" type="text/markdown" href="/skill.md" title="Jasmine Zhang · Agent 阅读指南">${feedDiscovery}<link rel="stylesheet" href="/fonts/fonts.css?v=type-1"><link rel="stylesheet" href="/studio.css?v=type-1">${active === "/work/" ? '<link rel="stylesheet" href="/portfolio.css?v=type-1"><script type="module" src="/portfolio.js"></script>' : ""}</head>
+<meta name="description" content="${description}"><link rel="alternate" type="text/markdown" href="/skill.md" title="Jasmine Zhang · Agent 阅读指南">${feedDiscovery}<link rel="stylesheet" href="/fonts/fonts.css?v=shared-footer-2"><link rel="stylesheet" href="/studio.css?v=shared-footer-2">${active === "/work/" ? '<link rel="stylesheet" href="/portfolio.css?v=type-1"><script type="module" src="/portfolio.js"></script>' : ""}</head>
 <body class="studio${active === "/work/" ? " portfolio-page" : ""}">${navigation(active)}${body}${footer}</body></html>`
 }
 
@@ -135,6 +136,7 @@ const topicBlocks = homeLinks.map(([name,id,description])=>`
   </section>`).join("")
 
 export const pages = {
+  "garden/index.html": document("花园", "/garden/", gardenIndex(writing, "这里汇集了我的探索想法，随着认识加深也会不断更改。"), "这里汇集了我的探索想法，随着认识加深也会不断更改。"),
   "subscribe/index.html": document("RSS 订阅", "", `<main class="shell inner-page subscribe-page">
     <a class="back-link" href="/#garden">← 数字花园</a>
     <h1>RSS 订阅</h1>
@@ -180,7 +182,7 @@ export const pages = {
     <script type="module" src="/field.js?v=restore-hero-1"></script>
   </main>`, "Jasmine 的个人作品与数字花园"),
   "work/index.html": document("作品", "/work/", portfolio(), "Jasmine 的项目与演示"),
-  "about/index.html": document("关于", "/about/", `<main class="shell inner-page"><section class="intro about"><h1>你好，我是 Jasmine<span>。</span></h1><p>做亚马逊广告时，我给自己搭了一个资讯站。备考雅思时，我又做了一个练习本。我喜欢观察人做一件事时在哪一步停下来，再试试能不能把那一步改得顺手一点。</p><p>最近我在想，如果找工作的人和招人的团队都用上 AI，我们会更容易遇见彼此吗？</p><div class="actions"><a href="/work/" class="primary">浏览作品 <span aria-hidden="true">↗</span></a><a href="/garden/" class="text-link">进入数字花园 <span aria-hidden="true">↗</span></a></div></section></main>`, "关于 Jasmine 的个人站"),
+  "about/index.html": document("现在", "/about/", `<main class="shell inner-page"><section class="intro about"><h1>现在</h1><p>一份不定期更新的日志，记录我正在阅读、探索和思考的内容。</p></section></main>`, "一份不定期更新的日志，记录我正在阅读、探索和思考的内容。"),
 }
 
 // Keep older portfolio URLs useful after the sample pages have left the index.
